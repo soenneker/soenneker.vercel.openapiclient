@@ -18,45 +18,81 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("gitProvider") is null) { _explicitNullValueGitProvider = default!; _explicitNullProperties?.Remove("gitProvider"); }
-            else if (parseNode.GetChildNode("gitProvider") is { } nullNodeGitProvider && nullNodeGitProvider.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GitProvider = null;
-            if (parseNode.GetChildNode("gitProviderGroupDescriptor") is null) { _explicitNullValueGitProviderGroupDescriptor = default!; _explicitNullProperties?.Remove("gitProviderGroupDescriptor"); }
-            else if (parseNode.GetChildNode("gitProviderGroupDescriptor") is { } nullNodeGitProviderGroupDescriptor && nullNodeGitProviderGroupDescriptor.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GitProviderGroupDescriptor = null;
-            if (parseNode.GetChildNode("gitScope") is null) { _explicitNullValueGitScope = default!; _explicitNullProperties?.Remove("gitScope"); }
-            else if (parseNode.GetChildNode("gitScope") is { } nullNodeGitScope && nullNodeGitScope.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GitScope = null;
+            if (parseNode.GetChildNode("addedAddresses") is null) { _explicitNullValueAddedAddresses = default!; _explicitNullProperties?.Remove("addedAddresses"); }
+            else if (parseNode.GetChildNode("addedAddresses") is { } nullNodeAddedAddresses && nullNodeAddedAddresses.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AddedAddresses = null;
+            if (parseNode.GetChildNode("oldTrustedIps") is null) { _explicitNullValueOldTrustedIps = default!; _explicitNullProperties?.Remove("oldTrustedIps"); }
+            else if (parseNode.GetChildNode("oldTrustedIps") is { } nullNodeOldTrustedIps && nullNodeOldTrustedIps.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OldTrustedIps = null;
+            if (parseNode.GetChildNode("projectId") is null) { _explicitNullValueProjectId = default!; _explicitNullProperties?.Remove("projectId"); }
+            else if (parseNode.GetChildNode("projectId") is { } nullNodeProjectId && nullNodeProjectId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectId = null;
+            if (parseNode.GetChildNode("projectName") is null) { _explicitNullValueProjectName = default!; _explicitNullProperties?.Remove("projectName"); }
+            else if (parseNode.GetChildNode("projectName") is { } nullNodeProjectName && nullNodeProjectName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectName = null;
+            if (parseNode.GetChildNode("removedAddresses") is null) { _explicitNullValueRemovedAddresses = default!; _explicitNullProperties?.Remove("removedAddresses"); }
+            else if (parseNode.GetChildNode("removedAddresses") is { } nullNodeRemovedAddresses && nullNodeRemovedAddresses.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RemovedAddresses = null;
+            if (parseNode.GetChildNode("trustedIps") is null) { _explicitNullValueTrustedIps = default!; _explicitNullProperties?.Remove("trustedIps"); }
+            else if (parseNode.GetChildNode("trustedIps") is { } nullNodeTrustedIps && nullNodeTrustedIps.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TrustedIps = null;
         }
 
+        /// <summary>The addedAddresses property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? AddedAddresses { get => _explicitNullValueAddedAddresses; set { _explicitNullValueAddedAddresses = value; AdditionalData?.Remove("addedAddresses"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("addedAddresses"); else _explicitNullProperties?.Remove("addedAddresses"); } }
+        private List<string>? _explicitNullValueAddedAddresses = default!;
+#nullable restore
+#else
+        public List<string> AddedAddresses { get => _explicitNullValueAddedAddresses; set { _explicitNullValueAddedAddresses = value; AdditionalData?.Remove("addedAddresses"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("addedAddresses"); else _explicitNullProperties?.Remove("addedAddresses"); } }
+        private List<string> _explicitNullValueAddedAddresses = default!;
+#endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The gitProvider property</summary>
+        /// <summary>The oldTrustedIps property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? GitProvider { get => _explicitNullValueGitProvider; set { _explicitNullValueGitProvider = value; AdditionalData?.Remove("gitProvider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitProvider"); else _explicitNullProperties?.Remove("gitProvider"); } }
-        private string? _explicitNullValueGitProvider = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf391OldTrustedIps? OldTrustedIps { get => _explicitNullValueOldTrustedIps; set { _explicitNullValueOldTrustedIps = value; AdditionalData?.Remove("oldTrustedIps"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("oldTrustedIps"); else _explicitNullProperties?.Remove("oldTrustedIps"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf391OldTrustedIps? _explicitNullValueOldTrustedIps = default!;
 #nullable restore
 #else
-        public string GitProvider { get => _explicitNullValueGitProvider; set { _explicitNullValueGitProvider = value; AdditionalData?.Remove("gitProvider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitProvider"); else _explicitNullProperties?.Remove("gitProvider"); } }
-        private string _explicitNullValueGitProvider = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf391OldTrustedIps OldTrustedIps { get => _explicitNullValueOldTrustedIps; set { _explicitNullValueOldTrustedIps = value; AdditionalData?.Remove("oldTrustedIps"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("oldTrustedIps"); else _explicitNullProperties?.Remove("oldTrustedIps"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf391OldTrustedIps _explicitNullValueOldTrustedIps = default!;
 #endif
-        /// <summary>The gitProviderGroupDescriptor property</summary>
+        /// <summary>The projectId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? GitProviderGroupDescriptor { get => _explicitNullValueGitProviderGroupDescriptor; set { _explicitNullValueGitProviderGroupDescriptor = value; AdditionalData?.Remove("gitProviderGroupDescriptor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitProviderGroupDescriptor"); else _explicitNullProperties?.Remove("gitProviderGroupDescriptor"); } }
-        private string? _explicitNullValueGitProviderGroupDescriptor = default!;
+        public string? ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("projectId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectId"); else _explicitNullProperties?.Remove("projectId"); } }
+        private string? _explicitNullValueProjectId = default!;
 #nullable restore
 #else
-        public string GitProviderGroupDescriptor { get => _explicitNullValueGitProviderGroupDescriptor; set { _explicitNullValueGitProviderGroupDescriptor = value; AdditionalData?.Remove("gitProviderGroupDescriptor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitProviderGroupDescriptor"); else _explicitNullProperties?.Remove("gitProviderGroupDescriptor"); } }
-        private string _explicitNullValueGitProviderGroupDescriptor = default!;
+        public string ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("projectId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectId"); else _explicitNullProperties?.Remove("projectId"); } }
+        private string _explicitNullValueProjectId = default!;
 #endif
-        /// <summary>The gitScope property</summary>
+        /// <summary>The projectName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? GitScope { get => _explicitNullValueGitScope; set { _explicitNullValueGitScope = value; AdditionalData?.Remove("gitScope"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitScope"); else _explicitNullProperties?.Remove("gitScope"); } }
-        private string? _explicitNullValueGitScope = default!;
+        public string? ProjectName { get => _explicitNullValueProjectName; set { _explicitNullValueProjectName = value; AdditionalData?.Remove("projectName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectName"); else _explicitNullProperties?.Remove("projectName"); } }
+        private string? _explicitNullValueProjectName = default!;
 #nullable restore
 #else
-        public string GitScope { get => _explicitNullValueGitScope; set { _explicitNullValueGitScope = value; AdditionalData?.Remove("gitScope"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitScope"); else _explicitNullProperties?.Remove("gitScope"); } }
-        private string _explicitNullValueGitScope = default!;
+        public string ProjectName { get => _explicitNullValueProjectName; set { _explicitNullValueProjectName = value; AdditionalData?.Remove("projectName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectName"); else _explicitNullProperties?.Remove("projectName"); } }
+        private string _explicitNullValueProjectName = default!;
+#endif
+        /// <summary>The removedAddresses property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? RemovedAddresses { get => _explicitNullValueRemovedAddresses; set { _explicitNullValueRemovedAddresses = value; AdditionalData?.Remove("removedAddresses"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("removedAddresses"); else _explicitNullProperties?.Remove("removedAddresses"); } }
+        private List<string>? _explicitNullValueRemovedAddresses = default!;
+#nullable restore
+#else
+        public List<string> RemovedAddresses { get => _explicitNullValueRemovedAddresses; set { _explicitNullValueRemovedAddresses = value; AdditionalData?.Remove("removedAddresses"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("removedAddresses"); else _explicitNullProperties?.Remove("removedAddresses"); } }
+        private List<string> _explicitNullValueRemovedAddresses = default!;
+#endif
+        /// <summary>The trustedIps property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf391TrustedIps? TrustedIps { get => _explicitNullValueTrustedIps; set { _explicitNullValueTrustedIps = value; AdditionalData?.Remove("trustedIps"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trustedIps"); else _explicitNullProperties?.Remove("trustedIps"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf391TrustedIps? _explicitNullValueTrustedIps = default!;
+#nullable restore
+#else
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf391TrustedIps TrustedIps { get => _explicitNullValueTrustedIps; set { _explicitNullValueTrustedIps = value; AdditionalData?.Remove("trustedIps"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trustedIps"); else _explicitNullProperties?.Remove("trustedIps"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf391TrustedIps _explicitNullValueTrustedIps = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf391"/> and sets the default values.
@@ -81,11 +117,14 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
-                { "gitProvider", n => { GitProvider = n.GetStringValue(); } },
-                { "gitProviderGroupDescriptor", n => { GitProviderGroupDescriptor = n.GetStringValue(); } },
-                { "gitScope", n => { GitScope = n.GetStringValue(); } },
+                { "addedAddresses", n => { AddedAddresses = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "oldTrustedIps", n => { OldTrustedIps = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf391OldTrustedIps>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf391OldTrustedIps.CreateFromDiscriminatorValue); } },
+                { "projectId", n => { ProjectId = n.GetStringValue(); } },
+                { "projectName", n => { ProjectName = n.GetStringValue(); } },
+                { "removedAddresses", n => { RemovedAddresses = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "trustedIps", n => { TrustedIps = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf391TrustedIps>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf391TrustedIps.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -95,9 +134,12 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("gitProvider", GitProvider);
-            writer.WriteStringValue("gitProviderGroupDescriptor", GitProviderGroupDescriptor);
-            writer.WriteStringValue("gitScope", GitScope);
+            writer.WriteCollectionOfPrimitiveValues<string>("addedAddresses", AddedAddresses);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf391OldTrustedIps>("oldTrustedIps", OldTrustedIps);
+            writer.WriteStringValue("projectId", ProjectId);
+            writer.WriteStringValue("projectName", ProjectName);
+            writer.WriteCollectionOfPrimitiveValues<string>("removedAddresses", RemovedAddresses);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf391TrustedIps>("trustedIps", TrustedIps);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

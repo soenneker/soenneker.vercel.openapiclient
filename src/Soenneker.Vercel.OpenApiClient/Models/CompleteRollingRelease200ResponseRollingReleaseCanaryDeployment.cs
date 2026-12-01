@@ -61,7 +61,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>The state of the deployment depending on the process of deploying, or if it is ready or in an error state</summary>
+        /// <summary>The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.</summary>
         public global::Soenneker.Vercel.OpenApiClient.Models.CompleteRollingRelease200ResponseRollingReleaseCanaryDeploymentReadyState? ReadyState { get => _explicitNullValueReadyState; set { _explicitNullValueReadyState = value; AdditionalData?.Remove("readyState"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("readyState"); else _explicitNullProperties?.Remove("readyState"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.CompleteRollingRelease200ResponseRollingReleaseCanaryDeploymentReadyState? _explicitNullValueReadyState = default!;
         /// <summary>The readyStateAt property</summary>

@@ -47,6 +47,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         AdminPreviewDeploymentSuffixClear,
         #pragma warning restore CS1591
+        [EnumMember(Value = "admin-project-transfer-request-canceled")]
+        #pragma warning disable CS1591
+        AdminProjectTransferRequestCanceled,
+        #pragma warning restore CS1591
         [EnumMember(Value = "admin-saml-idp-material-deleted")]
         #pragma warning disable CS1591
         AdminSamlIdpMaterialDeleted,
@@ -1675,6 +1679,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         OidcPolicyUsedToObtainAppToken,
         #pragma warning restore CS1591
+        [EnumMember(Value = "organization-admin-grant")]
+        #pragma warning disable CS1591
+        OrganizationAdminGrant,
+        #pragma warning restore CS1591
         [EnumMember(Value = "organization-admin-invite-revoked")]
         #pragma warning disable CS1591
         OrganizationAdminInviteRevoked,
@@ -2414,6 +2422,26 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "project-static-ips-updated")]
         #pragma warning disable CS1591
         ProjectStaticIpsUpdated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "project-transfer-request-accepted")]
+        #pragma warning disable CS1591
+        ProjectTransferRequestAccepted,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "project-transfer-request-canceled")]
+        #pragma warning disable CS1591
+        ProjectTransferRequestCanceled,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "project-transfer-request-created")]
+        #pragma warning disable CS1591
+        ProjectTransferRequestCreated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "project-transfer-request-rejected")]
+        #pragma warning disable CS1591
+        ProjectTransferRequestRejected,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "project-transfer-request-rejected-by-destination")]
+        #pragma warning disable CS1591
+        ProjectTransferRequestRejectedByDestination,
         #pragma warning restore CS1591
         [EnumMember(Value = "project-trusted-ips")]
         #pragma warning disable CS1591

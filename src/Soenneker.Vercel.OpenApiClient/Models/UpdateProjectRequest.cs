@@ -207,7 +207,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>Opt-in to production toolbar on the project level</summary>
         public bool? EnableProductionFeedback { get => _explicitNullValueEnableProductionFeedback; set { _explicitNullValueEnableProductionFeedback = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enableProductionFeedback"); else _explicitNullProperties?.Remove("enableProductionFeedback"); } }
         private bool? _explicitNullValueEnableProductionFeedback = default!;
-        /// <summary>The framework that is being used for this project. When `null` is used no framework is selected</summary>
+        /// <summary>The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the \&quot;Other\&quot; preset and Vercel does not detect the framework.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Vercel.OpenApiClient.Models.UpdateProjectRequestFramework? Framework { get => _explicitNullValueFramework; set { _explicitNullValueFramework = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("framework"); else _explicitNullProperties?.Remove("framework"); } }

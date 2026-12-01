@@ -26,12 +26,12 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>The organizations property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Vercel.OpenApiClient.Models.Organization>? Organizations { get => _explicitNullValueOrganizations; set { _explicitNullValueOrganizations = value; AdditionalData?.Remove("organizations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organizations"); else _explicitNullProperties?.Remove("organizations"); } }
-        private List<global::Soenneker.Vercel.OpenApiClient.Models.Organization>? _explicitNullValueOrganizations = default!;
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.ListOrganizations200ResponseOrganizationsItem>? Organizations { get => _explicitNullValueOrganizations; set { _explicitNullValueOrganizations = value; AdditionalData?.Remove("organizations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organizations"); else _explicitNullProperties?.Remove("organizations"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.ListOrganizations200ResponseOrganizationsItem>? _explicitNullValueOrganizations = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Vercel.OpenApiClient.Models.Organization> Organizations { get => _explicitNullValueOrganizations; set { _explicitNullValueOrganizations = value; AdditionalData?.Remove("organizations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organizations"); else _explicitNullProperties?.Remove("organizations"); } }
-        private List<global::Soenneker.Vercel.OpenApiClient.Models.Organization> _explicitNullValueOrganizations = default!;
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.ListOrganizations200ResponseOrganizationsItem> Organizations { get => _explicitNullValueOrganizations; set { _explicitNullValueOrganizations = value; AdditionalData?.Remove("organizations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organizations"); else _explicitNullProperties?.Remove("organizations"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.ListOrganizations200ResponseOrganizationsItem> _explicitNullValueOrganizations = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.ListOrganizations200Response"/> and sets the default values.
@@ -58,7 +58,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "organizations", n => { Organizations = n.GetCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.Organization>(global::Soenneker.Vercel.OpenApiClient.Models.Organization.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "organizations", n => { Organizations = n.GetCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.ListOrganizations200ResponseOrganizationsItem>(global::Soenneker.Vercel.OpenApiClient.Models.ListOrganizations200ResponseOrganizationsItem.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -68,7 +68,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.Organization>("organizations", Organizations);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.ListOrganizations200ResponseOrganizationsItem>("organizations", Organizations);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

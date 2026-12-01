@@ -34,7 +34,7 @@ namespace Soenneker.Vercel.OpenApiClient.V7.Deployments
         {
         }
         /// <summary>
-        /// List deployments under the authenticated user or team. If a deployment hasn&apos;t finished uploading (is incomplete), the `url` property will have a value of `null`.
+        /// List deployments under the authenticated user or team. If a deployment hasn&apos;t finished uploading (is incomplete), the `url` property will have a value of `null`. To filter by a metadata key, add `meta-&lt;key&gt;=&lt;value&gt;` to the query string. For example, send `meta-prId=42` to get deployments that have `meta.prId` equal to `&quot;42&quot;`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Vercel.OpenApiClient.Models.GetDeployments200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Soenneker.Vercel.OpenApiClient.V7.Deployments
             return await RequestAdapter.SendAsync<global::Soenneker.Vercel.OpenApiClient.Models.GetDeployments200Response>(requestInfo, global::Soenneker.Vercel.OpenApiClient.Models.GetDeployments200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List deployments under the authenticated user or team. If a deployment hasn&apos;t finished uploading (is incomplete), the `url` property will have a value of `null`.
+        /// List deployments under the authenticated user or team. If a deployment hasn&apos;t finished uploading (is incomplete), the `url` property will have a value of `null`. To filter by a metadata key, add `meta-&lt;key&gt;=&lt;value&gt;` to the query string. For example, send `meta-prId=42` to get deployments that have `meta.prId` equal to `&quot;42&quot;`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -80,7 +80,7 @@ namespace Soenneker.Vercel.OpenApiClient.V7.Deployments
             return new global::Soenneker.Vercel.OpenApiClient.V7.Deployments.DeploymentsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List deployments under the authenticated user or team. If a deployment hasn&apos;t finished uploading (is incomplete), the `url` property will have a value of `null`.
+        /// List deployments under the authenticated user or team. If a deployment hasn&apos;t finished uploading (is incomplete), the `url` property will have a value of `null`. To filter by a metadata key, add `meta-&lt;key&gt;=&lt;value&gt;` to the query string. For example, send `meta-prId=42` to get deployments that have `meta.prId` equal to `&quot;42&quot;`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class DeploymentsRequestBuilderGetQueryParameters 
@@ -95,7 +95,7 @@ namespace Soenneker.Vercel.OpenApiClient.V7.Deployments
             [QueryParameter("app")]
             public string App { get; set; }
 #endif
-            /// <summary>Filter deployments based on the branch name</summary>
+            /// <summary>Filter deployments by branch name. This filter matches `gitSource.ref`, `meta.githubCommitRef`, `meta.gitlabCommitRef`, `meta.bitbucketCommitRef`, `meta.cursorOriginCommitRef`, or `meta.gitCommitRef`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("branch")]
@@ -135,7 +135,7 @@ namespace Soenneker.Vercel.OpenApiClient.V7.Deployments
             /// <summary>Filter deployments based on their rollback candidacy</summary>
             [QueryParameter("rollbackCandidate")]
             public bool? RollbackCandidate { get; set; }
-            /// <summary>Filter deployments based on the SHA</summary>
+            /// <summary>Filter deployments by commit SHA. This filter matches `gitSource.sha`, `meta.githubCommitSha`, `meta.gitlabCommitSha`, `meta.bitbucketCommitSha`, `meta.cursorOriginCommitSha`, or `meta.gitCommitSha`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("sha")]

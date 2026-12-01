@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
-    /// <summary>The framework that is being used for this project. When `null` is used no framework is selected</summary>
+    /// <summary>The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \&quot;Other\&quot; preset and Vercel does not detect the framework.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum CreateProjectRequestFramework
     {

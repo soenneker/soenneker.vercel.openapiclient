@@ -767,7 +767,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>The ready property</summary>
         public double? Ready { get => _explicitNullValueReady; set { _explicitNullValueReady = value; AdditionalData?.Remove("ready"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ready"); else _explicitNullProperties?.Remove("ready"); } }
         private double? _explicitNullValueReady = default!;
-        /// <summary>The state of the deployment depending on the process of deploying, or if it is ready or in an error state</summary>
+        /// <summary>The state of the deployment. `READY` shows that the build is ready. `READY` does not show that production serves the deployment. A new production deployment starts to serve production traffic when `readySubstate` changes to `PROMOTED`.</summary>
         public global::Soenneker.Vercel.OpenApiClient.Models.GetDeployment200ResponseOneOf2ReadyState? ReadyState { get => _explicitNullValueReadyState; set { _explicitNullValueReadyState = value; AdditionalData?.Remove("readyState"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("readyState"); else _explicitNullProperties?.Remove("readyState"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.GetDeployment200ResponseOneOf2ReadyState? _explicitNullValueReadyState = default!;
         /// <summary>The readyStateReason property</summary>
@@ -780,7 +780,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public string ReadyStateReason { get => _explicitNullValueReadyStateReason; set { _explicitNullValueReadyStateReason = value; AdditionalData?.Remove("readyStateReason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("readyStateReason"); else _explicitNullProperties?.Remove("readyStateReason"); } }
         private string _explicitNullValueReadyStateReason = default!;
 #endif
-        /// <summary>Substate of deployment when readyState is &apos;READY&apos; Tracks whether or not deployment has seen production traffic: - STAGED: never seen production traffic - ROLLING: in the process of having production traffic gradually transitioned. - PROMOTED: has seen production traffic</summary>
+        /// <summary>The substate of a deployment when `readyState` is `READY`: - `STAGED`: production does not serve the deployment. - `ROLLING`: a rolling release sends part of the production traffic to the deployment. - `PROMOTED`: Vercel promoted the deployment to serve production traffic. The value stays after a newer deployment takes production.</summary>
         public global::Soenneker.Vercel.OpenApiClient.Models.GetDeployment200ResponseOneOf2ReadySubstate? ReadySubstate { get => _explicitNullValueReadySubstate; set { _explicitNullValueReadySubstate = value; AdditionalData?.Remove("readySubstate"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("readySubstate"); else _explicitNullProperties?.Remove("readySubstate"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.GetDeployment200ResponseOneOf2ReadySubstate? _explicitNullValueReadySubstate = default!;
         /// <summary>The regions the deployment exists in</summary>

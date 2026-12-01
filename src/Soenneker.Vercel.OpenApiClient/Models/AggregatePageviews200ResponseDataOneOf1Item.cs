@@ -17,6 +17,12 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("botCategory") is null) { _explicitNullValueBotCategory = default!; _explicitNullProperties?.Remove("botCategory"); }
+            else if (parseNode.GetChildNode("botCategory") is { } nullNodeBotCategory && nullNodeBotCategory.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BotCategory = null;
+            if (parseNode.GetChildNode("botName") is null) { _explicitNullValueBotName = default!; _explicitNullProperties?.Remove("botName"); }
+            else if (parseNode.GetChildNode("botName") is { } nullNodeBotName && nullNodeBotName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BotName = null;
+            if (parseNode.GetChildNode("botStatus") is null) { _explicitNullValueBotStatus = default!; _explicitNullProperties?.Remove("botStatus"); }
+            else if (parseNode.GetChildNode("botStatus") is { } nullNodeBotStatus && nullNodeBotStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BotStatus = null;
             if (parseNode.GetChildNode("browserName") is null) { _explicitNullValueBrowserName = default!; _explicitNullProperties?.Remove("browserName"); }
             else if (parseNode.GetChildNode("browserName") is { } nullNodeBrowserName && nullNodeBrowserName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BrowserName = null;
             if (parseNode.GetChildNode("country") is null) { _explicitNullValueCountry = default!; _explicitNullProperties?.Remove("country"); }
@@ -63,6 +69,36 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The botCategory property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? BotCategory { get => _explicitNullValueBotCategory; set { _explicitNullValueBotCategory = value; AdditionalData?.Remove("botCategory"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("botCategory"); else _explicitNullProperties?.Remove("botCategory"); } }
+        private string? _explicitNullValueBotCategory = default!;
+#nullable restore
+#else
+        public string BotCategory { get => _explicitNullValueBotCategory; set { _explicitNullValueBotCategory = value; AdditionalData?.Remove("botCategory"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("botCategory"); else _explicitNullProperties?.Remove("botCategory"); } }
+        private string _explicitNullValueBotCategory = default!;
+#endif
+        /// <summary>The botName property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? BotName { get => _explicitNullValueBotName; set { _explicitNullValueBotName = value; AdditionalData?.Remove("botName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("botName"); else _explicitNullProperties?.Remove("botName"); } }
+        private string? _explicitNullValueBotName = default!;
+#nullable restore
+#else
+        public string BotName { get => _explicitNullValueBotName; set { _explicitNullValueBotName = value; AdditionalData?.Remove("botName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("botName"); else _explicitNullProperties?.Remove("botName"); } }
+        private string _explicitNullValueBotName = default!;
+#endif
+        /// <summary>The botStatus property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? BotStatus { get => _explicitNullValueBotStatus; set { _explicitNullValueBotStatus = value; AdditionalData?.Remove("botStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("botStatus"); else _explicitNullProperties?.Remove("botStatus"); } }
+        private string? _explicitNullValueBotStatus = default!;
+#nullable restore
+#else
+        public string BotStatus { get => _explicitNullValueBotStatus; set { _explicitNullValueBotStatus = value; AdditionalData?.Remove("botStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("botStatus"); else _explicitNullProperties?.Remove("botStatus"); } }
+        private string _explicitNullValueBotStatus = default!;
+#endif
         /// <summary>The browserName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -289,8 +325,11 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(21)
+            return new Dictionary<string, Action<IParseNode>>(24)
             {
+                { "botCategory", n => { BotCategory = n.GetStringValue(); } },
+                { "botName", n => { BotName = n.GetStringValue(); } },
+                { "botStatus", n => { BotStatus = n.GetStringValue(); } },
                 { "browserName", n => { BrowserName = n.GetStringValue(); } },
                 { "country", n => { Country = n.GetStringValue(); } },
                 { "deviceType", n => { DeviceType = n.GetStringValue(); } },
@@ -321,6 +360,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("botCategory", BotCategory);
+            writer.WriteStringValue("botName", BotName);
+            writer.WriteStringValue("botStatus", BotStatus);
             writer.WriteStringValue("browserName", BrowserName);
             writer.WriteStringValue("country", Country);
             writer.WriteStringValue("deviceType", DeviceType);
