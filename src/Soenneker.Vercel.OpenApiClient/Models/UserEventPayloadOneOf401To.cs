@@ -8,13 +8,13 @@ namespace Soenneker.Vercel.OpenApiClient.Models
     public enum UserEventPayloadOneOf401To
     #pragma warning restore CS1591
     {
+        [EnumMember(Value = "previous")]
+        #pragma warning disable CS1591
+        Previous,
+        #pragma warning restore CS1591
         [EnumMember(Value = "vercel")]
         #pragma warning disable CS1591
         Vercel,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "workos")]
-        #pragma warning disable CS1591
-        Workos,
         #pragma warning restore CS1591
     }
 }

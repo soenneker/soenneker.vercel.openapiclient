@@ -22,7 +22,7 @@ namespace Soenneker.Vercel.OpenApiClient.V7.Deployments
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public DeploymentsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v7/deployments{?app*,branch*,from*,limit*,projectId*,projectIds*,rollbackCandidate*,sha*,since*,slug*,state*,target*,teamId*,to*,until*,users*}", pathParameters)
+        public DeploymentsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v7/deployments{?app*,branch*,creators*,from*,limit*,projectId*,projectIds*,rollbackCandidate*,sha*,since*,slug*,state*,target*,teamId*,to*,until*,users*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Vercel.OpenApiClient.V7.Deployments
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public DeploymentsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v7/deployments{?app*,branch*,from*,limit*,projectId*,projectIds*,rollbackCandidate*,sha*,since*,slug*,state*,target*,teamId*,to*,until*,users*}", rawUrl)
+        public DeploymentsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v7/deployments{?app*,branch*,creators*,from*,limit*,projectId*,projectIds*,rollbackCandidate*,sha*,since*,slug*,state*,target*,teamId*,to*,until*,users*}", rawUrl)
         {
         }
         /// <summary>
@@ -104,6 +104,16 @@ namespace Soenneker.Vercel.OpenApiClient.V7.Deployments
 #else
             [QueryParameter("branch")]
             public string Branch { get; set; }
+#endif
+            /// <summary>Filter out deployments based on their creators.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("creators")]
+            public string? Creators { get; set; }
+#nullable restore
+#else
+            [QueryParameter("creators")]
+            public string Creators { get; set; }
 #endif
             /// <summary>Gets the deployment created after this Date timestamp. (default: current time)</summary>
             [Obsolete("")]
@@ -196,6 +206,7 @@ namespace Soenneker.Vercel.OpenApiClient.V7.Deployments
             [QueryParameter("until")]
             public double? Until { get; set; }
             /// <summary>Filter out deployments based on users who have created the deployment.</summary>
+            [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("users")]
