@@ -120,6 +120,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("ciInvocations") is { } nullNodeCiInvocations && nullNodeCiInvocations.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiInvocations = null;
             if (parseNode.GetChildNode("ciLogs") is null) { _explicitNullValueCiLogs = default!; _explicitNullProperties?.Remove("ciLogs"); }
             else if (parseNode.GetChildNode("ciLogs") is { } nullNodeCiLogs && nullNodeCiLogs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiLogs = null;
+            if (parseNode.GetChildNode("ciRepository") is null) { _explicitNullValueCiRepository = default!; _explicitNullProperties?.Remove("ciRepository"); }
+            else if (parseNode.GetChildNode("ciRepository") is { } nullNodeCiRepository && nullNodeCiRepository.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CiRepository = null;
             if (parseNode.GetChildNode("codeChecks") is null) { _explicitNullValueCodeChecks = default!; _explicitNullProperties?.Remove("codeChecks"); }
             else if (parseNode.GetChildNode("codeChecks") is { } nullNodeCodeChecks && nullNodeCodeChecks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CodeChecks = null;
             if (parseNode.GetChildNode("codeOwners") is null) { _explicitNullValueCodeOwners = default!; _explicitNullProperties?.Remove("codeOwners"); }
@@ -1145,6 +1147,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 #else
         public List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> CiLogs { get => _explicitNullValueCiLogs; set { _explicitNullValueCiLogs = value; AdditionalData?.Remove("ciLogs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ciLogs"); else _explicitNullProperties?.Remove("ciLogs"); } }
         private List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> _explicitNullValueCiLogs = default!;
+#endif
+        /// <summary>Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?>? CiRepository { get => _explicitNullValueCiRepository; set { _explicitNullValueCiRepository = value; AdditionalData?.Remove("ciRepository"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ciRepository"); else _explicitNullProperties?.Remove("ciRepository"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?>? _explicitNullValueCiRepository = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> CiRepository { get => _explicitNullValueCiRepository; set { _explicitNullValueCiRepository = value; AdditionalData?.Remove("ciRepository"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ciRepository"); else _explicitNullProperties?.Remove("ciRepository"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> _explicitNullValueCiRepository = default!;
 #endif
         /// <summary>Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -3729,7 +3741,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(307)
+            return new Dictionary<string, Action<IParseNode>>(308)
             {
                 { "accessGroup", n => { AccessGroup = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "agent", n => { Agent = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
@@ -3782,6 +3794,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "cacheArtifactUsageEvent", n => { CacheArtifactUsageEvent = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "ciInvocations", n => { CiInvocations = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "ciLogs", n => { CiLogs = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
+                { "ciRepository", n => { CiRepository = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "codeChecks", n => { CodeChecks = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "codeOwners", n => { CodeOwners = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "concurrentBuilds", n => { ConcurrentBuilds = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
@@ -4098,6 +4111,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("cacheArtifactUsageEvent", CacheArtifactUsageEvent);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("ciInvocations", CiInvocations);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("ciLogs", CiLogs);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("ciRepository", CiRepository);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("codeChecks", CodeChecks);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("codeOwners", CodeOwners);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("concurrentBuilds", ConcurrentBuilds);

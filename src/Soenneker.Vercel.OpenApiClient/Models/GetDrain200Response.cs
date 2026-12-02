@@ -29,6 +29,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("disabledBy") is { } nullNodeDisabledBy && nullNodeDisabledBy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisabledBy = null;
             if (parseNode.GetChildNode("disabledReason") is null) { _explicitNullValueDisabledReason = default!; _explicitNullProperties?.Remove("disabledReason"); }
             else if (parseNode.GetChildNode("disabledReason") is { } nullNodeDisabledReason && nullNodeDisabledReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisabledReason = null;
+            if (parseNode.GetChildNode("enableAutoPause") is null) { _explicitNullValueEnableAutoPause = default!; _explicitNullProperties?.Remove("enableAutoPause"); }
+            else if (parseNode.GetChildNode("enableAutoPause") is { } nullNodeEnableAutoPause && nullNodeEnableAutoPause.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnableAutoPause = null;
             if (parseNode.GetChildNode("filterV2") is null) { _explicitNullValueFilterV2 = default!; _explicitNullProperties?.Remove("filterV2"); }
             else if (parseNode.GetChildNode("filterV2") is { } nullNodeFilterV2 && nullNodeFilterV2.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FilterV2 = null;
             if (parseNode.GetChildNode("firstErrorTimestamp") is null) { _explicitNullValueFirstErrorTimestamp = default!; _explicitNullProperties?.Remove("firstErrorTimestamp"); }
@@ -96,6 +98,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>The disabledReason property</summary>
         public global::Soenneker.Vercel.OpenApiClient.Models.GetDrain200ResponseDisabledReason? DisabledReason { get => _explicitNullValueDisabledReason; set { _explicitNullValueDisabledReason = value; AdditionalData?.Remove("disabledReason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disabledReason"); else _explicitNullProperties?.Remove("disabledReason"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.GetDrain200ResponseDisabledReason? _explicitNullValueDisabledReason = default!;
+        /// <summary>Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way.</summary>
+        public bool? EnableAutoPause { get => _explicitNullValueEnableAutoPause; set { _explicitNullValueEnableAutoPause = value; AdditionalData?.Remove("enableAutoPause"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enableAutoPause"); else _explicitNullProperties?.Remove("enableAutoPause"); } }
+        private bool? _explicitNullValueEnableAutoPause = default!;
         /// <summary>The filterV2 property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -218,7 +223,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(18)
+            return new Dictionary<string, Action<IParseNode>>(19)
             {
                 { "createdAt", n => { CreatedAt = n.GetDoubleValue(); } },
                 { "delivery", n => { Delivery = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.GetDrain200ResponseDelivery>(global::Soenneker.Vercel.OpenApiClient.Models.GetDrain200ResponseDelivery.CreateFromDiscriminatorValue); } },
@@ -226,6 +231,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "disabledAt", n => { DisabledAt = n.GetDoubleValue(); } },
                 { "disabledBy", n => { DisabledBy = n.GetStringValue(); } },
                 { "disabledReason", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.GetDrain200ResponseDisabledReason>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDisabledReason = default; _explicitNullProperties?.Remove("disabledReason"); AdditionalData["disabledReason"] = unknown; } else { DisabledReason = parsed; AdditionalData.Remove("disabledReason"); } } },
+                { "enableAutoPause", n => { EnableAutoPause = n.GetBoolValue(); } },
                 { "filterV2", n => { FilterV2 = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.GetDrain200ResponseFilterV2>(global::Soenneker.Vercel.OpenApiClient.Models.GetDrain200ResponseFilterV2.CreateFromDiscriminatorValue); } },
                 { "firstErrorTimestamp", n => { FirstErrorTimestamp = n.GetDoubleValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
@@ -253,6 +259,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteDoubleValue("disabledAt", DisabledAt);
             writer.WriteStringValue("disabledBy", DisabledBy);
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.GetDrain200ResponseDisabledReason>("disabledReason", DisabledReason);
+            writer.WriteBoolValue("enableAutoPause", EnableAutoPause);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.GetDrain200ResponseFilterV2>("filterV2", FilterV2);
             writer.WriteDoubleValue("firstErrorTimestamp", FirstErrorTimestamp);
             writer.WriteStringValue("id", Id);
