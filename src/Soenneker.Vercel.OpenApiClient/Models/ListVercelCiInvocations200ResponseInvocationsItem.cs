@@ -143,7 +143,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public string RepositoryKey { get => _explicitNullValueRepositoryKey; set { _explicitNullValueRepositoryKey = value; AdditionalData?.Remove("repositoryKey"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repositoryKey"); else _explicitNullProperties?.Remove("repositoryKey"); } }
         private string _explicitNullValueRepositoryKey = default!;
 #endif
-        /// <summary>The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → &quot;failed&quot;; any (non-cascade) skipped job → &quot;skipped&quot;; else &quot;succeeded&quot;. Present on completed invocations written after the field shipped; absent on older rows.</summary>
+        /// <summary>The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → &quot;canceled&quot;; else any failed job → &quot;failed&quot;; any (non-cascade) skipped job → &quot;skipped&quot;; else &quot;succeeded&quot;. Present on completed invocations written after the field shipped; absent on older rows.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocations200ResponseInvocationsItemRunConclusion? RunConclusion { get => _explicitNullValueRunConclusion; set { _explicitNullValueRunConclusion = value; AdditionalData?.Remove("runConclusion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("runConclusion"); else _explicitNullProperties?.Remove("runConclusion"); } }

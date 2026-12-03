@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
     /// <summary>
-    /// The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → &quot;failed&quot;; any (non-cascade) skipped job → &quot;skipped&quot;; else &quot;succeeded&quot;. Present on completed invocations written after the field shipped; absent on older rows.
+    /// The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → &quot;canceled&quot;; else any failed job → &quot;failed&quot;; any (non-cascade) skipped job → &quot;skipped&quot;; else &quot;succeeded&quot;. Present on completed invocations written after the field shipped; absent on older rows.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ListVercelCiInvocationAttempts200ResponseAttemptsItemRunConclusion : IAdditionalDataHolder, IParsable

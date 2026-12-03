@@ -26,7 +26,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>Whether the Organization&apos;s Directory Sync or the team&apos;s own directory governs the team&apos;s memberships.</summary>
         public global::Soenneker.Vercel.OpenApiClient.Models.PutOrganizationTeamDsyncRequestDsyncMode? DsyncMode { get => _explicitNullValueDsyncMode; set { _explicitNullValueDsyncMode = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dsyncMode"); else _explicitNullProperties?.Remove("dsyncMode"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.PutOrganizationTeamDsyncRequestDsyncMode? _explicitNullValueDsyncMode = default!;
-        /// <summary>Change the root team&apos;s mode even if it would leave it without an owner or the acting admin without the Owner role on it.</summary>
+        /// <summary>Change the root team&apos;s mode even if it would leave it without an owner or an Organization Admin.</summary>
         public bool? OverrideLockout { get => _explicitNullValueOverrideLockout; set { _explicitNullValueOverrideLockout = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("overrideLockout"); else _explicitNullProperties?.Remove("overrideLockout"); } }
         private bool? _explicitNullValueOverrideLockout = default!;
         /// <summary>

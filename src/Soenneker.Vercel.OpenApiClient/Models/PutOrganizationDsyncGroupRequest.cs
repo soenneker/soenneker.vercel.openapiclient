@@ -23,7 +23,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("overrideLockout") is { } nullNodeOverrideLockout && nullNodeOverrideLockout.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OverrideLockout = null;
         }
 
-        /// <summary>The assignments property</summary>
+        /// <summary>The group&apos;s configuration. Empty assignments record an explicit decision to grant the group no access.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Vercel.OpenApiClient.Models.PutOrganizationDsyncGroupRequestAssignments? Assignments { get => _explicitNullValueAssignments; set { _explicitNullValueAssignments = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assignments"); else _explicitNullProperties?.Remove("assignments"); } }
@@ -33,7 +33,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public global::Soenneker.Vercel.OpenApiClient.Models.PutOrganizationDsyncGroupRequestAssignments Assignments { get => _explicitNullValueAssignments; set { _explicitNullValueAssignments = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assignments"); else _explicitNullProperties?.Remove("assignments"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.PutOrganizationDsyncGroupRequestAssignments _explicitNullValueAssignments = default!;
 #endif
-        /// <summary>Save even if the change would leave the root team without an owner or the acting admin without the Owner role on it.</summary>
+        /// <summary>Save even if the change would leave the root team without an owner or an Organization Admin.</summary>
         public bool? OverrideLockout { get => _explicitNullValueOverrideLockout; set { _explicitNullValueOverrideLockout = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("overrideLockout"); else _explicitNullProperties?.Remove("overrideLockout"); } }
         private bool? _explicitNullValueOverrideLockout = default!;
         /// <summary>

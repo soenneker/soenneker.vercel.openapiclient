@@ -3079,6 +3079,9 @@
           "404": {
             "description": ""
           },
+          "409": {
+            "description": ""
+          },
           "410": {
             "description": ""
           },
@@ -3755,6 +3758,9 @@
             "description": "You do not have permission to access this resource."
           },
           "404": {
+            "description": ""
+          },
+          "409": {
             "description": ""
           },
           "410": {
@@ -29749,13 +29755,6 @@
                           "type": "object",
                           "description": "The team that owns the deployment if any"
                         },
-                        "ttyBuildLogs": {
-                          "type": "boolean",
-                          "enum": [
-                            false,
-                            true
-                          ]
-                        },
                         "type": {
                           "type": "string",
                           "enum": [
@@ -31328,13 +31327,6 @@
                           ],
                           "type": "object",
                           "description": "The team that owns the deployment if any"
-                        },
-                        "ttyBuildLogs": {
-                          "type": "boolean",
-                          "enum": [
-                            false,
-                            true
-                          ]
                         },
                         "type": {
                           "type": "string",
@@ -38873,13 +38865,6 @@
                           ],
                           "type": "object",
                           "description": "The team that owns the deployment if any"
-                        },
-                        "ttyBuildLogs": {
-                          "type": "boolean",
-                          "enum": [
-                            false,
-                            true
-                          ]
                         },
                         "type": {
                           "type": "string",
@@ -46974,13 +46959,6 @@
                       ],
                       "type": "object",
                       "description": "The team that owns the deployment if any"
-                    },
-                    "ttyBuildLogs": {
-                      "type": "boolean",
-                      "enum": [
-                        false,
-                        true
-                      ]
                     },
                     "type": {
                       "type": "string",
@@ -79505,6 +79483,27 @@
                       "type": "string",
                       "description": "The ID of the billing plan the resource is subscribed to, if applicable"
                     },
+                    "credentialTypes": {
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "oidc",
+                          "static"
+                        ],
+                        "description": "The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens"
+                      },
+                      "type": "array",
+                      "description": "The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens"
+                    },
+                    "credentialTypesSource": {
+                      "type": "string",
+                      "enum": [
+                        "global",
+                        "integration",
+                        "resource"
+                      ],
+                      "description": "Where `credentialTypes` come from: `resource` when the resource has its own, `integration` for the integration's default, `global` for Vercel's default. Unless `resource`, the resource follows that default and Update Resource can set its own."
+                    },
                     "customClaims": {
                       "properties": {
                         "claimRules": {
@@ -79713,6 +79712,8 @@
                     }
                   },
                   "required": [
+                    "credentialTypes",
+                    "credentialTypesSource",
                     "id",
                     "internalId",
                     "name",
@@ -101537,7 +101538,7 @@
     },
     "/v1/organizations/{organizationId}/teams/{targetTeamId}": {
       "delete": {
-        "description": "Delete a team from an organization. This endpoint is in private beta. Contact your Vercel account team for access.",
+        "description": "Delete a team in an organization. This call deletes the team. The team does not continue as a team outside the organization. Vercel deletes the projects, domains, aliases, and deployments of the team in the background. After the call, `GET /v2/teams/{teamId}` returns `403` (`Not authorized`), not `404`. The team does not appear in `GET /v1/organizations/{organizationId}/teams`. This endpoint is in private beta. Contact your Vercel account team for access.",
         "operationId": "removeOrganizationTeam",
         "security": [
           {
@@ -101606,12 +101607,12 @@
           },
           {
             "name": "targetTeamId",
-            "description": "The ID of the team to remove.",
+            "description": "The ID of the team to delete.",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
-              "description": "The ID of the team to remove."
+              "description": "The ID of the team to delete."
             }
           }
         ]
@@ -101619,7 +101620,7 @@
     },
     "/v1/organizations/{organizationId}/teams/{targetTeamId}/dsync": {
       "put": {
-        "description": "Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. The root team can follow the Organization's Directory Sync only when no group grants OrgAdmin or at least one OrgAdmin group also grants the Owner role on it. A change of the root team that would leave it without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.",
+        "description": "Select whether one Organization team's memberships are governed by the Organization's Directory Sync or by the team's own directory. The team's own directory connection is kept either way. Before the Organization's Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.",
         "operationId": "putOrganizationTeamDsync",
         "security": [
           {
@@ -101739,7 +101740,7 @@
                   },
                   "overrideLockout": {
                     "type": "boolean",
-                    "description": "Change the root team's mode even if it would leave it without an owner or the acting admin without the Owner role on it."
+                    "description": "Change the root team's mode even if it would leave it without an owner or an Organization Admin."
                   }
                 }
               }
@@ -101858,7 +101859,7 @@
     },
     "/v1/organizations/{organizationId}/dsync/groups/{groupId}": {
       "put": {
-        "description": "Create or replace one organization's Directory Sync group configuration. The directory starts syncing when at least one group grants OrgAdmin. A group that grants OrgAdmin must also grant the Owner role on the organization's root team, as its default role or for that team. A save that would leave the root team without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.",
+        "description": "Create or replace one organization's Directory Sync group configuration. A save never starts the Organization's Directory Sync; before it starts syncing, saved configurations take effect once it does. While it is syncing, a save that would leave the root team without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.",
         "operationId": "putOrganizationDsyncGroup",
         "security": [
           {
@@ -101968,6 +101969,7 @@
                 ],
                 "properties": {
                   "assignments": {
+                    "description": "The group's configuration. Empty assignments record an explicit decision to grant the group no access.",
                     "type": "object",
                     "additionalProperties": false,
                     "properties": {
@@ -102032,7 +102034,7 @@
                   },
                   "overrideLockout": {
                     "type": "boolean",
-                    "description": "Save even if the change would leave the root team without an owner or the acting admin without the Owner role on it."
+                    "description": "Save even if the change would leave the root team without an owner or an Organization Admin."
                   }
                 }
               }
@@ -102041,7 +102043,7 @@
         }
       },
       "delete": {
-        "description": "Delete one organization's Directory Sync group configuration. The last group granting OrgAdmin cannot be removed. A deletion that would leave the root team without an owner, or take the Owner role on it from the acting admin, is refused with `organization_lockout` unless `overrideLockout` is set.",
+        "description": "Delete one organization's Directory Sync group configuration. The last group granting OrgAdmin cannot be removed. While the Organization's Directory Sync is on, a deletion that would leave the root team without an owner or an Organization Admin is refused with `organization_lockout` unless `overrideLockout` is set.",
         "operationId": "deleteOrganizationDsyncGroup",
         "security": [
           {
@@ -102108,12 +102110,12 @@
           },
           {
             "name": "overrideLockout",
-            "description": "Delete even if it would leave the root team without an owner or the acting admin without the Owner role on it.",
+            "description": "Delete even if it would leave the root team without an owner or an Organization Admin.",
             "in": "query",
             "required": false,
             "schema": {
               "type": "boolean",
-              "description": "Delete even if it would leave the root team without an owner or the acting admin without the Owner role on it."
+              "description": "Delete even if it would leave the root team without an owner or an Organization Admin."
             }
           },
           {
@@ -152858,7 +152860,7 @@
     },
     "/v1/projects/{idOrName}/avatar": {
       "post": {
-        "description": "Upload an image as the avatar of the project identified by `idOrName`. The request body is the raw bytes of a JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG payloads are sanitized and optimized server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar` value. The actual upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event emission) lives in the shared `@api/project-avatar-upload` helper so it can be reused by background workers.",
+        "description": "Upload an image as the avatar of the project identified by `idOrName`. The request body is the raw bytes of a JPG, PNG, or SVG image; the `Content-Type` header must declare which. SVG payloads are sanitized and optimized server-side before storage. The final SHA-1 of the stored bytes becomes the project's `avatar` value. By default, also clears `avatarDarkMode` so the uploaded image is used in both themes until a later deployment detects a dark icon. An explicit colorScheme updates only that variant. The actual upload pipeline (validation, sanitization, S3 write, conditional `updateProject`, and event emission) lives in the shared `@api/project-avatar-upload` helper so it can be reused by background workers.",
         "operationId": "uploadProjectAvatar",
         "security": [
           {
@@ -161120,7 +161122,7 @@
         }
       },
       "delete": {
-        "description": "Remove the avatar of the project identified by `idOrName`. Deletes the chosen avatar field so the next production deploy can run auto-detection again. Does not delete the stored image.",
+        "description": "Remove the avatar of the project identified by `idOrName`. By default, removes both light and dark variants. An explicit colorScheme removes only that variant. The next production deploy can run auto-detection again. Does not delete the stored image.",
         "operationId": "deleteProjectAvatar",
         "security": [
           {
@@ -200107,7 +200109,37 @@
                         },
                         "changes": {
                           "items": {
-                            "type": "object"
+                            "type": "object",
+                            "properties": {
+                              "creator": {
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "description": "The principal's ID; for an integration, its configuration ID."
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "app",
+                                      "integration",
+                                      "project",
+                                      "system",
+                                      "user"
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "description": "The display name of an app or integration creator, when available."
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "Who made the change. Unset on changes recorded without a creator."
+                              }
+                            }
                           },
                           "type": "array"
                         },
@@ -201696,7 +201728,37 @@
                         },
                         "changes": {
                           "items": {
-                            "type": "object"
+                            "type": "object",
+                            "properties": {
+                              "creator": {
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "description": "The principal's ID; for an integration, its configuration ID."
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "app",
+                                      "integration",
+                                      "project",
+                                      "system",
+                                      "user"
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "description": "The display name of an app or integration creator, when available."
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "Who made the change. Unset on changes recorded without a creator."
+                              }
+                            }
                           },
                           "type": "array"
                         },
@@ -203285,7 +203347,37 @@
                           },
                           "changes": {
                             "items": {
-                              "type": "object"
+                              "type": "object",
+                              "properties": {
+                                "creator": {
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "description": "The principal's ID; for an integration, its configuration ID."
+                                    },
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "app",
+                                        "integration",
+                                        "project",
+                                        "system",
+                                        "user"
+                                      ]
+                                    },
+                                    "name": {
+                                      "type": "string",
+                                      "description": "The display name of an app or integration creator, when available."
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "type"
+                                  ],
+                                  "type": "object",
+                                  "description": "Who made the change. Unset on changes recorded without a creator."
+                                }
+                              }
                             },
                             "type": "array"
                           },
@@ -204923,7 +205015,37 @@
                         },
                         "changes": {
                           "items": {
-                            "type": "object"
+                            "type": "object",
+                            "properties": {
+                              "creator": {
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "description": "The principal's ID; for an integration, its configuration ID."
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "app",
+                                      "integration",
+                                      "project",
+                                      "system",
+                                      "user"
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "description": "The display name of an app or integration creator, when available."
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "Who made the change. Unset on changes recorded without a creator."
+                              }
+                            }
                           },
                           "type": "array"
                         },
@@ -209303,7 +209425,37 @@
                     },
                     "changes": {
                       "items": {
-                        "type": "object"
+                        "type": "object",
+                        "properties": {
+                          "creator": {
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "description": "The principal's ID; for an integration, its configuration ID."
+                              },
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "app",
+                                  "integration",
+                                  "project",
+                                  "system",
+                                  "user"
+                                ]
+                              },
+                              "name": {
+                                "type": "string",
+                                "description": "The display name of an app or integration creator, when available."
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "type"
+                            ],
+                            "type": "object",
+                            "description": "Who made the change. Unset on changes recorded without a creator."
+                          }
+                        }
                       },
                       "type": "array"
                     },
@@ -210992,6 +211144,24 @@
         },
         "parameters": [
           {
+            "description": "The Team identifier to perform the request on behalf of.",
+            "in": "query",
+            "name": "teamId",
+            "schema": {
+              "type": "string",
+              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            }
+          },
+          {
+            "description": "The Team slug to perform the request on behalf of.",
+            "in": "query",
+            "name": "slug",
+            "schema": {
+              "type": "string",
+              "example": "my-team-url-slug"
+            }
+          },
+          {
             "description": "The deployed configVersion for the firewall configuration",
             "in": "path",
             "name": "configVersion",
@@ -211028,7 +211198,37 @@
                     },
                     "changes": {
                       "items": {
-                        "type": "object"
+                        "type": "object",
+                        "properties": {
+                          "creator": {
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "description": "The principal's ID; for an integration, its configuration ID."
+                              },
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "app",
+                                  "integration",
+                                  "project",
+                                  "system",
+                                  "user"
+                                ]
+                              },
+                              "name": {
+                                "type": "string",
+                                "description": "The display name of an app or integration creator, when available."
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "type"
+                            ],
+                            "type": "object",
+                            "description": "Who made the change. Unset on changes recorded without a creator."
+                          }
+                        }
                       },
                       "type": "array"
                     },
@@ -212631,6 +212831,24 @@
           }
         },
         "parameters": [
+          {
+            "description": "The Team identifier to perform the request on behalf of.",
+            "in": "query",
+            "name": "teamId",
+            "schema": {
+              "type": "string",
+              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            }
+          },
+          {
+            "description": "The Team slug to perform the request on behalf of.",
+            "in": "query",
+            "name": "slug",
+            "schema": {
+              "type": "string",
+              "example": "my-team-url-slug"
+            }
+          },
           {
             "description": "The deployed configVersion for the firewall configuration",
             "in": "path",
@@ -226884,6 +227102,10 @@
                                   {
                                     "const": "skipped",
                                     "type": "string"
+                                  },
+                                  {
+                                    "const": "canceled",
+                                    "type": "string"
                                   }
                                 ]
                               }
@@ -226918,7 +227140,7 @@
                             ]
                           },
                           "runConclusion": {
-                            "description": "The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → \"failed\"; any (non-cascade) skipped job → \"skipped\"; else \"succeeded\". Present on completed invocations written after the field shipped; absent on older rows.",
+                            "description": "The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → \"canceled\"; else any failed job → \"failed\"; any (non-cascade) skipped job → \"skipped\"; else \"succeeded\". Present on completed invocations written after the field shipped; absent on older rows.",
                             "type": "object",
                             "properties": {
                               "result": {
@@ -226933,6 +227155,10 @@
                                   },
                                   {
                                     "const": "skipped",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "const": "canceled",
                                     "type": "string"
                                   }
                                 ]
@@ -228773,6 +228999,10 @@
                                   {
                                     "const": "skipped",
                                     "type": "string"
+                                  },
+                                  {
+                                    "const": "canceled",
+                                    "type": "string"
                                   }
                                 ]
                               }
@@ -228807,7 +229037,7 @@
                             ]
                           },
                           "runConclusion": {
-                            "description": "The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → \"failed\"; any (non-cascade) skipped job → \"skipped\"; else \"succeeded\". Present on completed invocations written after the field shipped; absent on older rows.",
+                            "description": "The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → \"canceled\"; else any failed job → \"failed\"; any (non-cascade) skipped job → \"skipped\"; else \"succeeded\". Present on completed invocations written after the field shipped; absent on older rows.",
                             "type": "object",
                             "properties": {
                               "result": {
@@ -228822,6 +229052,10 @@
                                   },
                                   {
                                     "const": "skipped",
+                                    "type": "string"
+                                  },
+                                  {
+                                    "const": "canceled",
                                     "type": "string"
                                   }
                                 ]
@@ -229308,6 +229542,10 @@
                                 {
                                   "const": "skipped",
                                   "type": "string"
+                                },
+                                {
+                                  "const": "canceled",
+                                  "type": "string"
                                 }
                               ]
                             }
@@ -229342,7 +229580,7 @@
                           ]
                         },
                         "runConclusion": {
-                          "description": "The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → \"failed\"; any (non-cascade) skipped job → \"skipped\"; else \"succeeded\". Present on completed invocations written after the field shipped; absent on older rows.",
+                          "description": "The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → \"canceled\"; else any failed job → \"failed\"; any (non-cascade) skipped job → \"skipped\"; else \"succeeded\". Present on completed invocations written after the field shipped; absent on older rows.",
                           "type": "object",
                           "properties": {
                             "result": {
@@ -229357,6 +229595,10 @@
                                 },
                                 {
                                   "const": "skipped",
+                                  "type": "string"
+                                },
+                                {
+                                  "const": "canceled",
                                   "type": "string"
                                 }
                               ]
@@ -230268,6 +230510,10 @@
                                 {
                                   "const": "skipped",
                                   "type": "string"
+                                },
+                                {
+                                  "const": "canceled",
+                                  "type": "string"
                                 }
                               ]
                             }
@@ -230302,7 +230548,7 @@
                           ]
                         },
                         "runConclusion": {
-                          "description": "The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any failed job → \"failed\"; any (non-cascade) skipped job → \"skipped\"; else \"succeeded\". Present on completed invocations written after the field shipped; absent on older rows.",
+                          "description": "The aggregate outcome of every job in the invocation. Omitted while jobs are still running. Any canceled job → \"canceled\"; else any failed job → \"failed\"; any (non-cascade) skipped job → \"skipped\"; else \"succeeded\". Present on completed invocations written after the field shipped; absent on older rows.",
                           "type": "object",
                           "properties": {
                             "result": {
@@ -230317,6 +230563,10 @@
                                 },
                                 {
                                   "const": "skipped",
+                                  "type": "string"
+                                },
+                                {
+                                  "const": "canceled",
                                   "type": "string"
                                 }
                               ]
@@ -240173,6 +240423,786 @@
                             "type": "number",
                             "description": "The expiration configured by the project retention policy"
                           },
+                          "gitSource": {
+                            "oneOf": [
+                              {
+                                "properties": {
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "oneOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "number"
+                                      }
+                                    ]
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "github"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "repoId",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "org": {
+                                    "type": "string"
+                                  },
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "github"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "org",
+                                  "repo",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "host": {
+                                    "type": "string"
+                                  },
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "oneOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "number"
+                                      }
+                                    ]
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "github-custom-host"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "host",
+                                  "repoId",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "host": {
+                                    "type": "string"
+                                  },
+                                  "org": {
+                                    "type": "string"
+                                  },
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "github-custom-host"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "host",
+                                  "org",
+                                  "repo",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "oneOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "number"
+                                      }
+                                    ]
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "github-limited"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "repoId",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "org": {
+                                    "type": "string"
+                                  },
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "github-limited"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "org",
+                                  "repo",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "projectId": {
+                                    "oneOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "number"
+                                      }
+                                    ]
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "gitlab"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "projectId",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "repoUuid": {
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "bitbucket"
+                                    ]
+                                  },
+                                  "workspaceUuid": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "repoUuid",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "owner": {
+                                    "type": "string"
+                                  },
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "slug": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "bitbucket"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "owner",
+                                  "slug",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "commitMetadata": {
+                                    "properties": {
+                                      "author": {
+                                        "properties": {
+                                          "date": {
+                                            "type": "string"
+                                          },
+                                          "email": {
+                                            "type": "string"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "date",
+                                          "email",
+                                          "name"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "committer": {
+                                        "properties": {
+                                          "date": {
+                                            "type": "string"
+                                          },
+                                          "email": {
+                                            "type": "string"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "date",
+                                          "email",
+                                          "name"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "message": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "author",
+                                      "committer",
+                                      "message"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "org": {
+                                    "type": "string"
+                                  },
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "type": "string"
+                                  },
+                                  "repoPushedAt": {
+                                    "type": "number"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "vercel"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "repoId",
+                                  "sha",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "owner": {
+                                    "type": "string",
+                                    "description": "Owner (namespace) slug."
+                                  },
+                                  "prId": {
+                                    "nullable": true,
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "nullable": true,
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "type": "string",
+                                    "description": "Origin repository id."
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "cursor-origin"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "repoId",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "gitUrl": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "custom"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "gitUrl",
+                                  "ref",
+                                  "sha",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "org": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "type": "number"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "github"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "ref",
+                                  "repoId",
+                                  "sha",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "host": {
+                                    "type": "string"
+                                  },
+                                  "org": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "type": "number"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "github-custom-host"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "host",
+                                  "ref",
+                                  "repoId",
+                                  "sha",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "org": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "type": "number"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "github-limited"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "ref",
+                                  "repoId",
+                                  "sha",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "projectId": {
+                                    "type": "number"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "gitlab"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "projectId",
+                                  "ref",
+                                  "sha",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "owner": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "repoUuid": {
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "slug": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "bitbucket"
+                                    ]
+                                  },
+                                  "workspaceUuid": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "ref",
+                                  "repoUuid",
+                                  "sha",
+                                  "type",
+                                  "workspaceUuid"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "commitMetadata": {
+                                    "properties": {
+                                      "author": {
+                                        "properties": {
+                                          "date": {
+                                            "type": "string"
+                                          },
+                                          "email": {
+                                            "type": "string"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "date",
+                                          "email",
+                                          "name"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "committer": {
+                                        "properties": {
+                                          "date": {
+                                            "type": "string"
+                                          },
+                                          "email": {
+                                            "type": "string"
+                                          },
+                                          "name": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "date",
+                                          "email",
+                                          "name"
+                                        ],
+                                        "type": "object"
+                                      },
+                                      "message": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "author",
+                                      "committer",
+                                      "message"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "org": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "type": "string"
+                                  },
+                                  "repoPushedAt": {
+                                    "type": "number"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "vercel"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "org",
+                                  "ref",
+                                  "repo",
+                                  "sha",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              },
+                              {
+                                "properties": {
+                                  "owner": {
+                                    "type": "string"
+                                  },
+                                  "ref": {
+                                    "type": "string"
+                                  },
+                                  "repo": {
+                                    "type": "string"
+                                  },
+                                  "repoId": {
+                                    "type": "string"
+                                  },
+                                  "sha": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "cursor-origin"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "owner",
+                                  "ref",
+                                  "repo",
+                                  "repoId",
+                                  "sha",
+                                  "type"
+                                ],
+                                "type": "object",
+                                "description": "The Git source the deployment was created from, if any."
+                              }
+                            ]
+                          },
+                          "id": {
+                            "type": "string",
+                            "description": "The unique identifier of the deployment. Same value as `uid`.",
+                            "example": "dpl_2euZBFqxYdDMDG1jTrHFnNZ2eUVa"
+                          },
                           "inspectorUrl": {
                             "nullable": true,
                             "type": "string",
@@ -240230,6 +241260,11 @@
                             ],
                             "description": "Indicates if the deployment encountered an out-of-memory error.",
                             "example": "out-of-memory"
+                          },
+                          "ownerId": {
+                            "type": "string",
+                            "description": "The unique ID of the user or team the deployment belongs to.",
+                            "example": "team_LLHUOMOoDlqOp8wPE4kFo9pE"
                           },
                           "passiveConnectConfigurationId": {
                             "type": "string",
@@ -240708,6 +241743,29 @@
                             "description": "On which environment has the deployment been deployed to.",
                             "example": "production"
                           },
+                          "team": {
+                            "properties": {
+                              "avatar": {
+                                "type": "string"
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "slug": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "slug"
+                            ],
+                            "type": "object",
+                            "description": "The team the deployment belongs to."
+                          },
                           "type": {
                             "type": "string",
                             "enum": [
@@ -240736,10 +241794,13 @@
                           "created",
                           "createdAt",
                           "creator",
+                          "id",
                           "inspectorUrl",
                           "name",
+                          "ownerId",
                           "projectId",
                           "readyState",
+                          "team",
                           "type",
                           "uid",
                           "url"
@@ -248431,6 +249492,41 @@
                   "boardId": {
                     "type": "string"
                   },
+                  "channelId": {
+                    "type": "string"
+                  },
+                  "environment": {
+                    "type": "string"
+                  },
+                  "operationId": {
+                    "type": "string"
+                  },
+                  "projectId": {
+                    "type": "string",
+                    "description": "Set when a deployment asked, which a user event has no author for."
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "syncId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "boardId",
+                  "channelId",
+                  "operationId",
+                  "source",
+                  "syncId"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "boardId": {
+                    "type": "string"
+                  },
                   "operationId": {
                     "type": "string"
                   },
@@ -250679,6 +251775,7 @@
                         "read-write:integration-resource",
                         "read-write:kms",
                         "read-write:messageboard",
+                        "read-write:page-integrity",
                         "read-write:project",
                         "read-write:project-env-vars",
                         "read-write:project-env-vars-non-production",
@@ -250691,6 +251788,7 @@
                         "read-write:remote-cache",
                         "read-write:sandbox",
                         "read-write:schedule",
+                        "read-write:team-firewall",
                         "read-write:team-members",
                         "read-write:vcr",
                         "read-write:vercel-ci",
@@ -250718,6 +251816,7 @@
                         "read:kms",
                         "read:messageboard",
                         "read:monitoring",
+                        "read:page-integrity",
                         "read:project",
                         "read:project-env-vars-non-production",
                         "read:project-env-vars-production",
@@ -250729,6 +251828,7 @@
                         "read:schedule",
                         "read:speed-insights",
                         "read:team",
+                        "read:team-firewall",
                         "read:user",
                         "read:vcr",
                         "read:vercel-ci",
@@ -250821,6 +251921,7 @@
                         "read-write:integration-resource",
                         "read-write:kms",
                         "read-write:messageboard",
+                        "read-write:page-integrity",
                         "read-write:project",
                         "read-write:project-env-vars",
                         "read-write:project-env-vars-non-production",
@@ -250833,6 +251934,7 @@
                         "read-write:remote-cache",
                         "read-write:sandbox",
                         "read-write:schedule",
+                        "read-write:team-firewall",
                         "read-write:team-members",
                         "read-write:vcr",
                         "read-write:vercel-ci",
@@ -250860,6 +251962,7 @@
                         "read:kms",
                         "read:messageboard",
                         "read:monitoring",
+                        "read:page-integrity",
                         "read:project",
                         "read:project-env-vars-non-production",
                         "read:project-env-vars-production",
@@ -250871,6 +251974,7 @@
                         "read:schedule",
                         "read:speed-insights",
                         "read:team",
+                        "read:team-firewall",
                         "read:user",
                         "read:vcr",
                         "read:vercel-ci",
@@ -250942,6 +252046,7 @@
                             "read-write:integration-resource",
                             "read-write:kms",
                             "read-write:messageboard",
+                            "read-write:page-integrity",
                             "read-write:project",
                             "read-write:project-env-vars",
                             "read-write:project-env-vars-non-production",
@@ -250954,6 +252059,7 @@
                             "read-write:remote-cache",
                             "read-write:sandbox",
                             "read-write:schedule",
+                            "read-write:team-firewall",
                             "read-write:team-members",
                             "read-write:vcr",
                             "read-write:vercel-ci",
@@ -250981,6 +252087,7 @@
                             "read:kms",
                             "read:messageboard",
                             "read:monitoring",
+                            "read:page-integrity",
                             "read:project",
                             "read:project-env-vars-non-production",
                             "read:project-env-vars-production",
@@ -250992,6 +252099,7 @@
                             "read:schedule",
                             "read:speed-insights",
                             "read:team",
+                            "read:team-firewall",
                             "read:vcr",
                             "read:vercel-ci",
                             "read:web-analytics",
@@ -251093,6 +252201,7 @@
                             "read-write:integration-resource",
                             "read-write:kms",
                             "read-write:messageboard",
+                            "read-write:page-integrity",
                             "read-write:project",
                             "read-write:project-env-vars",
                             "read-write:project-env-vars-non-production",
@@ -251105,6 +252214,7 @@
                             "read-write:remote-cache",
                             "read-write:sandbox",
                             "read-write:schedule",
+                            "read-write:team-firewall",
                             "read-write:team-members",
                             "read-write:vcr",
                             "read-write:vercel-ci",
@@ -251132,6 +252242,7 @@
                             "read:kms",
                             "read:messageboard",
                             "read:monitoring",
+                            "read:page-integrity",
                             "read:project",
                             "read:project-env-vars-non-production",
                             "read:project-env-vars-production",
@@ -251143,6 +252254,7 @@
                             "read:schedule",
                             "read:speed-insights",
                             "read:team",
+                            "read:team-firewall",
                             "read:vcr",
                             "read:vercel-ci",
                             "read:web-analytics",
@@ -251260,6 +252372,7 @@
                         "read-write:integration-resource",
                         "read-write:kms",
                         "read-write:messageboard",
+                        "read-write:page-integrity",
                         "read-write:project",
                         "read-write:project-env-vars",
                         "read-write:project-env-vars-non-production",
@@ -251272,6 +252385,7 @@
                         "read-write:remote-cache",
                         "read-write:sandbox",
                         "read-write:schedule",
+                        "read-write:team-firewall",
                         "read-write:team-members",
                         "read-write:vcr",
                         "read-write:vercel-ci",
@@ -251299,6 +252413,7 @@
                         "read:kms",
                         "read:messageboard",
                         "read:monitoring",
+                        "read:page-integrity",
                         "read:project",
                         "read:project-env-vars-non-production",
                         "read:project-env-vars-production",
@@ -251310,6 +252425,7 @@
                         "read:schedule",
                         "read:speed-insights",
                         "read:team",
+                        "read:team-firewall",
                         "read:vcr",
                         "read:vercel-ci",
                         "read:web-analytics",
@@ -267239,7 +268355,7 @@
                           },
                           "scopeId": {
                             "type": "string",
-                            "description": "What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`."
+                            "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`."
                           },
                           "teamId": {
                             "type": "string",
@@ -267349,7 +268465,7 @@
                       },
                       "scopeId": {
                         "type": "string",
-                        "description": "What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`."
+                        "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`."
                       },
                       "teamId": {
                         "type": "string",
@@ -267460,7 +268576,7 @@
                       },
                       "scopeId": {
                         "type": "string",
-                        "description": "What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`."
+                        "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`."
                       },
                       "teamId": {
                         "type": "string",
@@ -267568,7 +268684,7 @@
                       },
                       "scopeId": {
                         "type": "string",
-                        "description": "What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`."
+                        "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`."
                       },
                       "teamId": {
                         "type": "string",
@@ -267656,7 +268772,7 @@
                       },
                       "scopeId": {
                         "type": "string",
-                        "description": "What the budget caps: team id for `team`, organization id for `organization`, project id for `project`, product id for `product`."
+                        "description": "What the budget caps: the team id for `team`, the organization id for `organization`, the project id for `project`, the Copper product id for `product`."
                       },
                       "teamId": {
                         "type": "string",
@@ -271433,6 +272549,58 @@
               },
               {
                 "properties": {
+                  "actionId": {
+                    "type": "string"
+                  },
+                  "detectionId": {
+                    "type": "string"
+                  },
+                  "expiresAt": {
+                    "nullable": true,
+                    "type": "number"
+                  },
+                  "groupId": {
+                    "type": "string"
+                  },
+                  "occurredAt": {
+                    "type": "number"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "rules": {
+                    "items": {
+                      "properties": {
+                        "detectionKey": {
+                          "type": "string"
+                        },
+                        "previousExpiresAt": {
+                          "nullable": true,
+                          "type": "number"
+                        },
+                        "ruleId": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "ruleId"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "actionId",
+                  "groupId",
+                  "occurredAt",
+                  "projectId"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "ruleName": {
                     "type": "string"
                   }
@@ -273839,9 +275007,14 @@
               "ai-omniagent",
               "ai-security-review",
               "ai-verification",
+              "alert-group-acknowledged",
               "alert-group-detected",
               "alert-group-investigation-completed",
+              "alert-group-mute-updated",
+              "alert-group-muted",
               "alert-group-published",
+              "alert-group-unacknowledged",
+              "alert-group-unmuted",
               "alert-investigation-project-allowlist-updated",
               "alert-resolved",
               "alert-rule-created",
@@ -274120,23 +275293,29 @@
               "messageboard-channel-created",
               "messageboard-channel-updated",
               "messageboard-created",
+              "messageboard-deleted",
               "messageboard-grant-created",
               "messageboard-grant-revoked",
               "messageboard-grant-updated",
               "messageboard-private-channel-created",
               "messageboard-private-channel-updated",
               "messageboard-private-created",
+              "messageboard-private-deleted",
               "messageboard-private-grant-created",
               "messageboard-private-grant-revoked",
               "messageboard-private-grant-updated",
               "messageboard-private-project-granted",
               "messageboard-private-project-revoked",
+              "messageboard-private-sync-created",
+              "messageboard-private-sync-removed",
               "messageboard-project-channel-created",
               "messageboard-project-created",
               "messageboard-project-granted",
               "messageboard-project-private-channel-created",
               "messageboard-project-revoked",
               "messageboard-schema-registered",
+              "messageboard-sync-created",
+              "messageboard-sync-removed",
               "messageboard-visibility-updated",
               "microfrontend-group-added",
               "microfrontend-group-deleted",
@@ -274173,6 +275352,7 @@
               "organization-domain-verification-created",
               "organization-domain-verification-deleted",
               "organization-domain-verification-verified",
+              "organization-dsync-activate",
               "organization-dsync-delete",
               "organization-dsync-group-delete",
               "organization-dsync-group-upsert",
@@ -274936,9 +276116,14 @@
               "ai-omniagent",
               "ai-security-review",
               "ai-verification",
+              "alert-group-acknowledged",
               "alert-group-detected",
               "alert-group-investigation-completed",
+              "alert-group-mute-updated",
+              "alert-group-muted",
               "alert-group-published",
+              "alert-group-unacknowledged",
+              "alert-group-unmuted",
               "alert-investigation-project-allowlist-updated",
               "alert-resolved",
               "alert-rule-created",
@@ -275217,23 +276402,29 @@
               "messageboard-channel-created",
               "messageboard-channel-updated",
               "messageboard-created",
+              "messageboard-deleted",
               "messageboard-grant-created",
               "messageboard-grant-revoked",
               "messageboard-grant-updated",
               "messageboard-private-channel-created",
               "messageboard-private-channel-updated",
               "messageboard-private-created",
+              "messageboard-private-deleted",
               "messageboard-private-grant-created",
               "messageboard-private-grant-revoked",
               "messageboard-private-grant-updated",
               "messageboard-private-project-granted",
               "messageboard-private-project-revoked",
+              "messageboard-private-sync-created",
+              "messageboard-private-sync-removed",
               "messageboard-project-channel-created",
               "messageboard-project-created",
               "messageboard-project-granted",
               "messageboard-project-private-channel-created",
               "messageboard-project-revoked",
               "messageboard-schema-registered",
+              "messageboard-sync-created",
+              "messageboard-sync-removed",
               "messageboard-visibility-updated",
               "microfrontend-group-added",
               "microfrontend-group-deleted",
@@ -275270,6 +276461,7 @@
               "organization-domain-verification-created",
               "organization-domain-verification-deleted",
               "organization-domain-verification-verified",
+              "organization-dsync-activate",
               "organization-dsync-delete",
               "organization-dsync-group-delete",
               "organization-dsync-group-upsert",
@@ -275791,9 +276983,14 @@
                 "ai-omniagent",
                 "ai-security-review",
                 "ai-verification",
+                "alert-group-acknowledged",
                 "alert-group-detected",
                 "alert-group-investigation-completed",
+                "alert-group-mute-updated",
+                "alert-group-muted",
                 "alert-group-published",
+                "alert-group-unacknowledged",
+                "alert-group-unmuted",
                 "alert-investigation-project-allowlist-updated",
                 "alert-resolved",
                 "alert-rule-created",
@@ -276072,23 +277269,29 @@
                 "messageboard-channel-created",
                 "messageboard-channel-updated",
                 "messageboard-created",
+                "messageboard-deleted",
                 "messageboard-grant-created",
                 "messageboard-grant-revoked",
                 "messageboard-grant-updated",
                 "messageboard-private-channel-created",
                 "messageboard-private-channel-updated",
                 "messageboard-private-created",
+                "messageboard-private-deleted",
                 "messageboard-private-grant-created",
                 "messageboard-private-grant-revoked",
                 "messageboard-private-grant-updated",
                 "messageboard-private-project-granted",
                 "messageboard-private-project-revoked",
+                "messageboard-private-sync-created",
+                "messageboard-private-sync-removed",
                 "messageboard-project-channel-created",
                 "messageboard-project-created",
                 "messageboard-project-granted",
                 "messageboard-project-private-channel-created",
                 "messageboard-project-revoked",
                 "messageboard-schema-registered",
+                "messageboard-sync-created",
+                "messageboard-sync-removed",
                 "messageboard-visibility-updated",
                 "microfrontend-group-added",
                 "microfrontend-group-deleted",
@@ -276125,6 +277328,7 @@
                 "organization-domain-verification-created",
                 "organization-domain-verification-deleted",
                 "organization-domain-verification-verified",
+                "organization-dsync-activate",
                 "organization-dsync-delete",
                 "organization-dsync-group-delete",
                 "organization-dsync-group-upsert",

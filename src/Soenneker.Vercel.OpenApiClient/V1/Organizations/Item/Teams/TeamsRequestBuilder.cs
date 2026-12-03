@@ -19,7 +19,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Organizations.Item.Teams
     public partial class TeamsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.Vercel.OpenApiClient.v1.organizations.item.teams.item collection</summary>
-        /// <param name="position">The ID of the team to remove.</param>
+        /// <param name="position">The ID of the team to delete.</param>
         /// <returns>A <see cref="global::Soenneker.Vercel.OpenApiClient.V1.Organizations.Item.Teams.Item.WithTargetTeamItemRequestBuilder"/></returns>
         public global::Soenneker.Vercel.OpenApiClient.V1.Organizations.Item.Teams.Item.WithTargetTeamItemRequestBuilder this[string position]
         {

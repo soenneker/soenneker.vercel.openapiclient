@@ -379,6 +379,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         AiVerification,
         #pragma warning restore CS1591
+        [EnumMember(Value = "alert-group-acknowledged")]
+        #pragma warning disable CS1591
+        AlertGroupAcknowledged,
+        #pragma warning restore CS1591
         [EnumMember(Value = "alert-group-detected")]
         #pragma warning disable CS1591
         AlertGroupDetected,
@@ -387,9 +391,25 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         AlertGroupInvestigationCompleted,
         #pragma warning restore CS1591
+        [EnumMember(Value = "alert-group-mute-updated")]
+        #pragma warning disable CS1591
+        AlertGroupMuteUpdated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "alert-group-muted")]
+        #pragma warning disable CS1591
+        AlertGroupMuted,
+        #pragma warning restore CS1591
         [EnumMember(Value = "alert-group-published")]
         #pragma warning disable CS1591
         AlertGroupPublished,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "alert-group-unacknowledged")]
+        #pragma warning disable CS1591
+        AlertGroupUnacknowledged,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "alert-group-unmuted")]
+        #pragma warning disable CS1591
+        AlertGroupUnmuted,
         #pragma warning restore CS1591
         [EnumMember(Value = "alert-investigation-project-allowlist-updated")]
         #pragma warning disable CS1591
@@ -1503,6 +1523,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         MessageboardCreated,
         #pragma warning restore CS1591
+        [EnumMember(Value = "messageboard-deleted")]
+        #pragma warning disable CS1591
+        MessageboardDeleted,
+        #pragma warning restore CS1591
         [EnumMember(Value = "messageboard-grant-created")]
         #pragma warning disable CS1591
         MessageboardGrantCreated,
@@ -1527,6 +1551,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         MessageboardPrivateCreated,
         #pragma warning restore CS1591
+        [EnumMember(Value = "messageboard-private-deleted")]
+        #pragma warning disable CS1591
+        MessageboardPrivateDeleted,
+        #pragma warning restore CS1591
         [EnumMember(Value = "messageboard-private-grant-created")]
         #pragma warning disable CS1591
         MessageboardPrivateGrantCreated,
@@ -1546,6 +1574,14 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "messageboard-private-project-revoked")]
         #pragma warning disable CS1591
         MessageboardPrivateProjectRevoked,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "messageboard-private-sync-created")]
+        #pragma warning disable CS1591
+        MessageboardPrivateSyncCreated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "messageboard-private-sync-removed")]
+        #pragma warning disable CS1591
+        MessageboardPrivateSyncRemoved,
         #pragma warning restore CS1591
         [EnumMember(Value = "messageboard-project-channel-created")]
         #pragma warning disable CS1591
@@ -1570,6 +1606,14 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "messageboard-schema-registered")]
         #pragma warning disable CS1591
         MessageboardSchemaRegistered,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "messageboard-sync-created")]
+        #pragma warning disable CS1591
+        MessageboardSyncCreated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "messageboard-sync-removed")]
+        #pragma warning disable CS1591
+        MessageboardSyncRemoved,
         #pragma warning restore CS1591
         [EnumMember(Value = "messageboard-visibility-updated")]
         #pragma warning disable CS1591
@@ -1714,6 +1758,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "organization-domain-verification-verified")]
         #pragma warning disable CS1591
         OrganizationDomainVerificationVerified,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "organization-dsync-activate")]
+        #pragma warning disable CS1591
+        OrganizationDsyncActivate,
         #pragma warning restore CS1591
         [EnumMember(Value = "organization-dsync-delete")]
         #pragma warning disable CS1591
