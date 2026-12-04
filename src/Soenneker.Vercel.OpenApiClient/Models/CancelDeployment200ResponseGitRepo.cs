@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf1"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf2"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf3"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf4"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf5"/>
+    /// Composed type wrapper for classes <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf1"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf2"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf3"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf4"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf5"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf6"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CancelDeployment200ResponseGitRepo : IComposedTypeWrapper, IParsable
@@ -58,6 +58,14 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 #else
         public global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf5 CancelDeployment200ResponseGitRepoOneOf5 { get; set; }
 #endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf6"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf6? CancelDeployment200ResponseGitRepoOneOf6 { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf6 CancelDeployment200ResponseGitRepoOneOf6 { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -88,27 +96,34 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             {
                 
             }
+            else if("entire".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3157(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3173(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3190(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3207(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3222(unionPayload) } : null;
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3159(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3175(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3192(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3209(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3224(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3240(unionPayload) } : null;
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
             bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
             bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
             bool? matchesUnionBranch3 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![3] : (bool?)false;
             bool? matchesUnionBranch4 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![4] : (bool?)false;
+            bool? matchesUnionBranch5 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![5] : (bool?)false;
             int matchingUnionBranches = 0;
             if (matchesUnionBranch0 != false) matchingUnionBranches++;
             if (matchesUnionBranch1 != false) matchingUnionBranches++;
             if (matchesUnionBranch2 != false) matchingUnionBranches++;
             if (matchesUnionBranch3 != false) matchingUnionBranches++;
             if (matchesUnionBranch4 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.CancelDeployment200ResponseGitRepoOneOf1 == null && result.CancelDeployment200ResponseGitRepoOneOf2 == null && result.CancelDeployment200ResponseGitRepoOneOf3 == null && result.CancelDeployment200ResponseGitRepoOneOf4 == null && result.CancelDeployment200ResponseGitRepoOneOf5 == null;
+            if (matchesUnionBranch5 != false) matchingUnionBranches++;
+            bool noSelectedUnionBranch = result.CancelDeployment200ResponseGitRepoOneOf1 == null && result.CancelDeployment200ResponseGitRepoOneOf2 == null && result.CancelDeployment200ResponseGitRepoOneOf3 == null && result.CancelDeployment200ResponseGitRepoOneOf4 == null && result.CancelDeployment200ResponseGitRepoOneOf5 == null && result.CancelDeployment200ResponseGitRepoOneOf6 == null;
             if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.CancelDeployment200ResponseGitRepoOneOf1 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf1(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.CancelDeployment200ResponseGitRepoOneOf2 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf2(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.CancelDeployment200ResponseGitRepoOneOf3 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf3(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch3 == true && matchingUnionBranches == 1) result.CancelDeployment200ResponseGitRepoOneOf4 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf4(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch4 == true && matchingUnionBranches == 1) result.CancelDeployment200ResponseGitRepoOneOf5 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf5(), parseNode);
-            if (result.CancelDeployment200ResponseGitRepoOneOf1 == null && result.CancelDeployment200ResponseGitRepoOneOf2 == null && result.CancelDeployment200ResponseGitRepoOneOf3 == null && result.CancelDeployment200ResponseGitRepoOneOf4 == null && result.CancelDeployment200ResponseGitRepoOneOf5 == null) result.UnrecognizedValue = unionPayload;
+            if (noSelectedUnionBranch && matchesUnionBranch5 == true && matchingUnionBranches == 1) result.CancelDeployment200ResponseGitRepoOneOf6 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf6(), parseNode);
+            if (result.CancelDeployment200ResponseGitRepoOneOf1 == null && result.CancelDeployment200ResponseGitRepoOneOf2 == null && result.CancelDeployment200ResponseGitRepoOneOf3 == null && result.CancelDeployment200ResponseGitRepoOneOf4 == null && result.CancelDeployment200ResponseGitRepoOneOf5 == null && result.CancelDeployment200ResponseGitRepoOneOf6 == null) result.UnrecognizedValue = unionPayload;
 return result;
         }
         /// <summary>
@@ -139,6 +154,10 @@ return result;
             {
                 return CancelDeployment200ResponseGitRepoOneOf5.GetFieldDeserializers();
             }
+            else if(CancelDeployment200ResponseGitRepoOneOf6 != null)
+            {
+                return CancelDeployment200ResponseGitRepoOneOf6.GetFieldDeserializers();
+            }
             return new Dictionary<string, Action<IParseNode>>();
         }
         /// <summary>
@@ -148,18 +167,20 @@ return result;
         public virtual void Serialize(ISerializationWriter writer)
         {
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (CancelDeployment200ResponseGitRepoOneOf1 == null && CancelDeployment200ResponseGitRepoOneOf2 == null && CancelDeployment200ResponseGitRepoOneOf3 == null && CancelDeployment200ResponseGitRepoOneOf4 == null && CancelDeployment200ResponseGitRepoOneOf5 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            if (CancelDeployment200ResponseGitRepoOneOf1 == null && CancelDeployment200ResponseGitRepoOneOf2 == null && CancelDeployment200ResponseGitRepoOneOf3 == null && CancelDeployment200ResponseGitRepoOneOf4 == null && CancelDeployment200ResponseGitRepoOneOf5 == null && CancelDeployment200ResponseGitRepoOneOf6 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
             int selectedUnionBranches = 0;
             if (CancelDeployment200ResponseGitRepoOneOf1 != null) selectedUnionBranches++;
             if (CancelDeployment200ResponseGitRepoOneOf2 != null) selectedUnionBranches++;
             if (CancelDeployment200ResponseGitRepoOneOf3 != null) selectedUnionBranches++;
             if (CancelDeployment200ResponseGitRepoOneOf4 != null) selectedUnionBranches++;
             if (CancelDeployment200ResponseGitRepoOneOf5 != null) selectedUnionBranches++;
+            if (CancelDeployment200ResponseGitRepoOneOf6 != null) selectedUnionBranches++;
             if (CancelDeployment200ResponseGitRepoOneOf1 != null && selectedUnionBranches == 1) { if (CancelDeployment200ResponseGitRepoOneOf1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, CancelDeployment200ResponseGitRepoOneOf1); return; }
             if (CancelDeployment200ResponseGitRepoOneOf2 != null && selectedUnionBranches == 1) { if (CancelDeployment200ResponseGitRepoOneOf2 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, CancelDeployment200ResponseGitRepoOneOf2); return; }
             if (CancelDeployment200ResponseGitRepoOneOf3 != null && selectedUnionBranches == 1) { if (CancelDeployment200ResponseGitRepoOneOf3 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, CancelDeployment200ResponseGitRepoOneOf3); return; }
             if (CancelDeployment200ResponseGitRepoOneOf4 != null && selectedUnionBranches == 1) { if (CancelDeployment200ResponseGitRepoOneOf4 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, CancelDeployment200ResponseGitRepoOneOf4); return; }
             if (CancelDeployment200ResponseGitRepoOneOf5 != null && selectedUnionBranches == 1) { if (CancelDeployment200ResponseGitRepoOneOf5 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, CancelDeployment200ResponseGitRepoOneOf5); return; }
+            if (CancelDeployment200ResponseGitRepoOneOf6 != null && selectedUnionBranches == 1) { if (CancelDeployment200ResponseGitRepoOneOf6 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, CancelDeployment200ResponseGitRepoOneOf6); return; }
 
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             if(CancelDeployment200ResponseGitRepoOneOf1 != null)
@@ -186,6 +207,11 @@ return result;
             {
                 if (CancelDeployment200ResponseGitRepoOneOf5 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
                 writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf5>(null, CancelDeployment200ResponseGitRepoOneOf5);
+            }
+            else if(CancelDeployment200ResponseGitRepoOneOf6 != null)
+            {
+                if (CancelDeployment200ResponseGitRepoOneOf6 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseGitRepoOneOf6>(null, CancelDeployment200ResponseGitRepoOneOf6);
             }
         }
     }

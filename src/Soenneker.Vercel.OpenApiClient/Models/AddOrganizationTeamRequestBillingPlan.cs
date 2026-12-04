@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
+    /// <summary>The billing plan for the child team. Required for `mode: &quot;link&quot;`. Optional for `mode: &quot;create&quot;` (defaults to `platform`). A `platform` child team runs on Pro, and its usage rolls up to the organization&apos;s billing team. An `enterprise` child team draws down the organization&apos;s Flex commit. The API cannot delete an `enterprise` child team.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum AddOrganizationTeamRequestBillingPlan
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "enterprise")]
         #pragma warning disable CS1591

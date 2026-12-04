@@ -61,6 +61,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("outputDirectory") is { } nullNodeOutputDirectory && nullNodeOutputDirectory.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OutputDirectory = null;
             if (parseNode.GetChildNode("projectSettings") is null) { _explicitNullValueProjectSettings = default!; _explicitNullProperties?.Remove("projectSettings"); }
             else if (parseNode.GetChildNode("projectSettings") is { } nullNodeProjectSettings && nullNodeProjectSettings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectSettings = null;
+            if (parseNode.GetChildNode("publishContainerImages") is null) { _explicitNullValuePublishContainerImages = default!; _explicitNullProperties?.Remove("publishContainerImages"); }
+            else if (parseNode.GetChildNode("publishContainerImages") is { } nullNodePublishContainerImages && nullNodePublishContainerImages.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PublishContainerImages = null;
             if (parseNode.GetChildNode("rust") is null) { _explicitNullValueRust = default!; _explicitNullProperties?.Remove("rust"); }
             else if (parseNode.GetChildNode("rust") is { } nullNodeRust && nullNodeRust.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Rust = null;
             if (parseNode.GetChildNode("schedulesEntrypoint") is null) { _explicitNullValueSchedulesEntrypoint = default!; _explicitNullProperties?.Remove("schedulesEntrypoint"); }
@@ -260,6 +262,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public global::Soenneker.Vercel.OpenApiClient.Models.CreateDeployment200ResponseOneOf2ServicesItemOneOf2BuilderConfigProjectSettings ProjectSettings { get => _explicitNullValueProjectSettings; set { _explicitNullValueProjectSettings = value; AdditionalData?.Remove("projectSettings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectSettings"); else _explicitNullProperties?.Remove("projectSettings"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.CreateDeployment200ResponseOneOf2ServicesItemOneOf2BuilderConfigProjectSettings _explicitNullValueProjectSettings = default!;
 #endif
+        /// <summary>When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.</summary>
+        public bool? PublishContainerImages { get => _explicitNullValuePublishContainerImages; set { _explicitNullValuePublishContainerImages = value; AdditionalData?.Remove("publishContainerImages"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("publishContainerImages"); else _explicitNullProperties?.Remove("publishContainerImages"); } }
+        private bool? _explicitNullValuePublishContainerImages = default!;
         /// <summary>The rust property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -319,7 +324,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(27)
+            return new Dictionary<string, Action<IParseNode>>(28)
             {
                 { "buildCommand", n => { BuildCommand = n.GetStringValue(); } },
                 { "buildpack", n => { Buildpack = n.GetStringValue(); } },
@@ -343,6 +348,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "nodeVersion", n => { NodeVersion = n.GetStringValue(); } },
                 { "outputDirectory", n => { OutputDirectory = n.GetStringValue(); } },
                 { "projectSettings", n => { ProjectSettings = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDeployment200ResponseOneOf2ServicesItemOneOf2BuilderConfigProjectSettings>(global::Soenneker.Vercel.OpenApiClient.Models.CreateDeployment200ResponseOneOf2ServicesItemOneOf2BuilderConfigProjectSettings.CreateFromDiscriminatorValue); } },
+                { "publishContainerImages", n => { PublishContainerImages = n.GetBoolValue(); } },
                 { "rust", n => { Rust = n.GetStringValue(); } },
                 { "schedulesEntrypoint", n => { SchedulesEntrypoint = n.GetBoolValue(); } },
                 { "schedulesModule", n => { SchedulesModule = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDeployment200ResponseOneOf2ServicesItemOneOf2BuilderConfigSchedulesModule>(global::Soenneker.Vercel.OpenApiClient.Models.CreateDeployment200ResponseOneOf2ServicesItemOneOf2BuilderConfigSchedulesModule.CreateFromDiscriminatorValue); } },
@@ -379,6 +385,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteStringValue("nodeVersion", NodeVersion);
             writer.WriteStringValue("outputDirectory", OutputDirectory);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDeployment200ResponseOneOf2ServicesItemOneOf2BuilderConfigProjectSettings>("projectSettings", ProjectSettings);
+            writer.WriteBoolValue("publishContainerImages", PublishContainerImages);
             writer.WriteStringValue("rust", Rust);
             writer.WriteBoolValue("schedulesEntrypoint", SchedulesEntrypoint);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDeployment200ResponseOneOf2ServicesItemOneOf2BuilderConfigSchedulesModule>("schedulesModule", SchedulesModule);

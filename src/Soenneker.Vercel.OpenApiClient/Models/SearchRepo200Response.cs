@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseMember1"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf2"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf3"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4"/>
+    /// Composed type wrapper for classes <see cref="global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseMember1"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf2"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf3"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf5"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf6"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SearchRepo200Response : IComposedTypeWrapper, IParsable
@@ -50,6 +50,22 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 #else
         public global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4 SearchRepo200ResponseOneOf4 { get; set; }
 #endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf5"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf5? SearchRepo200ResponseOneOf5 { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf5 SearchRepo200ResponseOneOf5 { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf6"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf6? SearchRepo200ResponseOneOf6 { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf6 SearchRepo200ResponseOneOf6 { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -72,21 +88,35 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             {
                 
             }
+            else if("SearchRepo200ResponseOneOf5".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("SearchRepo200ResponseOneOf6".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema63516(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema63523(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema63554(unionPayload) } : null;
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema64125(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema64132(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema64163(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema64174(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema64205(unionPayload) } : null;
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
             bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
             bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
+            bool? matchesUnionBranch3 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![3] : (bool?)false;
+            bool? matchesUnionBranch4 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![4] : (bool?)false;
             int matchingUnionBranches = 0;
             if (matchesUnionBranch0 != false) matchingUnionBranches++;
             if (matchesUnionBranch1 != false) matchingUnionBranches++;
             if (matchesUnionBranch2 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.SearchRepo200ResponseMember1 == null && result.SearchRepo200ResponseOneOf2 == null && result.SearchRepo200ResponseOneOf3 == null && result.SearchRepo200ResponseOneOf4 == null;
+            if (matchesUnionBranch3 != false) matchingUnionBranches++;
+            if (matchesUnionBranch4 != false) matchingUnionBranches++;
+            bool noSelectedUnionBranch = result.SearchRepo200ResponseMember1 == null && result.SearchRepo200ResponseOneOf2 == null && result.SearchRepo200ResponseOneOf3 == null && result.SearchRepo200ResponseOneOf4 == null && result.SearchRepo200ResponseOneOf5 == null && result.SearchRepo200ResponseOneOf6 == null;
             if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.SearchRepo200ResponseOneOf2 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf2(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.SearchRepo200ResponseOneOf3 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf3(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.SearchRepo200ResponseOneOf4 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4(), parseNode);
-            if (result.SearchRepo200ResponseMember1 == null && result.SearchRepo200ResponseOneOf2 == null && result.SearchRepo200ResponseOneOf3 == null && result.SearchRepo200ResponseOneOf4 == null) result.UnrecognizedValue = unionPayload;
+            if (noSelectedUnionBranch && matchesUnionBranch3 == true && matchingUnionBranches == 1) result.SearchRepo200ResponseOneOf5 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf5(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch4 == true && matchingUnionBranches == 1) result.SearchRepo200ResponseOneOf6 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf6(), parseNode);
+            if (result.SearchRepo200ResponseMember1 == null && result.SearchRepo200ResponseOneOf2 == null && result.SearchRepo200ResponseOneOf3 == null && result.SearchRepo200ResponseOneOf4 == null && result.SearchRepo200ResponseOneOf5 == null && result.SearchRepo200ResponseOneOf6 == null) result.UnrecognizedValue = unionPayload;
 return result;
         }
         /// <summary>
@@ -113,6 +143,14 @@ return result;
             {
                 return SearchRepo200ResponseOneOf4.GetFieldDeserializers();
             }
+            else if(SearchRepo200ResponseOneOf5 != null)
+            {
+                return SearchRepo200ResponseOneOf5.GetFieldDeserializers();
+            }
+            else if(SearchRepo200ResponseOneOf6 != null)
+            {
+                return SearchRepo200ResponseOneOf6.GetFieldDeserializers();
+            }
             return new Dictionary<string, Action<IParseNode>>();
         }
         /// <summary>
@@ -122,15 +160,19 @@ return result;
         public virtual void Serialize(ISerializationWriter writer)
         {
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (SearchRepo200ResponseMember1 == null && SearchRepo200ResponseOneOf2 == null && SearchRepo200ResponseOneOf3 == null && SearchRepo200ResponseOneOf4 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            if (SearchRepo200ResponseMember1 == null && SearchRepo200ResponseOneOf2 == null && SearchRepo200ResponseOneOf3 == null && SearchRepo200ResponseOneOf4 == null && SearchRepo200ResponseOneOf5 == null && SearchRepo200ResponseOneOf6 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
             int selectedUnionBranches = 0;
             if (SearchRepo200ResponseMember1 != null) selectedUnionBranches++;
             if (SearchRepo200ResponseOneOf2 != null) selectedUnionBranches++;
             if (SearchRepo200ResponseOneOf3 != null) selectedUnionBranches++;
             if (SearchRepo200ResponseOneOf4 != null) selectedUnionBranches++;
+            if (SearchRepo200ResponseOneOf5 != null) selectedUnionBranches++;
+            if (SearchRepo200ResponseOneOf6 != null) selectedUnionBranches++;
             if (SearchRepo200ResponseOneOf2 != null && selectedUnionBranches == 1) { if (SearchRepo200ResponseOneOf2 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SearchRepo200ResponseOneOf2); return; }
             if (SearchRepo200ResponseOneOf3 != null && selectedUnionBranches == 1) { if (SearchRepo200ResponseOneOf3 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SearchRepo200ResponseOneOf3); return; }
             if (SearchRepo200ResponseOneOf4 != null && selectedUnionBranches == 1) { if (SearchRepo200ResponseOneOf4 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SearchRepo200ResponseOneOf4); return; }
+            if (SearchRepo200ResponseOneOf5 != null && selectedUnionBranches == 1) { if (SearchRepo200ResponseOneOf5 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SearchRepo200ResponseOneOf5); return; }
+            if (SearchRepo200ResponseOneOf6 != null && selectedUnionBranches == 1) { if (SearchRepo200ResponseOneOf6 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, SearchRepo200ResponseOneOf6); return; }
 
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             if(SearchRepo200ResponseMember1 != null)
@@ -152,6 +194,16 @@ return result;
             {
                 if (SearchRepo200ResponseOneOf4 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
                 writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4>(null, SearchRepo200ResponseOneOf4);
+            }
+            else if(SearchRepo200ResponseOneOf5 != null)
+            {
+                if (SearchRepo200ResponseOneOf5 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf5>(null, SearchRepo200ResponseOneOf5);
+            }
+            else if(SearchRepo200ResponseOneOf6 != null)
+            {
+                if (SearchRepo200ResponseOneOf6 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf6>(null, SearchRepo200ResponseOneOf6);
             }
         }
     }

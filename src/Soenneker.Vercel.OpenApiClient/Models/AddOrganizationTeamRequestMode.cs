@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
-    /// <summary>Whether to create a new team under the organization (\&quot;create\&quot;) or link an existing one (\&quot;link\&quot;).</summary>
+    /// <summary>Whether to create a new team under the organization (&quot;create&quot;) or link an existing one (&quot;link&quot;).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum AddOrganizationTeamRequestMode
     {

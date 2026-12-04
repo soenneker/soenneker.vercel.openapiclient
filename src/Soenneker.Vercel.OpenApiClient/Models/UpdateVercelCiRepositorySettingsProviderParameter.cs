@@ -16,6 +16,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         CursorOrigin,
         #pragma warning restore CS1591
+        [EnumMember(Value = "entire")]
+        #pragma warning disable CS1591
+        Entire,
+        #pragma warning restore CS1591
         [EnumMember(Value = "github")]
         #pragma warning disable CS1591
         Github,

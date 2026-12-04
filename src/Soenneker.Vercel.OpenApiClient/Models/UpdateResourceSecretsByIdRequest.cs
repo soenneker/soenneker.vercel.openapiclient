@@ -19,6 +19,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("partial") is null) { _explicitNullValuePartial = default!; _explicitNullProperties?.Remove("partial"); }
             else if (parseNode.GetChildNode("partial") is { } nullNodePartial && nullNodePartial.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Partial = null;
+            if (parseNode.GetChildNode("removeSecrets") is null) { _explicitNullValueRemoveSecrets = default!; _explicitNullProperties?.Remove("removeSecrets"); }
+            else if (parseNode.GetChildNode("removeSecrets") is { } nullNodeRemoveSecrets && nullNodeRemoveSecrets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RemoveSecrets = null;
             if (parseNode.GetChildNode("secrets") is null) { _explicitNullValueSecrets = default!; _explicitNullProperties?.Remove("secrets"); }
             else if (parseNode.GetChildNode("secrets") is { } nullNodeSecrets && nullNodeSecrets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Secrets = null;
         }
@@ -26,6 +28,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>If true, will only overwrite the provided secrets instead of replacing all secrets.</summary>
         public bool? Partial { get => _explicitNullValuePartial; set { _explicitNullValuePartial = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("partial"); else _explicitNullProperties?.Remove("partial"); } }
         private bool? _explicitNullValuePartial = default!;
+        /// <summary>Names of secrets to remove from the resource. Requires `partial: true`. The listed secrets are removed and all other existing secrets are kept. A name cannot be in both `secrets` and `removeSecrets`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? RemoveSecrets { get => _explicitNullValueRemoveSecrets; set { _explicitNullValueRemoveSecrets = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("removeSecrets"); else _explicitNullProperties?.Remove("removeSecrets"); } }
+        private List<string>? _explicitNullValueRemoveSecrets = default!;
+#nullable restore
+#else
+        public List<string> RemoveSecrets { get => _explicitNullValueRemoveSecrets; set { _explicitNullValueRemoveSecrets = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("removeSecrets"); else _explicitNullProperties?.Remove("removeSecrets"); } }
+        private List<string> _explicitNullValueRemoveSecrets = default!;
+#endif
         /// <summary>The secrets property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -55,6 +67,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "partial", n => { Partial = n.GetBoolValue(); } },
+                { "removeSecrets", n => { RemoveSecrets = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "secrets", n => { Secrets = n.GetCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceSecretsByIdRequestSecretsItem>(global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceSecretsByIdRequestSecretsItem.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -66,6 +79,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("partial", Partial);
+            writer.WriteCollectionOfPrimitiveValues<string>("removeSecrets", RemoveSecrets);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceSecretsByIdRequestSecretsItem>("secrets", Secrets);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }

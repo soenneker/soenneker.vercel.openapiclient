@@ -18,32 +18,46 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("prevPurchasedAmount") is null) { _explicitNullValuePrevPurchasedAmount = default!; _explicitNullProperties?.Remove("prevPurchasedAmount"); }
-            else if (parseNode.GetChildNode("prevPurchasedAmount") is { } nullNodePrevPurchasedAmount && nullNodePrevPurchasedAmount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PrevPurchasedAmount = null;
-            if (parseNode.GetChildNode("project") is null) { _explicitNullValueProject = default!; _explicitNullProperties?.Remove("project"); }
-            else if (parseNode.GetChildNode("project") is { } nullNodeProject && nullNodeProject.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Project = null;
-            if (parseNode.GetChildNode("purchasedAmount") is null) { _explicitNullValuePurchasedAmount = default!; _explicitNullProperties?.Remove("purchasedAmount"); }
-            else if (parseNode.GetChildNode("purchasedAmount") is { } nullNodePurchasedAmount && nullNodePurchasedAmount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PurchasedAmount = null;
+            if (parseNode.GetChildNode("newEnvVar") is null) { _explicitNullValueNewEnvVar = default!; _explicitNullProperties?.Remove("newEnvVar"); }
+            else if (parseNode.GetChildNode("newEnvVar") is { } nullNodeNewEnvVar && nullNodeNewEnvVar.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewEnvVar = null;
+            if (parseNode.GetChildNode("oldEnvVar") is null) { _explicitNullValueOldEnvVar = default!; _explicitNullProperties?.Remove("oldEnvVar"); }
+            else if (parseNode.GetChildNode("oldEnvVar") is { } nullNodeOldEnvVar && nullNodeOldEnvVar.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OldEnvVar = null;
+            if (parseNode.GetChildNode("updateDiff") is null) { _explicitNullValueUpdateDiff = default!; _explicitNullProperties?.Remove("updateDiff"); }
+            else if (parseNode.GetChildNode("updateDiff") is { } nullNodeUpdateDiff && nullNodeUpdateDiff.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdateDiff = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The prevPurchasedAmount property</summary>
-        public double? PrevPurchasedAmount { get => _explicitNullValuePrevPurchasedAmount; set { _explicitNullValuePrevPurchasedAmount = value; AdditionalData?.Remove("prevPurchasedAmount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prevPurchasedAmount"); else _explicitNullProperties?.Remove("prevPurchasedAmount"); } }
-        private double? _explicitNullValuePrevPurchasedAmount = default!;
-        /// <summary>The project property</summary>
+        /// <summary>The newEnvVar property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129Project? Project { get => _explicitNullValueProject; set { _explicitNullValueProject = value; AdditionalData?.Remove("project"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project"); else _explicitNullProperties?.Remove("project"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129Project? _explicitNullValueProject = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129NewEnvVar? NewEnvVar { get => _explicitNullValueNewEnvVar; set { _explicitNullValueNewEnvVar = value; AdditionalData?.Remove("newEnvVar"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newEnvVar"); else _explicitNullProperties?.Remove("newEnvVar"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129NewEnvVar? _explicitNullValueNewEnvVar = default!;
 #nullable restore
 #else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129Project Project { get => _explicitNullValueProject; set { _explicitNullValueProject = value; AdditionalData?.Remove("project"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project"); else _explicitNullProperties?.Remove("project"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129Project _explicitNullValueProject = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129NewEnvVar NewEnvVar { get => _explicitNullValueNewEnvVar; set { _explicitNullValueNewEnvVar = value; AdditionalData?.Remove("newEnvVar"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newEnvVar"); else _explicitNullProperties?.Remove("newEnvVar"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129NewEnvVar _explicitNullValueNewEnvVar = default!;
 #endif
-        /// <summary>The purchasedAmount property</summary>
-        public double? PurchasedAmount { get => _explicitNullValuePurchasedAmount; set { _explicitNullValuePurchasedAmount = value; AdditionalData?.Remove("purchasedAmount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("purchasedAmount"); else _explicitNullProperties?.Remove("purchasedAmount"); } }
-        private double? _explicitNullValuePurchasedAmount = default!;
+        /// <summary>The oldEnvVar property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129OldEnvVar? OldEnvVar { get => _explicitNullValueOldEnvVar; set { _explicitNullValueOldEnvVar = value; AdditionalData?.Remove("oldEnvVar"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("oldEnvVar"); else _explicitNullProperties?.Remove("oldEnvVar"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129OldEnvVar? _explicitNullValueOldEnvVar = default!;
+#nullable restore
+#else
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129OldEnvVar OldEnvVar { get => _explicitNullValueOldEnvVar; set { _explicitNullValueOldEnvVar = value; AdditionalData?.Remove("oldEnvVar"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("oldEnvVar"); else _explicitNullProperties?.Remove("oldEnvVar"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129OldEnvVar _explicitNullValueOldEnvVar = default!;
+#endif
+        /// <summary>The updateDiff property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129UpdateDiff? UpdateDiff { get => _explicitNullValueUpdateDiff; set { _explicitNullValueUpdateDiff = value; AdditionalData?.Remove("updateDiff"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("updateDiff"); else _explicitNullProperties?.Remove("updateDiff"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129UpdateDiff? _explicitNullValueUpdateDiff = default!;
+#nullable restore
+#else
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129UpdateDiff UpdateDiff { get => _explicitNullValueUpdateDiff; set { _explicitNullValueUpdateDiff = value; AdditionalData?.Remove("updateDiff"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("updateDiff"); else _explicitNullProperties?.Remove("updateDiff"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129UpdateDiff _explicitNullValueUpdateDiff = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129"/> and sets the default values.
         /// </summary>
@@ -69,9 +83,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "prevPurchasedAmount", n => { PrevPurchasedAmount = n.GetDoubleValue(); } },
-                { "project", n => { Project = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129Project>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129Project.CreateFromDiscriminatorValue); } },
-                { "purchasedAmount", n => { PurchasedAmount = n.GetDoubleValue(); } },
+                { "newEnvVar", n => { NewEnvVar = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129NewEnvVar>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129NewEnvVar.CreateFromDiscriminatorValue); } },
+                { "oldEnvVar", n => { OldEnvVar = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129OldEnvVar>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129OldEnvVar.CreateFromDiscriminatorValue); } },
+                { "updateDiff", n => { UpdateDiff = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129UpdateDiff>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129UpdateDiff.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -81,9 +95,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteDoubleValue("prevPurchasedAmount", PrevPurchasedAmount);
-            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129Project>("project", Project);
-            writer.WriteDoubleValue("purchasedAmount", PurchasedAmount);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129NewEnvVar>("newEnvVar", NewEnvVar);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129OldEnvVar>("oldEnvVar", OldEnvVar);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf129UpdateDiff>("updateDiff", UpdateDiff);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

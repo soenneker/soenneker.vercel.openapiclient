@@ -126,7 +126,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public string AutoAssignCustomDomainsUpdatedBy { get => _explicitNullValueAutoAssignCustomDomainsUpdatedBy; set { _explicitNullValueAutoAssignCustomDomainsUpdatedBy = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("autoAssignCustomDomainsUpdatedBy"); else _explicitNullProperties?.Remove("autoAssignCustomDomainsUpdatedBy"); } }
         private string _explicitNullValueAutoAssignCustomDomainsUpdatedBy = default!;
 #endif
-        /// <summary>The autoExposeSystemEnvs property</summary>
+        /// <summary>Specifies if Vercel adds System Environment Variables to builds and deployments of the project. A new project starts with `true`.</summary>
         public bool? AutoExposeSystemEnvs { get => _explicitNullValueAutoExposeSystemEnvs; set { _explicitNullValueAutoExposeSystemEnvs = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("autoExposeSystemEnvs"); else _explicitNullProperties?.Remove("autoExposeSystemEnvs"); } }
         private bool? _explicitNullValueAutoExposeSystemEnvs = default!;
         /// <summary>The build command for this project. When `null` is used this value will be automatically detected</summary>

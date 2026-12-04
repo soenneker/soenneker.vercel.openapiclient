@@ -20,5 +20,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         Skipped,
         #pragma warning restore CS1591
+        [EnumMember(Value = "canceled")]
+        #pragma warning disable CS1591
+        Canceled,
+        #pragma warning restore CS1591
     }
 }

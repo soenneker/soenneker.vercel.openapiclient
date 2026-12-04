@@ -29,7 +29,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("teamId") is { } nullNodeTeamId && nullNodeTeamId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TeamId = null;
         }
 
-        /// <summary>The billingPlan property</summary>
+        /// <summary>The billing plan for the child team. Required for `mode: &quot;link&quot;`. Optional for `mode: &quot;create&quot;` (defaults to `platform`). A `platform` child team runs on Pro, and its usage rolls up to the organization&apos;s billing team. An `enterprise` child team draws down the organization&apos;s Flex commit. The API cannot delete an `enterprise` child team.</summary>
         public global::Soenneker.Vercel.OpenApiClient.Models.AddOrganizationTeamRequestBillingPlan? BillingPlan { get => _explicitNullValueBillingPlan; set { _explicitNullValueBillingPlan = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("billingPlan"); else _explicitNullProperties?.Remove("billingPlan"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.AddOrganizationTeamRequestBillingPlan? _explicitNullValueBillingPlan = default!;
         /// <summary>The mode property</summary>

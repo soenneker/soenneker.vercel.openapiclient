@@ -16,7 +16,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations
     public partial class InvocationsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.Vercel.OpenApiClient.v1.vercelCi.invocations.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">Invocation ID, with or without the `invo1_` prefix (for example, the ID from a `vercel.com/&lt;team&gt;/~/ci/&lt;id&gt;` URL).</param>
         /// <returns>A <see cref="global::Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations.Item.WithInvocationItemRequestBuilder"/></returns>
         public global::Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations.Item.WithInvocationItemRequestBuilder this[string position]
         {

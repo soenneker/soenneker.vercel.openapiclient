@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
     /// <summary>
-    /// The terminal setup result. Omitted while invocation setup is still running.
+    /// The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class GetVercelCiInvocationTree200ResponseInvocationSetupConclusion : IAdditionalDataHolder, IParsable

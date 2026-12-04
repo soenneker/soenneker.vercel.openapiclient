@@ -23,6 +23,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("analytics") is { } nullNodeAnalytics && nullNodeAnalytics.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Analytics = null;
             if (parseNode.GetChildNode("audit_log") is null) { _explicitNullValueAuditLog = default!; _explicitNullProperties?.Remove("audit_log"); }
             else if (parseNode.GetChildNode("audit_log") is { } nullNodeAuditLog && nullNodeAuditLog.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AuditLog = null;
+            if (parseNode.GetChildNode("cdn_request") is null) { _explicitNullValueCdnRequest = default!; _explicitNullProperties?.Remove("cdn_request"); }
+            else if (parseNode.GetChildNode("cdn_request") is { } nullNodeCdnRequest && nullNodeCdnRequest.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CdnRequest = null;
             if (parseNode.GetChildNode("connect") is null) { _explicitNullValueConnect = default!; _explicitNullProperties?.Remove("connect"); }
             else if (parseNode.GetChildNode("connect") is { } nullNodeConnect && nullNodeConnect.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Connect = null;
             if (parseNode.GetChildNode("log") is null) { _explicitNullValueLog = default!; _explicitNullProperties?.Remove("log"); }
@@ -64,6 +66,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 #else
         public global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasAuditLog AuditLog { get => _explicitNullValueAuditLog; set { _explicitNullValueAuditLog = value; AdditionalData?.Remove("audit_log"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("audit_log"); else _explicitNullProperties?.Remove("audit_log"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasAuditLog _explicitNullValueAuditLog = default!;
+#endif
+        /// <summary>The cdn_request property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasCdnRequest? CdnRequest { get => _explicitNullValueCdnRequest; set { _explicitNullValueCdnRequest = value; AdditionalData?.Remove("cdn_request"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cdn_request"); else _explicitNullProperties?.Remove("cdn_request"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasCdnRequest? _explicitNullValueCdnRequest = default!;
+#nullable restore
+#else
+        public global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasCdnRequest CdnRequest { get => _explicitNullValueCdnRequest; set { _explicitNullValueCdnRequest = value; AdditionalData?.Remove("cdn_request"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cdn_request"); else _explicitNullProperties?.Remove("cdn_request"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasCdnRequest _explicitNullValueCdnRequest = default!;
 #endif
         /// <summary>The connect property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -128,11 +140,12 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "ai_gateway", n => { AiGateway = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasAiGateway>(global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasAiGateway.CreateFromDiscriminatorValue); } },
                 { "analytics", n => { Analytics = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasAnalytics>(global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasAnalytics.CreateFromDiscriminatorValue); } },
                 { "audit_log", n => { AuditLog = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasAuditLog>(global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasAuditLog.CreateFromDiscriminatorValue); } },
+                { "cdn_request", n => { CdnRequest = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasCdnRequest>(global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasCdnRequest.CreateFromDiscriminatorValue); } },
                 { "connect", n => { Connect = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasConnect>(global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasConnect.CreateFromDiscriminatorValue); } },
                 { "log", n => { Log = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasLog>(global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasLog.CreateFromDiscriminatorValue); } },
                 { "speed_insights", n => { SpeedInsights = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasSpeedInsights>(global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasSpeedInsights.CreateFromDiscriminatorValue); } },
@@ -149,6 +162,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasAiGateway>("ai_gateway", AiGateway);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasAnalytics>("analytics", Analytics);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasAuditLog>("audit_log", AuditLog);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasCdnRequest>("cdn_request", CdnRequest);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasConnect>("connect", Connect);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasLog>("log", Log);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf2SchemasSpeedInsights>("speed_insights", SpeedInsights);

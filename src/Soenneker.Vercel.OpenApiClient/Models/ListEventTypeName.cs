@@ -59,6 +59,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         AdminSamlIdpMaterialSet,
         #pragma warning restore CS1591
+        [EnumMember(Value = "admin-saml-login-provider-changed")]
+        #pragma warning disable CS1591
+        AdminSamlLoginProviderChanged,
+        #pragma warning restore CS1591
         [EnumMember(Value = "admin-saml-sp-signing-key-created")]
         #pragma warning disable CS1591
         AdminSamlSpSigningKeyCreated,
@@ -1407,6 +1411,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         IntegrationResourceSqlQueryExecuted,
         #pragma warning restore CS1591
+        [EnumMember(Value = "integration-resource-token-minted")]
+        #pragma warning disable CS1591
+        IntegrationResourceTokenMinted,
+        #pragma warning restore CS1591
         [EnumMember(Value = "integration-scope-changed")]
         #pragma warning disable CS1591
         IntegrationScopeChanged,
@@ -1575,6 +1583,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         MessageboardPrivateProjectRevoked,
         #pragma warning restore CS1591
+        [EnumMember(Value = "messageboard-private-restored")]
+        #pragma warning disable CS1591
+        MessageboardPrivateRestored,
+        #pragma warning restore CS1591
         [EnumMember(Value = "messageboard-private-sync-created")]
         #pragma warning disable CS1591
         MessageboardPrivateSyncCreated,
@@ -1582,6 +1594,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "messageboard-private-sync-removed")]
         #pragma warning disable CS1591
         MessageboardPrivateSyncRemoved,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "messageboard-private-updated")]
+        #pragma warning disable CS1591
+        MessageboardPrivateUpdated,
         #pragma warning restore CS1591
         [EnumMember(Value = "messageboard-project-channel-created")]
         #pragma warning disable CS1591
@@ -1603,6 +1619,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         MessageboardProjectRevoked,
         #pragma warning restore CS1591
+        [EnumMember(Value = "messageboard-restored")]
+        #pragma warning disable CS1591
+        MessageboardRestored,
+        #pragma warning restore CS1591
         [EnumMember(Value = "messageboard-schema-registered")]
         #pragma warning disable CS1591
         MessageboardSchemaRegistered,
@@ -1614,6 +1634,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "messageboard-sync-removed")]
         #pragma warning disable CS1591
         MessageboardSyncRemoved,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "messageboard-updated")]
+        #pragma warning disable CS1591
+        MessageboardUpdated,
         #pragma warning restore CS1591
         [EnumMember(Value = "messageboard-visibility-updated")]
         #pragma warning disable CS1591
@@ -3382,6 +3406,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "vercel-ci-repository-settings-updated")]
         #pragma warning disable CS1591
         VercelCiRepositorySettingsUpdated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "vercel-ci-resumed")]
+        #pragma warning disable CS1591
+        VercelCiResumed,
         #pragma warning restore CS1591
         [EnumMember(Value = "vercel-ci-run-approved")]
         #pragma warning disable CS1591

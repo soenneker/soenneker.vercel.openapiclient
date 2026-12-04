@@ -18,46 +18,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("connectSrcCount") is null) { _explicitNullValueConnectSrcCount = default!; _explicitNullProperties?.Remove("connectSrcCount"); }
-            else if (parseNode.GetChildNode("connectSrcCount") is { } nullNodeConnectSrcCount && nullNodeConnectSrcCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConnectSrcCount = null;
-            if (parseNode.GetChildNode("connectSrcNormalizationRulesCleared") is null) { _explicitNullValueConnectSrcNormalizationRulesCleared = default!; _explicitNullProperties?.Remove("connectSrcNormalizationRulesCleared"); }
-            else if (parseNode.GetChildNode("connectSrcNormalizationRulesCleared") is { } nullNodeConnectSrcNormalizationRulesCleared && nullNodeConnectSrcNormalizationRulesCleared.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConnectSrcNormalizationRulesCleared = null;
-            if (parseNode.GetChildNode("connectSrcOriginCount") is null) { _explicitNullValueConnectSrcOriginCount = default!; _explicitNullProperties?.Remove("connectSrcOriginCount"); }
-            else if (parseNode.GetChildNode("connectSrcOriginCount") is { } nullNodeConnectSrcOriginCount && nullNodeConnectSrcOriginCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConnectSrcOriginCount = null;
-            if (parseNode.GetChildNode("connectSrcUserNormalizationRuleCount") is null) { _explicitNullValueConnectSrcUserNormalizationRuleCount = default!; _explicitNullProperties?.Remove("connectSrcUserNormalizationRuleCount"); }
-            else if (parseNode.GetChildNode("connectSrcUserNormalizationRuleCount") is { } nullNodeConnectSrcUserNormalizationRuleCount && nullNodeConnectSrcUserNormalizationRuleCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConnectSrcUserNormalizationRuleCount = null;
-            if (parseNode.GetChildNode("deletedCount") is null) { _explicitNullValueDeletedCount = default!; _explicitNullProperties?.Remove("deletedCount"); }
-            else if (parseNode.GetChildNode("deletedCount") is { } nullNodeDeletedCount && nullNodeDeletedCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeletedCount = null;
-            if (parseNode.GetChildNode("headerCount") is null) { _explicitNullValueHeaderCount = default!; _explicitNullProperties?.Remove("headerCount"); }
-            else if (parseNode.GetChildNode("headerCount") is { } nullNodeHeaderCount && nullNodeHeaderCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HeaderCount = null;
             if (parseNode.GetChildNode("projectId") is null) { _explicitNullValueProjectId = default!; _explicitNullProperties?.Remove("projectId"); }
             else if (parseNode.GetChildNode("projectId") is { } nullNodeProjectId && nullNodeProjectId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectId = null;
             if (parseNode.GetChildNode("projectName") is null) { _explicitNullValueProjectName = default!; _explicitNullProperties?.Remove("projectName"); }
             else if (parseNode.GetChildNode("projectName") is { } nullNodeProjectName && nullNodeProjectName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectName = null;
-            if (parseNode.GetChildNode("scriptCount") is null) { _explicitNullValueScriptCount = default!; _explicitNullProperties?.Remove("scriptCount"); }
-            else if (parseNode.GetChildNode("scriptCount") is { } nullNodeScriptCount && nullNodeScriptCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ScriptCount = null;
+            if (parseNode.GetChildNode("removeVercelRequestHeaders") is null) { _explicitNullValueRemoveVercelRequestHeaders = default!; _explicitNullProperties?.Remove("removeVercelRequestHeaders"); }
+            else if (parseNode.GetChildNode("removeVercelRequestHeaders") is { } nullNodeRemoveVercelRequestHeaders && nullNodeRemoveVercelRequestHeaders.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RemoveVercelRequestHeaders = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The connectSrcCount property</summary>
-        public double? ConnectSrcCount { get => _explicitNullValueConnectSrcCount; set { _explicitNullValueConnectSrcCount = value; AdditionalData?.Remove("connectSrcCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connectSrcCount"); else _explicitNullProperties?.Remove("connectSrcCount"); } }
-        private double? _explicitNullValueConnectSrcCount = default!;
-        /// <summary>The connectSrcNormalizationRulesCleared property</summary>
-        public bool? ConnectSrcNormalizationRulesCleared { get => _explicitNullValueConnectSrcNormalizationRulesCleared; set { _explicitNullValueConnectSrcNormalizationRulesCleared = value; AdditionalData?.Remove("connectSrcNormalizationRulesCleared"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connectSrcNormalizationRulesCleared"); else _explicitNullProperties?.Remove("connectSrcNormalizationRulesCleared"); } }
-        private bool? _explicitNullValueConnectSrcNormalizationRulesCleared = default!;
-        /// <summary>The connectSrcOriginCount property</summary>
-        public double? ConnectSrcOriginCount { get => _explicitNullValueConnectSrcOriginCount; set { _explicitNullValueConnectSrcOriginCount = value; AdditionalData?.Remove("connectSrcOriginCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connectSrcOriginCount"); else _explicitNullProperties?.Remove("connectSrcOriginCount"); } }
-        private double? _explicitNullValueConnectSrcOriginCount = default!;
-        /// <summary>The connectSrcUserNormalizationRuleCount property</summary>
-        public double? ConnectSrcUserNormalizationRuleCount { get => _explicitNullValueConnectSrcUserNormalizationRuleCount; set { _explicitNullValueConnectSrcUserNormalizationRuleCount = value; AdditionalData?.Remove("connectSrcUserNormalizationRuleCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connectSrcUserNormalizationRuleCount"); else _explicitNullProperties?.Remove("connectSrcUserNormalizationRuleCount"); } }
-        private double? _explicitNullValueConnectSrcUserNormalizationRuleCount = default!;
-        /// <summary>The deletedCount property</summary>
-        public double? DeletedCount { get => _explicitNullValueDeletedCount; set { _explicitNullValueDeletedCount = value; AdditionalData?.Remove("deletedCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deletedCount"); else _explicitNullProperties?.Remove("deletedCount"); } }
-        private double? _explicitNullValueDeletedCount = default!;
-        /// <summary>The headerCount property</summary>
-        public double? HeaderCount { get => _explicitNullValueHeaderCount; set { _explicitNullValueHeaderCount = value; AdditionalData?.Remove("headerCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("headerCount"); else _explicitNullProperties?.Remove("headerCount"); } }
-        private double? _explicitNullValueHeaderCount = default!;
         /// <summary>The projectId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -78,9 +48,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public string ProjectName { get => _explicitNullValueProjectName; set { _explicitNullValueProjectName = value; AdditionalData?.Remove("projectName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectName"); else _explicitNullProperties?.Remove("projectName"); } }
         private string _explicitNullValueProjectName = default!;
 #endif
-        /// <summary>The scriptCount property</summary>
-        public double? ScriptCount { get => _explicitNullValueScriptCount; set { _explicitNullValueScriptCount = value; AdditionalData?.Remove("scriptCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scriptCount"); else _explicitNullProperties?.Remove("scriptCount"); } }
-        private double? _explicitNullValueScriptCount = default!;
+        /// <summary>The removeVercelRequestHeaders property</summary>
+        public bool? RemoveVercelRequestHeaders { get => _explicitNullValueRemoveVercelRequestHeaders; set { _explicitNullValueRemoveVercelRequestHeaders = value; AdditionalData?.Remove("removeVercelRequestHeaders"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("removeVercelRequestHeaders"); else _explicitNullProperties?.Remove("removeVercelRequestHeaders"); } }
+        private bool? _explicitNullValueRemoveVercelRequestHeaders = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf278"/> and sets the default values.
         /// </summary>
@@ -104,17 +74,11 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>
             {
-                { "connectSrcCount", n => { ConnectSrcCount = n.GetDoubleValue(); } },
-                { "connectSrcNormalizationRulesCleared", n => { ConnectSrcNormalizationRulesCleared = n.GetBoolValue(); } },
-                { "connectSrcOriginCount", n => { ConnectSrcOriginCount = n.GetDoubleValue(); } },
-                { "connectSrcUserNormalizationRuleCount", n => { ConnectSrcUserNormalizationRuleCount = n.GetDoubleValue(); } },
-                { "deletedCount", n => { DeletedCount = n.GetDoubleValue(); } },
-                { "headerCount", n => { HeaderCount = n.GetDoubleValue(); } },
                 { "projectId", n => { ProjectId = n.GetStringValue(); } },
                 { "projectName", n => { ProjectName = n.GetStringValue(); } },
-                { "scriptCount", n => { ScriptCount = n.GetDoubleValue(); } },
+                { "removeVercelRequestHeaders", n => { RemoveVercelRequestHeaders = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -124,15 +88,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteDoubleValue("connectSrcCount", ConnectSrcCount);
-            writer.WriteBoolValue("connectSrcNormalizationRulesCleared", ConnectSrcNormalizationRulesCleared);
-            writer.WriteDoubleValue("connectSrcOriginCount", ConnectSrcOriginCount);
-            writer.WriteDoubleValue("connectSrcUserNormalizationRuleCount", ConnectSrcUserNormalizationRuleCount);
-            writer.WriteDoubleValue("deletedCount", DeletedCount);
-            writer.WriteDoubleValue("headerCount", HeaderCount);
             writer.WriteStringValue("projectId", ProjectId);
             writer.WriteStringValue("projectName", ProjectName);
-            writer.WriteDoubleValue("scriptCount", ScriptCount);
+            writer.WriteBoolValue("removeVercelRequestHeaders", RemoveVercelRequestHeaders);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

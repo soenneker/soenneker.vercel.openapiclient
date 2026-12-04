@@ -98,7 +98,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.VercelCi.LogSearch
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class LogSearchRequestBuilderGetQueryParameters 
         {
-            /// <summary>Invocation attempts to search, as \&quot;&lt;invocationId&gt;:&lt;attempt&gt;\&quot; (at most 50).</summary>
+            /// <summary>Invocation attempts to search, as &quot;&lt;invocationId&gt;:&lt;attempt&gt;&quot;, with or without the `invo1_` prefix (at most 50).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("invocation")]

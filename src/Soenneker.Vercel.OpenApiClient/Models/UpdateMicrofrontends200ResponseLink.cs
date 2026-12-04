@@ -53,6 +53,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             {
                 "bitbucket" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateMicrofrontends200ResponseLinkOneOf5Variant(),
                 "cursor-origin" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateMicrofrontends200ResponseLinkOneOf8Variant(),
+                "entire" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateMicrofrontends200ResponseLinkOneOf9Variant(),
                 "github" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateMicrofrontends200ResponseLinkOneOf1Variant(),
                 "github-custom-host" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateMicrofrontends200ResponseLinkOneOf3Variant(),
                 "github-limited" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateMicrofrontends200ResponseLinkOneOf2Variant(),

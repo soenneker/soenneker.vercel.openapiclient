@@ -18,62 +18,38 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("moderationPolicyCount") is null) { _explicitNullValueModerationPolicyCount = default!; _explicitNullProperties?.Remove("moderationPolicyCount"); }
-            else if (parseNode.GetChildNode("moderationPolicyCount") is { } nullNodeModerationPolicyCount && nullNodeModerationPolicyCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ModerationPolicyCount = null;
-            if (parseNode.GetChildNode("piiRedaction") is null) { _explicitNullValuePiiRedaction = default!; _explicitNullProperties?.Remove("piiRedaction"); }
-            else if (parseNode.GetChildNode("piiRedaction") is { } nullNodePiiRedaction && nullNodePiiRedaction.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PiiRedaction = null;
-            if (parseNode.GetChildNode("policiesAdded") is null) { _explicitNullValuePoliciesAdded = default!; _explicitNullProperties?.Remove("policiesAdded"); }
-            else if (parseNode.GetChildNode("policiesAdded") is { } nullNodePoliciesAdded && nullNodePoliciesAdded.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PoliciesAdded = null;
-            if (parseNode.GetChildNode("policiesModified") is null) { _explicitNullValuePoliciesModified = default!; _explicitNullProperties?.Remove("policiesModified"); }
-            else if (parseNode.GetChildNode("policiesModified") is { } nullNodePoliciesModified && nullNodePoliciesModified.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PoliciesModified = null;
-            if (parseNode.GetChildNode("policiesRemoved") is null) { _explicitNullValuePoliciesRemoved = default!; _explicitNullProperties?.Remove("policiesRemoved"); }
-            else if (parseNode.GetChildNode("policiesRemoved") is { } nullNodePoliciesRemoved && nullNodePoliciesRemoved.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PoliciesRemoved = null;
+            if (parseNode.GetChildNode("cns") is null) { _explicitNullValueCns = default!; _explicitNullProperties?.Remove("cns"); }
+            else if (parseNode.GetChildNode("cns") is { } nullNodeCns && nullNodeCns.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Cns = null;
+            if (parseNode.GetChildNode("custom") is null) { _explicitNullValueCustom = default!; _explicitNullProperties?.Remove("custom"); }
+            else if (parseNode.GetChildNode("custom") is { } nullNodeCustom && nullNodeCustom.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Custom = null;
+            if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
+            else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The moderationPolicyCount property</summary>
-        public double? ModerationPolicyCount { get => _explicitNullValueModerationPolicyCount; set { _explicitNullValueModerationPolicyCount = value; AdditionalData?.Remove("moderationPolicyCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("moderationPolicyCount"); else _explicitNullProperties?.Remove("moderationPolicyCount"); } }
-        private double? _explicitNullValueModerationPolicyCount = default!;
-        /// <summary>The piiRedaction property</summary>
+        /// <summary>The cns property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf49PiiRedaction? PiiRedaction { get => _explicitNullValuePiiRedaction; set { _explicitNullValuePiiRedaction = value; AdditionalData?.Remove("piiRedaction"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("piiRedaction"); else _explicitNullProperties?.Remove("piiRedaction"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf49PiiRedaction? _explicitNullValuePiiRedaction = default!;
+        public List<string>? Cns { get => _explicitNullValueCns; set { _explicitNullValueCns = value; AdditionalData?.Remove("cns"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cns"); else _explicitNullProperties?.Remove("cns"); } }
+        private List<string>? _explicitNullValueCns = default!;
 #nullable restore
 #else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf49PiiRedaction PiiRedaction { get => _explicitNullValuePiiRedaction; set { _explicitNullValuePiiRedaction = value; AdditionalData?.Remove("piiRedaction"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("piiRedaction"); else _explicitNullProperties?.Remove("piiRedaction"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf49PiiRedaction _explicitNullValuePiiRedaction = default!;
+        public List<string> Cns { get => _explicitNullValueCns; set { _explicitNullValueCns = value; AdditionalData?.Remove("cns"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cns"); else _explicitNullProperties?.Remove("cns"); } }
+        private List<string> _explicitNullValueCns = default!;
 #endif
-        /// <summary>The policiesAdded property</summary>
+        /// <summary>The custom property</summary>
+        public bool? Custom { get => _explicitNullValueCustom; set { _explicitNullValueCustom = value; AdditionalData?.Remove("custom"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom"); else _explicitNullProperties?.Remove("custom"); } }
+        private bool? _explicitNullValueCustom = default!;
+        /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<string>? PoliciesAdded { get => _explicitNullValuePoliciesAdded; set { _explicitNullValuePoliciesAdded = value; AdditionalData?.Remove("policiesAdded"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policiesAdded"); else _explicitNullProperties?.Remove("policiesAdded"); } }
-        private List<string>? _explicitNullValuePoliciesAdded = default!;
+        public string? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
+        private string? _explicitNullValueId = default!;
 #nullable restore
 #else
-        public List<string> PoliciesAdded { get => _explicitNullValuePoliciesAdded; set { _explicitNullValuePoliciesAdded = value; AdditionalData?.Remove("policiesAdded"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policiesAdded"); else _explicitNullProperties?.Remove("policiesAdded"); } }
-        private List<string> _explicitNullValuePoliciesAdded = default!;
-#endif
-        /// <summary>The policiesModified property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<string>? PoliciesModified { get => _explicitNullValuePoliciesModified; set { _explicitNullValuePoliciesModified = value; AdditionalData?.Remove("policiesModified"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policiesModified"); else _explicitNullProperties?.Remove("policiesModified"); } }
-        private List<string>? _explicitNullValuePoliciesModified = default!;
-#nullable restore
-#else
-        public List<string> PoliciesModified { get => _explicitNullValuePoliciesModified; set { _explicitNullValuePoliciesModified = value; AdditionalData?.Remove("policiesModified"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policiesModified"); else _explicitNullProperties?.Remove("policiesModified"); } }
-        private List<string> _explicitNullValuePoliciesModified = default!;
-#endif
-        /// <summary>The policiesRemoved property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<string>? PoliciesRemoved { get => _explicitNullValuePoliciesRemoved; set { _explicitNullValuePoliciesRemoved = value; AdditionalData?.Remove("policiesRemoved"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policiesRemoved"); else _explicitNullProperties?.Remove("policiesRemoved"); } }
-        private List<string>? _explicitNullValuePoliciesRemoved = default!;
-#nullable restore
-#else
-        public List<string> PoliciesRemoved { get => _explicitNullValuePoliciesRemoved; set { _explicitNullValuePoliciesRemoved = value; AdditionalData?.Remove("policiesRemoved"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policiesRemoved"); else _explicitNullProperties?.Remove("policiesRemoved"); } }
-        private List<string> _explicitNullValuePoliciesRemoved = default!;
+        public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
+        private string _explicitNullValueId = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf49"/> and sets the default values.
@@ -98,13 +74,11 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>
             {
-                { "moderationPolicyCount", n => { ModerationPolicyCount = n.GetDoubleValue(); } },
-                { "piiRedaction", n => { PiiRedaction = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf49PiiRedaction>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf49PiiRedaction.CreateFromDiscriminatorValue); } },
-                { "policiesAdded", n => { PoliciesAdded = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "policiesModified", n => { PoliciesModified = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "policiesRemoved", n => { PoliciesRemoved = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "cns", n => { Cns = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "custom", n => { Custom = n.GetBoolValue(); } },
+                { "id", n => { Id = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -114,11 +88,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteDoubleValue("moderationPolicyCount", ModerationPolicyCount);
-            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf49PiiRedaction>("piiRedaction", PiiRedaction);
-            writer.WriteCollectionOfPrimitiveValues<string>("policiesAdded", PoliciesAdded);
-            writer.WriteCollectionOfPrimitiveValues<string>("policiesModified", PoliciesModified);
-            writer.WriteCollectionOfPrimitiveValues<string>("policiesRemoved", PoliciesRemoved);
+            writer.WriteCollectionOfPrimitiveValues<string>("cns", Cns);
+            writer.WriteBoolValue("custom", Custom);
+            writer.WriteStringValue("id", Id);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

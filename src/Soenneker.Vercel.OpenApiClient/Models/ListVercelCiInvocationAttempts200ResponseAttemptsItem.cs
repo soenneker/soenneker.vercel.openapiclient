@@ -23,6 +23,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("bootstrappingFailed") is { } nullNodeBootstrappingFailed && nullNodeBootstrappingFailed.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BootstrappingFailed = null;
             if (parseNode.GetChildNode("bootstrappingStarted") is null) { _explicitNullValueBootstrappingStarted = default!; _explicitNullProperties?.Remove("bootstrappingStarted"); }
             else if (parseNode.GetChildNode("bootstrappingStarted") is { } nullNodeBootstrappingStarted && nullNodeBootstrappingStarted.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BootstrappingStarted = null;
+            if (parseNode.GetChildNode("cancellation") is null) { _explicitNullValueCancellation = default!; _explicitNullProperties?.Remove("cancellation"); }
+            else if (parseNode.GetChildNode("cancellation") is { } nullNodeCancellation && nullNodeCancellation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Cancellation = null;
             if (parseNode.GetChildNode("commitSha") is null) { _explicitNullValueCommitSha = default!; _explicitNullProperties?.Remove("commitSha"); }
             else if (parseNode.GetChildNode("commitSha") is { } nullNodeCommitSha && nullNodeCommitSha.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CommitSha = null;
             if (parseNode.GetChildNode("completed") is null) { _explicitNullValueCompleted = default!; _explicitNullProperties?.Remove("completed"); }
@@ -79,6 +81,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 #else
         public global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemBootstrappingStarted BootstrappingStarted { get => _explicitNullValueBootstrappingStarted; set { _explicitNullValueBootstrappingStarted = value; AdditionalData?.Remove("bootstrappingStarted"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bootstrappingStarted"); else _explicitNullProperties?.Remove("bootstrappingStarted"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemBootstrappingStarted _explicitNullValueBootstrappingStarted = default!;
+#endif
+        /// <summary>Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemCancellation? Cancellation { get => _explicitNullValueCancellation; set { _explicitNullValueCancellation = value; AdditionalData?.Remove("cancellation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cancellation"); else _explicitNullProperties?.Remove("cancellation"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemCancellation? _explicitNullValueCancellation = default!;
+#nullable restore
+#else
+        public global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemCancellation Cancellation { get => _explicitNullValueCancellation; set { _explicitNullValueCancellation = value; AdditionalData?.Remove("cancellation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cancellation"); else _explicitNullProperties?.Remove("cancellation"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemCancellation _explicitNullValueCancellation = default!;
 #endif
         /// <summary>The commitSha property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -173,7 +185,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemSandboxSnapshotted SandboxSnapshotted { get => _explicitNullValueSandboxSnapshotted; set { _explicitNullValueSandboxSnapshotted = value; AdditionalData?.Remove("sandboxSnapshotted"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sandboxSnapshotted"); else _explicitNullProperties?.Remove("sandboxSnapshotted"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemSandboxSnapshotted _explicitNullValueSandboxSnapshotted = default!;
 #endif
-        /// <summary>The terminal setup result. Omitted while invocation setup is still running.</summary>
+        /// <summary>The terminal setup result. Omitted while invocation setup is still running, and when the invocation was canceled before setup finished.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemSetupConclusion? SetupConclusion { get => _explicitNullValueSetupConclusion; set { _explicitNullValueSetupConclusion = value; AdditionalData?.Remove("setupConclusion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("setupConclusion"); else _explicitNullProperties?.Remove("setupConclusion"); } }
@@ -246,11 +258,12 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(18)
+            return new Dictionary<string, Action<IParseNode>>(19)
             {
                 { "attempt", n => { Attempt = n.GetDoubleValue(); } },
                 { "bootstrappingFailed", n => { BootstrappingFailed = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemBootstrappingFailed>(global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemBootstrappingFailed.CreateFromDiscriminatorValue); } },
                 { "bootstrappingStarted", n => { BootstrappingStarted = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemBootstrappingStarted>(global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemBootstrappingStarted.CreateFromDiscriminatorValue); } },
+                { "cancellation", n => { Cancellation = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemCancellation>(global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemCancellation.CreateFromDiscriminatorValue); } },
                 { "commitSha", n => { CommitSha = n.GetStringValue(); } },
                 { "completed", n => { Completed = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemCompleted>(global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemCompleted.CreateFromDiscriminatorValue); } },
                 { "createdAt", n => { CreatedAt = n.GetDoubleValue(); } },
@@ -278,6 +291,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteDoubleValue("attempt", Attempt);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemBootstrappingFailed>("bootstrappingFailed", BootstrappingFailed);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemBootstrappingStarted>("bootstrappingStarted", BootstrappingStarted);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemCancellation>("cancellation", Cancellation);
             writer.WriteStringValue("commitSha", CommitSha);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemCompleted>("completed", Completed);
             writer.WriteDoubleValue("createdAt", CreatedAt);

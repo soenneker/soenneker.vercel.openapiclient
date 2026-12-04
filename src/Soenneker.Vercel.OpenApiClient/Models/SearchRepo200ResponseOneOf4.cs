@@ -17,33 +17,21 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("gitAccount") is null) { _explicitNullValueGitAccount = default!; _explicitNullProperties?.Remove("gitAccount"); }
-            else if (parseNode.GetChildNode("gitAccount") is { } nullNodeGitAccount && nullNodeGitAccount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GitAccount = null;
-            if (parseNode.GetChildNode("repos") is null) { _explicitNullValueRepos = default!; _explicitNullProperties?.Remove("repos"); }
-            else if (parseNode.GetChildNode("repos") is { } nullNodeRepos && nullNodeRepos.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Repos = null;
+            if (parseNode.GetChildNode("error") is null) { _explicitNullValueError = default!; _explicitNullProperties?.Remove("error"); }
+            else if (parseNode.GetChildNode("error") is { } nullNodeError && nullNodeError.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Error = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The gitAccount property</summary>
+        /// <summary>The error property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4GitAccount? GitAccount { get => _explicitNullValueGitAccount; set { _explicitNullValueGitAccount = value; AdditionalData?.Remove("gitAccount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitAccount"); else _explicitNullProperties?.Remove("gitAccount"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4GitAccount? _explicitNullValueGitAccount = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4Error? Error { get => _explicitNullValueError; set { _explicitNullValueError = value; AdditionalData?.Remove("error"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("error"); else _explicitNullProperties?.Remove("error"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4Error? _explicitNullValueError = default!;
 #nullable restore
 #else
-        public global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4GitAccount GitAccount { get => _explicitNullValueGitAccount; set { _explicitNullValueGitAccount = value; AdditionalData?.Remove("gitAccount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitAccount"); else _explicitNullProperties?.Remove("gitAccount"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4GitAccount _explicitNullValueGitAccount = default!;
-#endif
-        /// <summary>The repos property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4ReposItem>? Repos { get => _explicitNullValueRepos; set { _explicitNullValueRepos = value; AdditionalData?.Remove("repos"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repos"); else _explicitNullProperties?.Remove("repos"); } }
-        private List<global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4ReposItem>? _explicitNullValueRepos = default!;
-#nullable restore
-#else
-        public List<global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4ReposItem> Repos { get => _explicitNullValueRepos; set { _explicitNullValueRepos = value; AdditionalData?.Remove("repos"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repos"); else _explicitNullProperties?.Remove("repos"); } }
-        private List<global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4ReposItem> _explicitNullValueRepos = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4Error Error { get => _explicitNullValueError; set { _explicitNullValueError = value; AdditionalData?.Remove("error"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("error"); else _explicitNullProperties?.Remove("error"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4Error _explicitNullValueError = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4"/> and sets the default values.
@@ -70,8 +58,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "gitAccount", n => { GitAccount = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4GitAccount>(global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4GitAccount.CreateFromDiscriminatorValue); } },
-                { "repos", n => { Repos = n.GetCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4ReposItem>(global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4ReposItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "error", n => { Error = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4Error>(global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4Error.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -81,8 +68,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4GitAccount>("gitAccount", GitAccount);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4ReposItem>("repos", Repos);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.SearchRepo200ResponseOneOf4Error>("error", Error);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
