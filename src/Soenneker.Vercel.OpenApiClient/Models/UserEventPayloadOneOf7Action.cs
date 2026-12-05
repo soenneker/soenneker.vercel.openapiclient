@@ -8,10 +8,6 @@ namespace Soenneker.Vercel.OpenApiClient.Models
     public enum UserEventPayloadOneOf7Action
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "archived")]
-        #pragma warning disable CS1591
-        Archived,
-        #pragma warning restore CS1591
         [EnumMember(Value = "created")]
         #pragma warning disable CS1591
         Created,
@@ -19,10 +15,6 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "deleted")]
         #pragma warning disable CS1591
         Deleted,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "unarchived")]
-        #pragma warning disable CS1591
-        Unarchived,
         #pragma warning restore CS1591
         [EnumMember(Value = "updated")]
         #pragma warning disable CS1591

@@ -8,21 +8,17 @@ namespace Soenneker.Vercel.OpenApiClient.Models
     public enum UserEventPayloadOneOf8Action
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "created")]
+        [EnumMember(Value = "added")]
         #pragma warning disable CS1591
-        Created,
+        Added,
         #pragma warning restore CS1591
         [EnumMember(Value = "deleted")]
         #pragma warning disable CS1591
         Deleted,
         #pragma warning restore CS1591
-        [EnumMember(Value = "transitioned")]
+        [EnumMember(Value = "rotated")]
         #pragma warning disable CS1591
-        Transitioned,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "updated")]
-        #pragma warning disable CS1591
-        Updated,
+        Rotated,
         #pragma warning restore CS1591
     }
 }

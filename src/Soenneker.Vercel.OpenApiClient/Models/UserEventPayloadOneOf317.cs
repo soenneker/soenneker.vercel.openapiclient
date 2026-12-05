@@ -18,81 +18,62 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("email") is null) { _explicitNullValueEmail = default!; _explicitNullProperties?.Remove("email"); }
-            else if (parseNode.GetChildNode("email") is { } nullNodeEmail && nullNodeEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Email = null;
-            if (parseNode.GetChildNode("gitlabEmail") is null) { _explicitNullValueGitlabEmail = default!; _explicitNullProperties?.Remove("gitlabEmail"); }
-            else if (parseNode.GetChildNode("gitlabEmail") is { } nullNodeGitlabEmail && nullNodeGitlabEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GitlabEmail = null;
-            if (parseNode.GetChildNode("gitlabLogin") is null) { _explicitNullValueGitlabLogin = default!; _explicitNullProperties?.Remove("gitlabLogin"); }
-            else if (parseNode.GetChildNode("gitlabLogin") is { } nullNodeGitlabLogin && nullNodeGitlabLogin.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GitlabLogin = null;
-            if (parseNode.GetChildNode("gitlabName") is null) { _explicitNullValueGitlabName = default!; _explicitNullProperties?.Remove("gitlabName"); }
-            else if (parseNode.GetChildNode("gitlabName") is { } nullNodeGitlabName && nullNodeGitlabName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GitlabName = null;
-            if (parseNode.GetChildNode("zeitAccount") is null) { _explicitNullValueZeitAccount = default!; _explicitNullProperties?.Remove("zeitAccount"); }
-            else if (parseNode.GetChildNode("zeitAccount") is { } nullNodeZeitAccount && nullNodeZeitAccount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ZeitAccount = null;
-            if (parseNode.GetChildNode("zeitAccountType") is null) { _explicitNullValueZeitAccountType = default!; _explicitNullProperties?.Remove("zeitAccountType"); }
-            else if (parseNode.GetChildNode("zeitAccountType") is { } nullNodeZeitAccountType && nullNodeZeitAccountType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ZeitAccountType = null;
+            if (parseNode.GetChildNode("moderationPolicyCount") is null) { _explicitNullValueModerationPolicyCount = default!; _explicitNullProperties?.Remove("moderationPolicyCount"); }
+            else if (parseNode.GetChildNode("moderationPolicyCount") is { } nullNodeModerationPolicyCount && nullNodeModerationPolicyCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ModerationPolicyCount = null;
+            if (parseNode.GetChildNode("piiRedaction") is null) { _explicitNullValuePiiRedaction = default!; _explicitNullProperties?.Remove("piiRedaction"); }
+            else if (parseNode.GetChildNode("piiRedaction") is { } nullNodePiiRedaction && nullNodePiiRedaction.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PiiRedaction = null;
+            if (parseNode.GetChildNode("policiesAdded") is null) { _explicitNullValuePoliciesAdded = default!; _explicitNullProperties?.Remove("policiesAdded"); }
+            else if (parseNode.GetChildNode("policiesAdded") is { } nullNodePoliciesAdded && nullNodePoliciesAdded.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PoliciesAdded = null;
+            if (parseNode.GetChildNode("policiesModified") is null) { _explicitNullValuePoliciesModified = default!; _explicitNullProperties?.Remove("policiesModified"); }
+            else if (parseNode.GetChildNode("policiesModified") is { } nullNodePoliciesModified && nullNodePoliciesModified.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PoliciesModified = null;
+            if (parseNode.GetChildNode("policiesRemoved") is null) { _explicitNullValuePoliciesRemoved = default!; _explicitNullProperties?.Remove("policiesRemoved"); }
+            else if (parseNode.GetChildNode("policiesRemoved") is { } nullNodePoliciesRemoved && nullNodePoliciesRemoved.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PoliciesRemoved = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The email property</summary>
+        /// <summary>The moderationPolicyCount property</summary>
+        public double? ModerationPolicyCount { get => _explicitNullValueModerationPolicyCount; set { _explicitNullValueModerationPolicyCount = value; AdditionalData?.Remove("moderationPolicyCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("moderationPolicyCount"); else _explicitNullProperties?.Remove("moderationPolicyCount"); } }
+        private double? _explicitNullValueModerationPolicyCount = default!;
+        /// <summary>The piiRedaction property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Email { get => _explicitNullValueEmail; set { _explicitNullValueEmail = value; AdditionalData?.Remove("email"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("email"); else _explicitNullProperties?.Remove("email"); } }
-        private string? _explicitNullValueEmail = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf317PiiRedaction? PiiRedaction { get => _explicitNullValuePiiRedaction; set { _explicitNullValuePiiRedaction = value; AdditionalData?.Remove("piiRedaction"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("piiRedaction"); else _explicitNullProperties?.Remove("piiRedaction"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf317PiiRedaction? _explicitNullValuePiiRedaction = default!;
 #nullable restore
 #else
-        public string Email { get => _explicitNullValueEmail; set { _explicitNullValueEmail = value; AdditionalData?.Remove("email"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("email"); else _explicitNullProperties?.Remove("email"); } }
-        private string _explicitNullValueEmail = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf317PiiRedaction PiiRedaction { get => _explicitNullValuePiiRedaction; set { _explicitNullValuePiiRedaction = value; AdditionalData?.Remove("piiRedaction"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("piiRedaction"); else _explicitNullProperties?.Remove("piiRedaction"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf317PiiRedaction _explicitNullValuePiiRedaction = default!;
 #endif
-        /// <summary>The gitlabEmail property</summary>
+        /// <summary>The policiesAdded property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? GitlabEmail { get => _explicitNullValueGitlabEmail; set { _explicitNullValueGitlabEmail = value; AdditionalData?.Remove("gitlabEmail"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlabEmail"); else _explicitNullProperties?.Remove("gitlabEmail"); } }
-        private string? _explicitNullValueGitlabEmail = default!;
+        public List<string>? PoliciesAdded { get => _explicitNullValuePoliciesAdded; set { _explicitNullValuePoliciesAdded = value; AdditionalData?.Remove("policiesAdded"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policiesAdded"); else _explicitNullProperties?.Remove("policiesAdded"); } }
+        private List<string>? _explicitNullValuePoliciesAdded = default!;
 #nullable restore
 #else
-        public string GitlabEmail { get => _explicitNullValueGitlabEmail; set { _explicitNullValueGitlabEmail = value; AdditionalData?.Remove("gitlabEmail"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlabEmail"); else _explicitNullProperties?.Remove("gitlabEmail"); } }
-        private string _explicitNullValueGitlabEmail = default!;
+        public List<string> PoliciesAdded { get => _explicitNullValuePoliciesAdded; set { _explicitNullValuePoliciesAdded = value; AdditionalData?.Remove("policiesAdded"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policiesAdded"); else _explicitNullProperties?.Remove("policiesAdded"); } }
+        private List<string> _explicitNullValuePoliciesAdded = default!;
 #endif
-        /// <summary>The gitlabLogin property</summary>
+        /// <summary>The policiesModified property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? GitlabLogin { get => _explicitNullValueGitlabLogin; set { _explicitNullValueGitlabLogin = value; AdditionalData?.Remove("gitlabLogin"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlabLogin"); else _explicitNullProperties?.Remove("gitlabLogin"); } }
-        private string? _explicitNullValueGitlabLogin = default!;
+        public List<string>? PoliciesModified { get => _explicitNullValuePoliciesModified; set { _explicitNullValuePoliciesModified = value; AdditionalData?.Remove("policiesModified"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policiesModified"); else _explicitNullProperties?.Remove("policiesModified"); } }
+        private List<string>? _explicitNullValuePoliciesModified = default!;
 #nullable restore
 #else
-        public string GitlabLogin { get => _explicitNullValueGitlabLogin; set { _explicitNullValueGitlabLogin = value; AdditionalData?.Remove("gitlabLogin"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlabLogin"); else _explicitNullProperties?.Remove("gitlabLogin"); } }
-        private string _explicitNullValueGitlabLogin = default!;
+        public List<string> PoliciesModified { get => _explicitNullValuePoliciesModified; set { _explicitNullValuePoliciesModified = value; AdditionalData?.Remove("policiesModified"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policiesModified"); else _explicitNullProperties?.Remove("policiesModified"); } }
+        private List<string> _explicitNullValuePoliciesModified = default!;
 #endif
-        /// <summary>The gitlabName property</summary>
+        /// <summary>The policiesRemoved property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? GitlabName { get => _explicitNullValueGitlabName; set { _explicitNullValueGitlabName = value; AdditionalData?.Remove("gitlabName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlabName"); else _explicitNullProperties?.Remove("gitlabName"); } }
-        private string? _explicitNullValueGitlabName = default!;
+        public List<string>? PoliciesRemoved { get => _explicitNullValuePoliciesRemoved; set { _explicitNullValuePoliciesRemoved = value; AdditionalData?.Remove("policiesRemoved"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policiesRemoved"); else _explicitNullProperties?.Remove("policiesRemoved"); } }
+        private List<string>? _explicitNullValuePoliciesRemoved = default!;
 #nullable restore
 #else
-        public string GitlabName { get => _explicitNullValueGitlabName; set { _explicitNullValueGitlabName = value; AdditionalData?.Remove("gitlabName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gitlabName"); else _explicitNullProperties?.Remove("gitlabName"); } }
-        private string _explicitNullValueGitlabName = default!;
-#endif
-        /// <summary>The zeitAccount property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ZeitAccount { get => _explicitNullValueZeitAccount; set { _explicitNullValueZeitAccount = value; AdditionalData?.Remove("zeitAccount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("zeitAccount"); else _explicitNullProperties?.Remove("zeitAccount"); } }
-        private string? _explicitNullValueZeitAccount = default!;
-#nullable restore
-#else
-        public string ZeitAccount { get => _explicitNullValueZeitAccount; set { _explicitNullValueZeitAccount = value; AdditionalData?.Remove("zeitAccount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("zeitAccount"); else _explicitNullProperties?.Remove("zeitAccount"); } }
-        private string _explicitNullValueZeitAccount = default!;
-#endif
-        /// <summary>The zeitAccountType property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ZeitAccountType { get => _explicitNullValueZeitAccountType; set { _explicitNullValueZeitAccountType = value; AdditionalData?.Remove("zeitAccountType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("zeitAccountType"); else _explicitNullProperties?.Remove("zeitAccountType"); } }
-        private string? _explicitNullValueZeitAccountType = default!;
-#nullable restore
-#else
-        public string ZeitAccountType { get => _explicitNullValueZeitAccountType; set { _explicitNullValueZeitAccountType = value; AdditionalData?.Remove("zeitAccountType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("zeitAccountType"); else _explicitNullProperties?.Remove("zeitAccountType"); } }
-        private string _explicitNullValueZeitAccountType = default!;
+        public List<string> PoliciesRemoved { get => _explicitNullValuePoliciesRemoved; set { _explicitNullValuePoliciesRemoved = value; AdditionalData?.Remove("policiesRemoved"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policiesRemoved"); else _explicitNullProperties?.Remove("policiesRemoved"); } }
+        private List<string> _explicitNullValuePoliciesRemoved = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf317"/> and sets the default values.
@@ -117,14 +98,13 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
-                { "email", n => { Email = n.GetStringValue(); } },
-                { "gitlabEmail", n => { GitlabEmail = n.GetStringValue(); } },
-                { "gitlabLogin", n => { GitlabLogin = n.GetStringValue(); } },
-                { "gitlabName", n => { GitlabName = n.GetStringValue(); } },
-                { "zeitAccount", n => { ZeitAccount = n.GetStringValue(); } },
-                { "zeitAccountType", n => { ZeitAccountType = n.GetStringValue(); } },
+                { "moderationPolicyCount", n => { ModerationPolicyCount = n.GetDoubleValue(); } },
+                { "piiRedaction", n => { PiiRedaction = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf317PiiRedaction>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf317PiiRedaction.CreateFromDiscriminatorValue); } },
+                { "policiesAdded", n => { PoliciesAdded = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "policiesModified", n => { PoliciesModified = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "policiesRemoved", n => { PoliciesRemoved = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -134,12 +114,11 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("email", Email);
-            writer.WriteStringValue("gitlabEmail", GitlabEmail);
-            writer.WriteStringValue("gitlabLogin", GitlabLogin);
-            writer.WriteStringValue("gitlabName", GitlabName);
-            writer.WriteStringValue("zeitAccount", ZeitAccount);
-            writer.WriteStringValue("zeitAccountType", ZeitAccountType);
+            writer.WriteDoubleValue("moderationPolicyCount", ModerationPolicyCount);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf317PiiRedaction>("piiRedaction", PiiRedaction);
+            writer.WriteCollectionOfPrimitiveValues<string>("policiesAdded", PoliciesAdded);
+            writer.WriteCollectionOfPrimitiveValues<string>("policiesModified", PoliciesModified);
+            writer.WriteCollectionOfPrimitiveValues<string>("policiesRemoved", PoliciesRemoved);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
