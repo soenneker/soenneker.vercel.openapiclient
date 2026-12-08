@@ -44,6 +44,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         ShortBuildDuration,
         #pragma warning restore CS1591
+        [EnumMember(Value = "low-utilization")]
+        #pragma warning disable CS1591
+        LowUtilization,
+        #pragma warning restore CS1591
         [EnumMember(Value = "enterprise-floor")]
         #pragma warning disable CS1591
         EnterpriseFloor,

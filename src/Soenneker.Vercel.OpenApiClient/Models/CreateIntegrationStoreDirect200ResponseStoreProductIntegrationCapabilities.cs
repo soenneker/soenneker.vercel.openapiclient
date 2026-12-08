@@ -39,6 +39,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("mcpConfiguration") is { } nullNodeMcpConfiguration && nullNodeMcpConfiguration.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) McpConfiguration = null;
             if (parseNode.GetChildNode("mcpReadonly") is null) { _explicitNullValueMcpReadonly = default!; _explicitNullProperties?.Remove("mcpReadonly"); }
             else if (parseNode.GetChildNode("mcpReadonly") is { } nullNodeMcpReadonly && nullNodeMcpReadonly.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) McpReadonly = null;
+            if (parseNode.GetChildNode("multipleConnectedAccounts") is null) { _explicitNullValueMultipleConnectedAccounts = default!; _explicitNullProperties?.Remove("multipleConnectedAccounts"); }
+            else if (parseNode.GetChildNode("multipleConnectedAccounts") is { } nullNodeMultipleConnectedAccounts && nullNodeMultipleConnectedAccounts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MultipleConnectedAccounts = null;
             if (parseNode.GetChildNode("nativeImportResource") is null) { _explicitNullValueNativeImportResource = default!; _explicitNullProperties?.Remove("nativeImportResource"); }
             else if (parseNode.GetChildNode("nativeImportResource") is { } nullNodeNativeImportResource && nullNodeNativeImportResource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NativeImportResource = null;
             if (parseNode.GetChildNode("provisioning") is null) { _explicitNullValueProvisioning = default!; _explicitNullProperties?.Remove("provisioning"); }
@@ -101,6 +103,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>The mcpReadonly property</summary>
         public bool? McpReadonly { get => _explicitNullValueMcpReadonly; set { _explicitNullValueMcpReadonly = value; AdditionalData?.Remove("mcpReadonly"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mcpReadonly"); else _explicitNullProperties?.Remove("mcpReadonly"); } }
         private bool? _explicitNullValueMcpReadonly = default!;
+        /// <summary>The multipleConnectedAccounts property</summary>
+        public bool? MultipleConnectedAccounts { get => _explicitNullValueMultipleConnectedAccounts; set { _explicitNullValueMultipleConnectedAccounts = value; AdditionalData?.Remove("multipleConnectedAccounts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("multipleConnectedAccounts"); else _explicitNullProperties?.Remove("multipleConnectedAccounts"); } }
+        private bool? _explicitNullValueMultipleConnectedAccounts = default!;
         /// <summary>The nativeImportResource property</summary>
         public bool? NativeImportResource { get => _explicitNullValueNativeImportResource; set { _explicitNullValueNativeImportResource = value; AdditionalData?.Remove("nativeImportResource"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("nativeImportResource"); else _explicitNullProperties?.Remove("nativeImportResource"); } }
         private bool? _explicitNullValueNativeImportResource = default!;
@@ -158,7 +163,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(20)
+            return new Dictionary<string, Action<IParseNode>>(21)
             {
                 { "billable", n => { Billable = n.GetBoolValue(); } },
                 { "checks", n => { Checks = n.GetBoolValue(); } },
@@ -171,6 +176,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "mcp", n => { Mcp = n.GetBoolValue(); } },
                 { "mcpConfiguration", n => { McpConfiguration = n.GetBoolValue(); } },
                 { "mcpReadonly", n => { McpReadonly = n.GetBoolValue(); } },
+                { "multipleConnectedAccounts", n => { MultipleConnectedAccounts = n.GetBoolValue(); } },
                 { "nativeImportResource", n => { NativeImportResource = n.GetBoolValue(); } },
                 { "provisioning", n => { Provisioning = n.GetBoolValue(); } },
                 { "requiresBrowserInstall", n => { RequiresBrowserInstall = n.GetBoolValue(); } },
@@ -200,6 +206,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteBoolValue("mcp", Mcp);
             writer.WriteBoolValue("mcpConfiguration", McpConfiguration);
             writer.WriteBoolValue("mcpReadonly", McpReadonly);
+            writer.WriteBoolValue("multipleConnectedAccounts", MultipleConnectedAccounts);
             writer.WriteBoolValue("nativeImportResource", NativeImportResource);
             writer.WriteBoolValue("provisioning", Provisioning);
             writer.WriteBoolValue("requiresBrowserInstall", RequiresBrowserInstall);

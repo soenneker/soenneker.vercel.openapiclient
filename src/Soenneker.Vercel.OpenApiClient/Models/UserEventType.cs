@@ -3415,6 +3415,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         VercelCiRunApproved,
         #pragma warning restore CS1591
+        [EnumMember(Value = "vercel-ci-run-canceled")]
+        #pragma warning disable CS1591
+        VercelCiRunCanceled,
+        #pragma warning restore CS1591
         [EnumMember(Value = "vercel-ci-task-analysis-created")]
         #pragma warning disable CS1591
         VercelCiTaskAnalysisCreated,

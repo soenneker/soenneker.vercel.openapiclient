@@ -28,9 +28,21 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         Medium,
         #pragma warning restore CS1591
+        [EnumMember(Value = "medium_no_billing_history")]
+        #pragma warning disable CS1591
+        MediumNoBillingHistory,
+        #pragma warning restore CS1591
         [EnumMember(Value = "medium_plus")]
         #pragma warning disable CS1591
         MediumPlus,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "medium_under_50g")]
+        #pragma warning disable CS1591
+        MediumUnder50G,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "medium_under_5_percent")]
+        #pragma warning disable CS1591
+        MediumUnder5Percent,
         #pragma warning restore CS1591
         [EnumMember(Value = "metered_opt_in")]
         #pragma warning disable CS1591

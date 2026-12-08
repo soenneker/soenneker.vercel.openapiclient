@@ -36,6 +36,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         LongBuildDuration,
         #pragma warning restore CS1591
+        [EnumMember(Value = "low-utilization")]
+        #pragma warning disable CS1591
+        LowUtilization,
+        #pragma warning restore CS1591
         [EnumMember(Value = "oom-failure")]
         #pragma warning disable CS1591
         OomFailure,

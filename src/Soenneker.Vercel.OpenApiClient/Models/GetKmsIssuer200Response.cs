@@ -37,6 +37,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("ownerId") is { } nullNodeOwnerId && nullNodeOwnerId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OwnerId = null;
             if (parseNode.GetChildNode("policies") is null) { _explicitNullValuePolicies = default!; _explicitNullProperties?.Remove("policies"); }
             else if (parseNode.GetChildNode("policies") is { } nullNodePolicies && nullNodePolicies.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Policies = null;
+            if (parseNode.GetChildNode("rotationPolicy") is null) { _explicitNullValueRotationPolicy = default!; _explicitNullProperties?.Remove("rotationPolicy"); }
+            else if (parseNode.GetChildNode("rotationPolicy") is { } nullNodeRotationPolicy && nullNodeRotationPolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RotationPolicy = null;
             if (parseNode.GetChildNode("signingKeys") is null) { _explicitNullValueSigningKeys = default!; _explicitNullProperties?.Remove("signingKeys"); }
             else if (parseNode.GetChildNode("signingKeys") is { } nullNodeSigningKeys && nullNodeSigningKeys.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SigningKeys = null;
             if (parseNode.GetChildNode("updatedAt") is null) { _explicitNullValueUpdatedAt = default!; _explicitNullProperties?.Remove("updatedAt"); }
@@ -124,6 +126,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public List<global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponsePoliciesItem> Policies { get => _explicitNullValuePolicies; set { _explicitNullValuePolicies = value; AdditionalData?.Remove("policies"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policies"); else _explicitNullProperties?.Remove("policies"); } }
         private List<global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponsePoliciesItem> _explicitNullValuePolicies = default!;
 #endif
+        /// <summary>The rotationPolicy property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponseRotationPolicy? RotationPolicy { get => _explicitNullValueRotationPolicy; set { _explicitNullValueRotationPolicy = value; AdditionalData?.Remove("rotationPolicy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rotationPolicy"); else _explicitNullProperties?.Remove("rotationPolicy"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponseRotationPolicy? _explicitNullValueRotationPolicy = default!;
+#nullable restore
+#else
+        public global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponseRotationPolicy RotationPolicy { get => _explicitNullValueRotationPolicy; set { _explicitNullValueRotationPolicy = value; AdditionalData?.Remove("rotationPolicy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rotationPolicy"); else _explicitNullProperties?.Remove("rotationPolicy"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponseRotationPolicy _explicitNullValueRotationPolicy = default!;
+#endif
         /// <summary>The signingKeys property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -167,7 +179,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "algorithm", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponseAlgorithm>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAlgorithm = default; _explicitNullProperties?.Remove("algorithm"); AdditionalData["algorithm"] = unknown; } else { Algorithm = parsed; AdditionalData.Remove("algorithm"); } } },
                 { "claimsSchema", n => { ClaimsSchema = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponseClaimsSchema>(global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponseClaimsSchema.CreateFromDiscriminatorValue); } },
@@ -179,6 +191,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "origin", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponseOrigin>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueOrigin = default; _explicitNullProperties?.Remove("origin"); AdditionalData["origin"] = unknown; } else { Origin = parsed; AdditionalData.Remove("origin"); } } },
                 { "ownerId", n => { OwnerId = n.GetStringValue(); } },
                 { "policies", n => { Policies = n.GetCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponsePoliciesItem>(global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponsePoliciesItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "rotationPolicy", n => { RotationPolicy = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponseRotationPolicy>(global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponseRotationPolicy.CreateFromDiscriminatorValue); } },
                 { "signingKeys", n => { SigningKeys = n.GetCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponseSigningKeysItem>(global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponseSigningKeysItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetStringValue(); } },
             };
@@ -200,6 +213,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponseOrigin>("origin", Origin);
             writer.WriteStringValue("ownerId", OwnerId);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponsePoliciesItem>("policies", Policies);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponseRotationPolicy>("rotationPolicy", RotationPolicy);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.GetKmsIssuer200ResponseSigningKeysItem>("signingKeys", SigningKeys);
             writer.WriteStringValue("updatedAt", UpdatedAt);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
