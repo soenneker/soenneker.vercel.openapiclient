@@ -262,7 +262,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public global::Soenneker.Vercel.OpenApiClient.Models.CreateDeployment200ResponseOneOf2ServicesItemOneOf2BuilderConfigProjectSettings ProjectSettings { get => _explicitNullValueProjectSettings; set { _explicitNullValueProjectSettings = value; AdditionalData?.Remove("projectSettings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectSettings"); else _explicitNullProperties?.Remove("projectSettings"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.CreateDeployment200ResponseOneOf2ServicesItemOneOf2BuilderConfigProjectSettings _explicitNullValueProjectSettings = default!;
 #endif
-        /// <summary>When `true`, pushes Dockerfile images to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.</summary>
+        /// <summary>When `true`, pushes container images built from Dockerfiles and Next.js `route.go` handlers to Vercel Container Registry instead of exporting them only as Build Output OCI layouts.</summary>
         public bool? PublishContainerImages { get => _explicitNullValuePublishContainerImages; set { _explicitNullValuePublishContainerImages = value; AdditionalData?.Remove("publishContainerImages"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("publishContainerImages"); else _explicitNullProperties?.Remove("publishContainerImages"); } }
         private bool? _explicitNullValuePublishContainerImages = default!;
         /// <summary>The rust property</summary>

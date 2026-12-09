@@ -21,6 +21,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("agentTools") is { } nullNodeAgentTools && nullNodeAgentTools.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AgentTools = null;
             if (parseNode.GetChildNode("autoSensitive") is null) { _explicitNullValueAutoSensitive = default!; _explicitNullProperties?.Remove("autoSensitive"); }
             else if (parseNode.GetChildNode("autoSensitive") is { } nullNodeAutoSensitive && nullNodeAutoSensitive.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AutoSensitive = null;
+            if (parseNode.GetChildNode("availableCredentialTypes") is null) { _explicitNullValueAvailableCredentialTypes = default!; _explicitNullProperties?.Remove("availableCredentialTypes"); }
+            else if (parseNode.GetChildNode("availableCredentialTypes") is { } nullNodeAvailableCredentialTypes && nullNodeAvailableCredentialTypes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AvailableCredentialTypes = null;
             if (parseNode.GetChildNode("billable") is null) { _explicitNullValueBillable = default!; _explicitNullProperties?.Remove("billable"); }
             else if (parseNode.GetChildNode("billable") is { } nullNodeBillable && nullNodeBillable.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Billable = null;
             if (parseNode.GetChildNode("credentialTypesTransitions") is null) { _explicitNullValueCredentialTypesTransitions = default!; _explicitNullProperties?.Remove("credentialTypesTransitions"); }
@@ -51,6 +53,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>The autoSensitive property</summary>
         public bool? AutoSensitive { get => _explicitNullValueAutoSensitive; set { _explicitNullValueAutoSensitive = value; AdditionalData?.Remove("autoSensitive"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("autoSensitive"); else _explicitNullProperties?.Remove("autoSensitive"); } }
         private bool? _explicitNullValueAutoSensitive = default!;
+        /// <summary>The availableCredentialTypes property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreCapabilitiesAvailableCredentialTypesItem?>? AvailableCredentialTypes { get => _explicitNullValueAvailableCredentialTypes; set { _explicitNullValueAvailableCredentialTypes = value; AdditionalData?.Remove("availableCredentialTypes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("availableCredentialTypes"); else _explicitNullProperties?.Remove("availableCredentialTypes"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreCapabilitiesAvailableCredentialTypesItem?>? _explicitNullValueAvailableCredentialTypes = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreCapabilitiesAvailableCredentialTypesItem?> AvailableCredentialTypes { get => _explicitNullValueAvailableCredentialTypes; set { _explicitNullValueAvailableCredentialTypes = value; AdditionalData?.Remove("availableCredentialTypes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("availableCredentialTypes"); else _explicitNullProperties?.Remove("availableCredentialTypes"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreCapabilitiesAvailableCredentialTypesItem?> _explicitNullValueAvailableCredentialTypes = default!;
+#endif
         /// <summary>The billable property</summary>
         public bool? Billable { get => _explicitNullValueBillable; set { _explicitNullValueBillable = value; AdditionalData?.Remove("billable"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("billable"); else _explicitNullProperties?.Remove("billable"); } }
         private bool? _explicitNullValueBillable = default!;
@@ -118,10 +130,11 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "agentTools", n => { AgentTools = n.GetBoolValue(); } },
                 { "autoSensitive", n => { AutoSensitive = n.GetBoolValue(); } },
+                { "availableCredentialTypes", n => { AvailableCredentialTypes = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreCapabilitiesAvailableCredentialTypesItem>()?.AsList(); } },
                 { "billable", n => { Billable = n.GetBoolValue(); } },
                 { "credentialTypesTransitions", n => { CredentialTypesTransitions = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "mcp", n => { Mcp = n.GetBoolValue(); } },
@@ -143,6 +156,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("agentTools", AgentTools);
             writer.WriteBoolValue("autoSensitive", AutoSensitive);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreCapabilitiesAvailableCredentialTypesItem>("availableCredentialTypes", AvailableCredentialTypes);
             writer.WriteBoolValue("billable", Billable);
             writer.WriteObjectValue<UntypedNode>("credentialTypesTransitions", CredentialTypesTransitions);
             writer.WriteBoolValue("mcp", Mcp);

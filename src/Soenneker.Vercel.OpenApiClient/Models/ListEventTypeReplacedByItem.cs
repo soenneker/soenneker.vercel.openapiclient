@@ -179,6 +179,18 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         AiGatewayAutoReloadUpdated,
         #pragma warning restore CS1591
+        [EnumMember(Value = "ai-gateway-auto-router-created")]
+        #pragma warning disable CS1591
+        AiGatewayAutoRouterCreated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ai-gateway-auto-router-deleted")]
+        #pragma warning disable CS1591
+        AiGatewayAutoRouterDeleted,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ai-gateway-auto-router-updated")]
+        #pragma warning disable CS1591
+        AiGatewayAutoRouterUpdated,
+        #pragma warning restore CS1591
         [EnumMember(Value = "ai-gateway-budget-default-updated")]
         #pragma warning disable CS1591
         AiGatewayBudgetDefaultUpdated,
@@ -306,6 +318,26 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "ai-gateway-provider-allowlist-toggled")]
         #pragma warning disable CS1591
         AiGatewayProviderAllowlistToggled,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ai-gateway-router-archived")]
+        #pragma warning disable CS1591
+        AiGatewayRouterArchived,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ai-gateway-router-created")]
+        #pragma warning disable CS1591
+        AiGatewayRouterCreated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ai-gateway-router-deleted")]
+        #pragma warning disable CS1591
+        AiGatewayRouterDeleted,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ai-gateway-router-restored")]
+        #pragma warning disable CS1591
+        AiGatewayRouterRestored,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ai-gateway-router-updated")]
+        #pragma warning disable CS1591
+        AiGatewayRouterUpdated,
         #pragma warning restore CS1591
         [EnumMember(Value = "ai-gateway-rule-created")]
         #pragma warning disable CS1591

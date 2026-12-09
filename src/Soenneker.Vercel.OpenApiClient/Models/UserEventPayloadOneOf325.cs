@@ -18,22 +18,15 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("regions") is null) { _explicitNullValueRegions = default!; _explicitNullProperties?.Remove("regions"); }
-            else if (parseNode.GetChildNode("regions") is { } nullNodeRegions && nullNodeRegions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Regions = null;
+            if (parseNode.GetChildNode("previousSecretGracePeriodHours") is null) { _explicitNullValuePreviousSecretGracePeriodHours = default!; _explicitNullProperties?.Remove("previousSecretGracePeriodHours"); }
+            else if (parseNode.GetChildNode("previousSecretGracePeriodHours") is { } nullNodePreviousSecretGracePeriodHours && nullNodePreviousSecretGracePeriodHours.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousSecretGracePeriodHours = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The regions property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<string>? Regions { get => _explicitNullValueRegions; set { _explicitNullValueRegions = value; AdditionalData?.Remove("regions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("regions"); else _explicitNullProperties?.Remove("regions"); } }
-        private List<string>? _explicitNullValueRegions = default!;
-#nullable restore
-#else
-        public List<string> Regions { get => _explicitNullValueRegions; set { _explicitNullValueRegions = value; AdditionalData?.Remove("regions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("regions"); else _explicitNullProperties?.Remove("regions"); } }
-        private List<string> _explicitNullValueRegions = default!;
-#endif
+        /// <summary>The previousSecretGracePeriodHours property</summary>
+        public double? PreviousSecretGracePeriodHours { get => _explicitNullValuePreviousSecretGracePeriodHours; set { _explicitNullValuePreviousSecretGracePeriodHours = value; AdditionalData?.Remove("previousSecretGracePeriodHours"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previousSecretGracePeriodHours"); else _explicitNullProperties?.Remove("previousSecretGracePeriodHours"); } }
+        private double? _explicitNullValuePreviousSecretGracePeriodHours = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf325"/> and sets the default values.
         /// </summary>
@@ -59,7 +52,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "regions", n => { Regions = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "previousSecretGracePeriodHours", n => { PreviousSecretGracePeriodHours = n.GetDoubleValue(); } },
             };
         }
         /// <summary>
@@ -69,7 +62,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfPrimitiveValues<string>("regions", Regions);
+            writer.WriteDoubleValue("previousSecretGracePeriodHours", PreviousSecretGracePeriodHours);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

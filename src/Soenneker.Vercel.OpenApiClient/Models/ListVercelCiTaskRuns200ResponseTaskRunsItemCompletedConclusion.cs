@@ -65,7 +65,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema60704(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema60707(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema60710(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema60714(unionPayload) } : null;
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema61066(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema61069(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema61072(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema61076(unionPayload) } : null;
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
             bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
             bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;

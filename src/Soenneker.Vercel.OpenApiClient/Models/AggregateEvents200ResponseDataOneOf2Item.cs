@@ -39,6 +39,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("flags") is { } nullNodeFlags && nullNodeFlags.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Flags = null;
             if (parseNode.GetChildNode("groupId") is null) { _explicitNullValueGroupId = default!; _explicitNullProperties?.Remove("groupId"); }
             else if (parseNode.GetChildNode("groupId") is { } nullNodeGroupId && nullNodeGroupId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GroupId = null;
+            if (parseNode.GetChildNode("isBot") is null) { _explicitNullValueIsBot = default!; _explicitNullProperties?.Remove("isBot"); }
+            else if (parseNode.GetChildNode("isBot") is { } nullNodeIsBot && nullNodeIsBot.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsBot = null;
             if (parseNode.GetChildNode("osName") is null) { _explicitNullValueOsName = default!; _explicitNullProperties?.Remove("osName"); }
             else if (parseNode.GetChildNode("osName") is { } nullNodeOsName && nullNodeOsName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OsName = null;
             if (parseNode.GetChildNode("projectId") is null) { _explicitNullValueProjectId = default!; _explicitNullProperties?.Remove("projectId"); }
@@ -180,6 +182,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 #else
         public string GroupId { get => _explicitNullValueGroupId; set { _explicitNullValueGroupId = value; AdditionalData?.Remove("groupId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("groupId"); else _explicitNullProperties?.Remove("groupId"); } }
         private string _explicitNullValueGroupId = default!;
+#endif
+        /// <summary>The isBot property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? IsBot { get => _explicitNullValueIsBot; set { _explicitNullValueIsBot = value; AdditionalData?.Remove("isBot"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isBot"); else _explicitNullProperties?.Remove("isBot"); } }
+        private string? _explicitNullValueIsBot = default!;
+#nullable restore
+#else
+        public string IsBot { get => _explicitNullValueIsBot; set { _explicitNullValueIsBot = value; AdditionalData?.Remove("isBot"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isBot"); else _explicitNullProperties?.Remove("isBot"); } }
+        private string _explicitNullValueIsBot = default!;
 #endif
         /// <summary>The osName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -344,7 +356,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(25)
+            return new Dictionary<string, Action<IParseNode>>(26)
             {
                 { "botCategory", n => { BotCategory = n.GetStringValue(); } },
                 { "botName", n => { BotName = n.GetStringValue(); } },
@@ -357,6 +369,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "eventName", n => { EventName = n.GetStringValue(); } },
                 { "flags", n => { Flags = n.GetStringValue(); } },
                 { "groupId", n => { GroupId = n.GetStringValue(); } },
+                { "isBot", n => { IsBot = n.GetStringValue(); } },
                 { "osName", n => { OsName = n.GetStringValue(); } },
                 { "projectId", n => { ProjectId = n.GetStringValue(); } },
                 { "projectName", n => { ProjectName = n.GetStringValue(); } },
@@ -391,6 +404,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteStringValue("eventName", EventName);
             writer.WriteStringValue("flags", Flags);
             writer.WriteStringValue("groupId", GroupId);
+            writer.WriteStringValue("isBot", IsBot);
             writer.WriteStringValue("osName", OsName);
             writer.WriteStringValue("projectId", ProjectId);
             writer.WriteStringValue("projectName", ProjectName);

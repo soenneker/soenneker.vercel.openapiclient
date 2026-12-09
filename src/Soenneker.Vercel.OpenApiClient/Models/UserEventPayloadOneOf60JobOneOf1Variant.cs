@@ -52,6 +52,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("jobProjectIds") is { } nullNodeJobProjectIds && nullNodeJobProjectIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobProjectIds = null;
             if (parseNode.GetChildNode("linkedProjectId") is null) { _explicitNullValueLinkedProjectId = default!; _explicitNullProperties?.Remove("linkedProjectId"); }
             else if (parseNode.GetChildNode("linkedProjectId") is { } nullNodeLinkedProjectId && nullNodeLinkedProjectId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LinkedProjectId = null;
+            if (parseNode.GetChildNode("manualParentJobId") is null) { _explicitNullValueManualParentJobId = default!; _explicitNullProperties?.Remove("manualParentJobId"); }
+            else if (parseNode.GetChildNode("manualParentJobId") is { } nullNodeManualParentJobId && nullNodeManualParentJobId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManualParentJobId = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("nsnbSideEffect") is null) { _explicitNullValueNsnbSideEffect = default!; _explicitNullProperties?.Remove("nsnbSideEffect"); }
@@ -210,6 +212,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 #else
         public string LinkedProjectId { get => _explicitNullValueLinkedProjectId; set { _explicitNullValueLinkedProjectId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("linkedProjectId"); else _explicitNullProperties?.Remove("linkedProjectId"); } }
         private string _explicitNullValueLinkedProjectId = default!;
+#endif
+        /// <summary>Since December 2026 Set on subjob payloads fanned out from a manual git deployment. It holds the id of the manual-trigger main job, and scopes the subjob&apos;s deterministic id to that one manual intent: a new manual trigger gets fresh subjob ids, while reprocessing the same main job reuses them.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ManualParentJobId { get => _explicitNullValueManualParentJobId; set { _explicitNullValueManualParentJobId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manualParentJobId"); else _explicitNullProperties?.Remove("manualParentJobId"); } }
+        private string? _explicitNullValueManualParentJobId = default!;
+#nullable restore
+#else
+        public string ManualParentJobId { get => _explicitNullValueManualParentJobId; set { _explicitNullValueManualParentJobId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("manualParentJobId"); else _explicitNullProperties?.Remove("manualParentJobId"); } }
+        private string _explicitNullValueManualParentJobId = default!;
 #endif
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -384,6 +396,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "jobPairs", n => { JobPairs = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "jobProjectIds", n => { JobProjectIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "linkedProjectId", n => { LinkedProjectId = n.GetStringValue(); } },
+                { "manualParentJobId", n => { ManualParentJobId = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "nsnbSideEffect", n => { NsnbSideEffect = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf60JobOneOf1NsnbSideEffect>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf60JobOneOf1NsnbSideEffect.CreateFromDiscriminatorValue); } },
                 { "owner", n => { Owner = n.GetStringValue(); } },
@@ -429,6 +442,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteObjectValue<UntypedNode>("jobPairs", JobPairs);
             writer.WriteCollectionOfPrimitiveValues<string>("jobProjectIds", JobProjectIds);
             writer.WriteStringValue("linkedProjectId", LinkedProjectId);
+            writer.WriteStringValue("manualParentJobId", ManualParentJobId);
             writer.WriteStringValue("name", Name);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf60JobOneOf1NsnbSideEffect>("nsnbSideEffect", NsnbSideEffect);
             writer.WriteStringValue("owner", Owner);
