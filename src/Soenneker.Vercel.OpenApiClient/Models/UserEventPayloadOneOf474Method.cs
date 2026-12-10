@@ -8,21 +8,49 @@ namespace Soenneker.Vercel.OpenApiClient.Models
     public enum UserEventPayloadOneOf474Method
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "passkey")]
+        [EnumMember(Value = "apple")]
         #pragma warning disable CS1591
-        Passkey,
+        Apple,
         #pragma warning restore CS1591
-        [EnumMember(Value = "self_serve_recovery")]
+        [EnumMember(Value = "bitbucket")]
         #pragma warning disable CS1591
-        SelfServeRecovery,
+        Bitbucket,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "chatgpt")]
+        #pragma warning disable CS1591
+        Chatgpt,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "claude")]
+        #pragma warning disable CS1591
+        Claude,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "email-otp")]
+        #pragma warning disable CS1591
+        EmailOtp,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "github")]
+        #pragma warning disable CS1591
+        Github,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "gitlab")]
+        #pragma warning disable CS1591
+        Gitlab,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "google")]
+        #pragma warning disable CS1591
+        Google,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "recovery-code")]
+        #pragma warning disable CS1591
+        RecoveryCode,
         #pragma warning restore CS1591
         [EnumMember(Value = "totp")]
         #pragma warning disable CS1591
         Totp,
         #pragma warning restore CS1591
-        [EnumMember(Value = "user_disabled")]
+        [EnumMember(Value = "webauthn")]
         #pragma warning disable CS1591
-        UserDisabled,
+        Webauthn,
         #pragma warning restore CS1591
     }
 }

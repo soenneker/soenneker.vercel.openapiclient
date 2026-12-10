@@ -32,6 +32,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("organizationId") is null) { _explicitNullValueOrganizationId = default!; _explicitNullProperties?.Remove("organizationId"); }
             else if (parseNode.GetChildNode("organizationId") is { } nullNodeOrganizationId && nullNodeOrganizationId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrganizationId = null;
+            if (parseNode.GetChildNode("requiresAuthentication") is null) { _explicitNullValueRequiresAuthentication = default!; _explicitNullProperties?.Remove("requiresAuthentication"); }
+            else if (parseNode.GetChildNode("requiresAuthentication") is { } nullNodeRequiresAuthentication && nullNodeRequiresAuthentication.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequiresAuthentication = null;
+            if (parseNode.GetChildNode("saml") is null) { _explicitNullValueSaml = default!; _explicitNullProperties?.Remove("saml"); }
+            else if (parseNode.GetChildNode("saml") is { } nullNodeSaml && nullNodeSaml.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Saml = null;
             if (parseNode.GetChildNode("slug") is null) { _explicitNullValueSlug = default!; _explicitNullProperties?.Remove("slug"); }
             else if (parseNode.GetChildNode("slug") is { } nullNodeSlug && nullNodeSlug.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Slug = null;
             if (parseNode.GetChildNode("ssoMode") is null) { _explicitNullValueSsoMode = default!; _explicitNullProperties?.Remove("ssoMode"); }
@@ -93,6 +97,19 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public string OrganizationId { get => _explicitNullValueOrganizationId; set { _explicitNullValueOrganizationId = value; AdditionalData?.Remove("organizationId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organizationId"); else _explicitNullProperties?.Remove("organizationId"); } }
         private string _explicitNullValueOrganizationId = default!;
 #endif
+        /// <summary>Whether the caller would need to authenticate again when opening this child team. Omitted unless requested by an OrgAdmin and the status is known.</summary>
+        public bool? RequiresAuthentication { get => _explicitNullValueRequiresAuthentication; set { _explicitNullValueRequiresAuthentication = value; AdditionalData?.Remove("requiresAuthentication"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requiresAuthentication"); else _explicitNullProperties?.Remove("requiresAuthentication"); } }
+        private bool? _explicitNullValueRequiresAuthentication = default!;
+        /// <summary>The team&apos;s own SAML Single Sign-On configuration. Absent when the team has none. A team can keep its own configuration while `ssoMode` or `dsyncMode` is `organization`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Vercel.OpenApiClient.Models.OrganizationTeamListItemSaml? Saml { get => _explicitNullValueSaml; set { _explicitNullValueSaml = value; AdditionalData?.Remove("saml"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("saml"); else _explicitNullProperties?.Remove("saml"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.OrganizationTeamListItemSaml? _explicitNullValueSaml = default!;
+#nullable restore
+#else
+        public global::Soenneker.Vercel.OpenApiClient.Models.OrganizationTeamListItemSaml Saml { get => _explicitNullValueSaml; set { _explicitNullValueSaml = value; AdditionalData?.Remove("saml"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("saml"); else _explicitNullProperties?.Remove("saml"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.OrganizationTeamListItemSaml _explicitNullValueSaml = default!;
+#endif
         /// <summary>The Team&apos;s slug, unique across Vercel.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -149,7 +166,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "avatar", n => { Avatar = n.GetStringValue(); } },
                 { "billingPlan", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.OrganizationTeamListItemBillingPlan>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueBillingPlan = default; _explicitNullProperties?.Remove("billingPlan"); AdditionalData["billingPlan"] = unknown; } else { BillingPlan = parsed; AdditionalData.Remove("billingPlan"); } } },
@@ -158,6 +175,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "memberCount", n => { MemberCount = n.GetDoubleValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "organizationId", n => { OrganizationId = n.GetStringValue(); } },
+                { "requiresAuthentication", n => { RequiresAuthentication = n.GetBoolValue(); } },
+                { "saml", n => { Saml = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.OrganizationTeamListItemSaml>(global::Soenneker.Vercel.OpenApiClient.Models.OrganizationTeamListItemSaml.CreateFromDiscriminatorValue); } },
                 { "slug", n => { Slug = n.GetStringValue(); } },
                 { "ssoMode", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.OrganizationTeamListItemSsoMode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSsoMode = default; _explicitNullProperties?.Remove("ssoMode"); AdditionalData["ssoMode"] = unknown; } else { SsoMode = parsed; AdditionalData.Remove("ssoMode"); } } },
                 { "teamId", n => { TeamId = n.GetStringValue(); } },
@@ -178,6 +197,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteDoubleValue("memberCount", MemberCount);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("organizationId", OrganizationId);
+            writer.WriteBoolValue("requiresAuthentication", RequiresAuthentication);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.OrganizationTeamListItemSaml>("saml", Saml);
             writer.WriteStringValue("slug", Slug);
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.OrganizationTeamListItemSsoMode>("ssoMode", SsoMode);
             writer.WriteStringValue("teamId", TeamId);

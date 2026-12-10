@@ -18,98 +18,33 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("deliveryMode") is null) { _explicitNullValueDeliveryMode = default!; _explicitNullProperties?.Remove("deliveryMode"); }
-            else if (parseNode.GetChildNode("deliveryMode") is { } nullNodeDeliveryMode && nullNodeDeliveryMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeliveryMode = null;
-            if (parseNode.GetChildNode("destinationAccountId") is null) { _explicitNullValueDestinationAccountId = default!; _explicitNullProperties?.Remove("destinationAccountId"); }
-            else if (parseNode.GetChildNode("destinationAccountId") is { } nullNodeDestinationAccountId && nullNodeDestinationAccountId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DestinationAccountId = null;
-            if (parseNode.GetChildNode("destinationAccountName") is null) { _explicitNullValueDestinationAccountName = default!; _explicitNullProperties?.Remove("destinationAccountName"); }
-            else if (parseNode.GetChildNode("destinationAccountName") is { } nullNodeDestinationAccountName && nullNodeDestinationAccountName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DestinationAccountName = null;
-            if (parseNode.GetChildNode("originAccountId") is null) { _explicitNullValueOriginAccountId = default!; _explicitNullProperties?.Remove("originAccountId"); }
-            else if (parseNode.GetChildNode("originAccountId") is { } nullNodeOriginAccountId && nullNodeOriginAccountId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OriginAccountId = null;
-            if (parseNode.GetChildNode("originAccountName") is null) { _explicitNullValueOriginAccountName = default!; _explicitNullProperties?.Remove("originAccountName"); }
-            else if (parseNode.GetChildNode("originAccountName") is { } nullNodeOriginAccountName && nullNodeOriginAccountName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OriginAccountName = null;
-            if (parseNode.GetChildNode("projectId") is null) { _explicitNullValueProjectId = default!; _explicitNullProperties?.Remove("projectId"); }
-            else if (parseNode.GetChildNode("projectId") is { } nullNodeProjectId && nullNodeProjectId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectId = null;
-            if (parseNode.GetChildNode("projectName") is null) { _explicitNullValueProjectName = default!; _explicitNullProperties?.Remove("projectName"); }
-            else if (parseNode.GetChildNode("projectName") is { } nullNodeProjectName && nullNodeProjectName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectName = null;
-            if (parseNode.GetChildNode("requestedByUserId") is null) { _explicitNullValueRequestedByUserId = default!; _explicitNullProperties?.Remove("requestedByUserId"); }
-            else if (parseNode.GetChildNode("requestedByUserId") is { } nullNodeRequestedByUserId && nullNodeRequestedByUserId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequestedByUserId = null;
+            if (parseNode.GetChildNode("project") is null) { _explicitNullValueProject = default!; _explicitNullProperties?.Remove("project"); }
+            else if (parseNode.GetChildNode("project") is { } nullNodeProject && nullNodeProject.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Project = null;
+            if (parseNode.GetChildNode("removedMembership") is null) { _explicitNullValueRemovedMembership = default!; _explicitNullProperties?.Remove("removedMembership"); }
+            else if (parseNode.GetChildNode("removedMembership") is { } nullNodeRemovedMembership && nullNodeRemovedMembership.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RemovedMembership = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The deliveryMode property</summary>
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf437DeliveryMode? DeliveryMode { get => _explicitNullValueDeliveryMode; set { _explicitNullValueDeliveryMode = value; AdditionalData?.Remove("deliveryMode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deliveryMode"); else _explicitNullProperties?.Remove("deliveryMode"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf437DeliveryMode? _explicitNullValueDeliveryMode = default!;
-        /// <summary>The destinationAccountId property</summary>
+        /// <summary>The project property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? DestinationAccountId { get => _explicitNullValueDestinationAccountId; set { _explicitNullValueDestinationAccountId = value; AdditionalData?.Remove("destinationAccountId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("destinationAccountId"); else _explicitNullProperties?.Remove("destinationAccountId"); } }
-        private string? _explicitNullValueDestinationAccountId = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf437Project? Project { get => _explicitNullValueProject; set { _explicitNullValueProject = value; AdditionalData?.Remove("project"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project"); else _explicitNullProperties?.Remove("project"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf437Project? _explicitNullValueProject = default!;
 #nullable restore
 #else
-        public string DestinationAccountId { get => _explicitNullValueDestinationAccountId; set { _explicitNullValueDestinationAccountId = value; AdditionalData?.Remove("destinationAccountId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("destinationAccountId"); else _explicitNullProperties?.Remove("destinationAccountId"); } }
-        private string _explicitNullValueDestinationAccountId = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf437Project Project { get => _explicitNullValueProject; set { _explicitNullValueProject = value; AdditionalData?.Remove("project"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project"); else _explicitNullProperties?.Remove("project"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf437Project _explicitNullValueProject = default!;
 #endif
-        /// <summary>The destinationAccountName property</summary>
+        /// <summary>The removedMembership property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? DestinationAccountName { get => _explicitNullValueDestinationAccountName; set { _explicitNullValueDestinationAccountName = value; AdditionalData?.Remove("destinationAccountName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("destinationAccountName"); else _explicitNullProperties?.Remove("destinationAccountName"); } }
-        private string? _explicitNullValueDestinationAccountName = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf437RemovedMembership? RemovedMembership { get => _explicitNullValueRemovedMembership; set { _explicitNullValueRemovedMembership = value; AdditionalData?.Remove("removedMembership"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("removedMembership"); else _explicitNullProperties?.Remove("removedMembership"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf437RemovedMembership? _explicitNullValueRemovedMembership = default!;
 #nullable restore
 #else
-        public string DestinationAccountName { get => _explicitNullValueDestinationAccountName; set { _explicitNullValueDestinationAccountName = value; AdditionalData?.Remove("destinationAccountName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("destinationAccountName"); else _explicitNullProperties?.Remove("destinationAccountName"); } }
-        private string _explicitNullValueDestinationAccountName = default!;
-#endif
-        /// <summary>The originAccountId property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? OriginAccountId { get => _explicitNullValueOriginAccountId; set { _explicitNullValueOriginAccountId = value; AdditionalData?.Remove("originAccountId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("originAccountId"); else _explicitNullProperties?.Remove("originAccountId"); } }
-        private string? _explicitNullValueOriginAccountId = default!;
-#nullable restore
-#else
-        public string OriginAccountId { get => _explicitNullValueOriginAccountId; set { _explicitNullValueOriginAccountId = value; AdditionalData?.Remove("originAccountId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("originAccountId"); else _explicitNullProperties?.Remove("originAccountId"); } }
-        private string _explicitNullValueOriginAccountId = default!;
-#endif
-        /// <summary>The originAccountName property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? OriginAccountName { get => _explicitNullValueOriginAccountName; set { _explicitNullValueOriginAccountName = value; AdditionalData?.Remove("originAccountName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("originAccountName"); else _explicitNullProperties?.Remove("originAccountName"); } }
-        private string? _explicitNullValueOriginAccountName = default!;
-#nullable restore
-#else
-        public string OriginAccountName { get => _explicitNullValueOriginAccountName; set { _explicitNullValueOriginAccountName = value; AdditionalData?.Remove("originAccountName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("originAccountName"); else _explicitNullProperties?.Remove("originAccountName"); } }
-        private string _explicitNullValueOriginAccountName = default!;
-#endif
-        /// <summary>The projectId property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("projectId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectId"); else _explicitNullProperties?.Remove("projectId"); } }
-        private string? _explicitNullValueProjectId = default!;
-#nullable restore
-#else
-        public string ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("projectId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectId"); else _explicitNullProperties?.Remove("projectId"); } }
-        private string _explicitNullValueProjectId = default!;
-#endif
-        /// <summary>The projectName property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ProjectName { get => _explicitNullValueProjectName; set { _explicitNullValueProjectName = value; AdditionalData?.Remove("projectName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectName"); else _explicitNullProperties?.Remove("projectName"); } }
-        private string? _explicitNullValueProjectName = default!;
-#nullable restore
-#else
-        public string ProjectName { get => _explicitNullValueProjectName; set { _explicitNullValueProjectName = value; AdditionalData?.Remove("projectName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectName"); else _explicitNullProperties?.Remove("projectName"); } }
-        private string _explicitNullValueProjectName = default!;
-#endif
-        /// <summary>The requestedByUserId property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? RequestedByUserId { get => _explicitNullValueRequestedByUserId; set { _explicitNullValueRequestedByUserId = value; AdditionalData?.Remove("requestedByUserId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requestedByUserId"); else _explicitNullProperties?.Remove("requestedByUserId"); } }
-        private string? _explicitNullValueRequestedByUserId = default!;
-#nullable restore
-#else
-        public string RequestedByUserId { get => _explicitNullValueRequestedByUserId; set { _explicitNullValueRequestedByUserId = value; AdditionalData?.Remove("requestedByUserId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requestedByUserId"); else _explicitNullProperties?.Remove("requestedByUserId"); } }
-        private string _explicitNullValueRequestedByUserId = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf437RemovedMembership RemovedMembership { get => _explicitNullValueRemovedMembership; set { _explicitNullValueRemovedMembership = value; AdditionalData?.Remove("removedMembership"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("removedMembership"); else _explicitNullProperties?.Remove("removedMembership"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf437RemovedMembership _explicitNullValueRemovedMembership = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf437"/> and sets the default values.
@@ -134,16 +69,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>
             {
-                { "deliveryMode", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf437DeliveryMode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDeliveryMode = default; _explicitNullProperties?.Remove("deliveryMode"); AdditionalData["deliveryMode"] = unknown; } else { DeliveryMode = parsed; AdditionalData.Remove("deliveryMode"); } } },
-                { "destinationAccountId", n => { DestinationAccountId = n.GetStringValue(); } },
-                { "destinationAccountName", n => { DestinationAccountName = n.GetStringValue(); } },
-                { "originAccountId", n => { OriginAccountId = n.GetStringValue(); } },
-                { "originAccountName", n => { OriginAccountName = n.GetStringValue(); } },
-                { "projectId", n => { ProjectId = n.GetStringValue(); } },
-                { "projectName", n => { ProjectName = n.GetStringValue(); } },
-                { "requestedByUserId", n => { RequestedByUserId = n.GetStringValue(); } },
+                { "project", n => { Project = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf437Project>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf437Project.CreateFromDiscriminatorValue); } },
+                { "removedMembership", n => { RemovedMembership = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf437RemovedMembership>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf437RemovedMembership.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -153,14 +82,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf437DeliveryMode>("deliveryMode", DeliveryMode);
-            writer.WriteStringValue("destinationAccountId", DestinationAccountId);
-            writer.WriteStringValue("destinationAccountName", DestinationAccountName);
-            writer.WriteStringValue("originAccountId", OriginAccountId);
-            writer.WriteStringValue("originAccountName", OriginAccountName);
-            writer.WriteStringValue("projectId", ProjectId);
-            writer.WriteStringValue("projectName", ProjectName);
-            writer.WriteStringValue("requestedByUserId", RequestedByUserId);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf437Project>("project", Project);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf437RemovedMembership>("removedMembership", RemovedMembership);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

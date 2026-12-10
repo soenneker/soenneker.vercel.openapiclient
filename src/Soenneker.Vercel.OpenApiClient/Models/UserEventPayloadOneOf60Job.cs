@@ -55,6 +55,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 "bitbucket-push" => new global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf60JobOneOf1Variant(),
                 "cursor-origin-now-comment" => new global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf60JobOneOf10Variant(),
                 "cursor-origin-push" => new global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf60JobOneOf9Variant(),
+                "entire-now-comment" => new global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf60JobOneOf12Variant(),
                 "entire-push" => new global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf60JobOneOf11Variant(),
                 "gitlab-now-comment" => new global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf60JobOneOf7Variant(),
                 "gitlab-push" => new global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf60JobOneOf6Variant(),

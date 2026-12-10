@@ -34,7 +34,7 @@ namespace Soenneker.Vercel.OpenApiClient.Projects.TransferRequest.Item
         {
         }
         /// <summary>
-        /// Accept a project transfer request initated by another team. &lt;br/&gt; The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint.
+        /// Accept a project transfer request initated by another team. &lt;br/&gt; The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint. &lt;br/&gt; Because the transfer is asynchronous, poll `GET /v9/projects/{idOrName}` in the destination team until `transferCompletedAt` has a value.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Vercel.OpenApiClient.Models.AcceptProjectTransferRequest202Response"/></returns>
         /// <param name="body">The request body</param>
@@ -54,7 +54,7 @@ namespace Soenneker.Vercel.OpenApiClient.Projects.TransferRequest.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Vercel.OpenApiClient.Models.AcceptProjectTransferRequest202Response>(requestInfo, global::Soenneker.Vercel.OpenApiClient.Models.AcceptProjectTransferRequest202Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Accept a project transfer request initated by another team. &lt;br/&gt; The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint.
+        /// Accept a project transfer request initated by another team. &lt;br/&gt; The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint. &lt;br/&gt; Because the transfer is asynchronous, poll `GET /v9/projects/{idOrName}` in the destination team until `transferCompletedAt` has a value.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -85,7 +85,7 @@ namespace Soenneker.Vercel.OpenApiClient.Projects.TransferRequest.Item
             return new global::Soenneker.Vercel.OpenApiClient.Projects.TransferRequest.Item.WithCodeItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Accept a project transfer request initated by another team. &lt;br/&gt; The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint.
+        /// Accept a project transfer request initated by another team. &lt;br/&gt; The `code` is generated using the `POST /projects/:idOrName/transfer-request` endpoint. &lt;br/&gt; Because the transfer is asynchronous, poll `GET /v9/projects/{idOrName}` in the destination team until `transferCompletedAt` has a value.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithCodeItemRequestBuilderPutQueryParameters 

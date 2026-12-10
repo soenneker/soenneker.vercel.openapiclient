@@ -8,10 +8,6 @@ namespace Soenneker.Vercel.OpenApiClient.Models
     public enum CreateWebhookRequestEventsItem
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "budget.reached")]
-        #pragma warning disable CS1591
-        BudgetReached,
-        #pragma warning restore CS1591
         [EnumMember(Value = "domain.created")]
         #pragma warning disable CS1591
         DomainCreated,

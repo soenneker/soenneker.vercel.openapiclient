@@ -18,44 +18,37 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("amount") is null) { _explicitNullValueAmount = default!; _explicitNullProperties?.Remove("amount"); }
-            else if (parseNode.GetChildNode("amount") is { } nullNodeAmount && nullNodeAmount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Amount = null;
-            if (parseNode.GetChildNode("invoiceId") is null) { _explicitNullValueInvoiceId = default!; _explicitNullProperties?.Remove("invoiceId"); }
-            else if (parseNode.GetChildNode("invoiceId") is { } nullNodeInvoiceId && nullNodeInvoiceId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InvoiceId = null;
-            if (parseNode.GetChildNode("lineItemCount") is null) { _explicitNullValueLineItemCount = default!; _explicitNullProperties?.Remove("lineItemCount"); }
-            else if (parseNode.GetChildNode("lineItemCount") is { } nullNodeLineItemCount && nullNodeLineItemCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LineItemCount = null;
-            if (parseNode.GetChildNode("refundReason") is null) { _explicitNullValueRefundReason = default!; _explicitNullProperties?.Remove("refundReason"); }
-            else if (parseNode.GetChildNode("refundReason") is { } nullNodeRefundReason && nullNodeRefundReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RefundReason = null;
+            if (parseNode.GetChildNode("allowedIntegrationCount") is null) { _explicitNullValueAllowedIntegrationCount = default!; _explicitNullProperties?.Remove("allowedIntegrationCount"); }
+            else if (parseNode.GetChildNode("allowedIntegrationCount") is { } nullNodeAllowedIntegrationCount && nullNodeAllowedIntegrationCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowedIntegrationCount = null;
+            if (parseNode.GetChildNode("allowedIntegrationIds") is null) { _explicitNullValueAllowedIntegrationIds = default!; _explicitNullProperties?.Remove("allowedIntegrationIds"); }
+            else if (parseNode.GetChildNode("allowedIntegrationIds") is { } nullNodeAllowedIntegrationIds && nullNodeAllowedIntegrationIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AllowedIntegrationIds = null;
+            if (parseNode.GetChildNode("enabled") is null) { _explicitNullValueEnabled = default!; _explicitNullProperties?.Remove("enabled"); }
+            else if (parseNode.GetChildNode("enabled") is { } nullNodeEnabled && nullNodeEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Enabled = null;
+            if (parseNode.GetChildNode("resourceOnlyIntegrationCount") is null) { _explicitNullValueResourceOnlyIntegrationCount = default!; _explicitNullProperties?.Remove("resourceOnlyIntegrationCount"); }
+            else if (parseNode.GetChildNode("resourceOnlyIntegrationCount") is { } nullNodeResourceOnlyIntegrationCount && nullNodeResourceOnlyIntegrationCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResourceOnlyIntegrationCount = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The amount property</summary>
-        public double? Amount { get => _explicitNullValueAmount; set { _explicitNullValueAmount = value; AdditionalData?.Remove("amount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("amount"); else _explicitNullProperties?.Remove("amount"); } }
-        private double? _explicitNullValueAmount = default!;
-        /// <summary>The invoiceId property</summary>
+        /// <summary>The allowedIntegrationCount property</summary>
+        public double? AllowedIntegrationCount { get => _explicitNullValueAllowedIntegrationCount; set { _explicitNullValueAllowedIntegrationCount = value; AdditionalData?.Remove("allowedIntegrationCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowedIntegrationCount"); else _explicitNullProperties?.Remove("allowedIntegrationCount"); } }
+        private double? _explicitNullValueAllowedIntegrationCount = default!;
+        /// <summary>The allowedIntegrationIds property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? InvoiceId { get => _explicitNullValueInvoiceId; set { _explicitNullValueInvoiceId = value; AdditionalData?.Remove("invoiceId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("invoiceId"); else _explicitNullProperties?.Remove("invoiceId"); } }
-        private string? _explicitNullValueInvoiceId = default!;
+        public List<string>? AllowedIntegrationIds { get => _explicitNullValueAllowedIntegrationIds; set { _explicitNullValueAllowedIntegrationIds = value; AdditionalData?.Remove("allowedIntegrationIds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowedIntegrationIds"); else _explicitNullProperties?.Remove("allowedIntegrationIds"); } }
+        private List<string>? _explicitNullValueAllowedIntegrationIds = default!;
 #nullable restore
 #else
-        public string InvoiceId { get => _explicitNullValueInvoiceId; set { _explicitNullValueInvoiceId = value; AdditionalData?.Remove("invoiceId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("invoiceId"); else _explicitNullProperties?.Remove("invoiceId"); } }
-        private string _explicitNullValueInvoiceId = default!;
+        public List<string> AllowedIntegrationIds { get => _explicitNullValueAllowedIntegrationIds; set { _explicitNullValueAllowedIntegrationIds = value; AdditionalData?.Remove("allowedIntegrationIds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowedIntegrationIds"); else _explicitNullProperties?.Remove("allowedIntegrationIds"); } }
+        private List<string> _explicitNullValueAllowedIntegrationIds = default!;
 #endif
-        /// <summary>The lineItemCount property</summary>
-        public double? LineItemCount { get => _explicitNullValueLineItemCount; set { _explicitNullValueLineItemCount = value; AdditionalData?.Remove("lineItemCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lineItemCount"); else _explicitNullProperties?.Remove("lineItemCount"); } }
-        private double? _explicitNullValueLineItemCount = default!;
-        /// <summary>The refundReason property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? RefundReason { get => _explicitNullValueRefundReason; set { _explicitNullValueRefundReason = value; AdditionalData?.Remove("refundReason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("refundReason"); else _explicitNullProperties?.Remove("refundReason"); } }
-        private string? _explicitNullValueRefundReason = default!;
-#nullable restore
-#else
-        public string RefundReason { get => _explicitNullValueRefundReason; set { _explicitNullValueRefundReason = value; AdditionalData?.Remove("refundReason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("refundReason"); else _explicitNullProperties?.Remove("refundReason"); } }
-        private string _explicitNullValueRefundReason = default!;
-#endif
+        /// <summary>The enabled property</summary>
+        public bool? Enabled { get => _explicitNullValueEnabled; set { _explicitNullValueEnabled = value; AdditionalData?.Remove("enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enabled"); else _explicitNullProperties?.Remove("enabled"); } }
+        private bool? _explicitNullValueEnabled = default!;
+        /// <summary>The resourceOnlyIntegrationCount property</summary>
+        public double? ResourceOnlyIntegrationCount { get => _explicitNullValueResourceOnlyIntegrationCount; set { _explicitNullValueResourceOnlyIntegrationCount = value; AdditionalData?.Remove("resourceOnlyIntegrationCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resourceOnlyIntegrationCount"); else _explicitNullProperties?.Remove("resourceOnlyIntegrationCount"); } }
+        private double? _explicitNullValueResourceOnlyIntegrationCount = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf503"/> and sets the default values.
         /// </summary>
@@ -81,10 +74,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(4)
             {
-                { "amount", n => { Amount = n.GetDoubleValue(); } },
-                { "invoiceId", n => { InvoiceId = n.GetStringValue(); } },
-                { "lineItemCount", n => { LineItemCount = n.GetDoubleValue(); } },
-                { "refundReason", n => { RefundReason = n.GetStringValue(); } },
+                { "allowedIntegrationCount", n => { AllowedIntegrationCount = n.GetDoubleValue(); } },
+                { "allowedIntegrationIds", n => { AllowedIntegrationIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "enabled", n => { Enabled = n.GetBoolValue(); } },
+                { "resourceOnlyIntegrationCount", n => { ResourceOnlyIntegrationCount = n.GetDoubleValue(); } },
             };
         }
         /// <summary>
@@ -94,10 +87,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteDoubleValue("amount", Amount);
-            writer.WriteStringValue("invoiceId", InvoiceId);
-            writer.WriteDoubleValue("lineItemCount", LineItemCount);
-            writer.WriteStringValue("refundReason", RefundReason);
+            writer.WriteDoubleValue("allowedIntegrationCount", AllowedIntegrationCount);
+            writer.WriteCollectionOfPrimitiveValues<string>("allowedIntegrationIds", AllowedIntegrationIds);
+            writer.WriteBoolValue("enabled", Enabled);
+            writer.WriteDoubleValue("resourceOnlyIntegrationCount", ResourceOnlyIntegrationCount);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

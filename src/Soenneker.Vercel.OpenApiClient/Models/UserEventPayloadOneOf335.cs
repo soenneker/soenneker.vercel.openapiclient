@@ -20,12 +20,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("changedFields") is null) { _explicitNullValueChangedFields = default!; _explicitNullProperties?.Remove("changedFields"); }
             else if (parseNode.GetChildNode("changedFields") is { } nullNodeChangedFields && nullNodeChangedFields.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ChangedFields = null;
-            if (parseNode.GetChildNode("enabled") is null) { _explicitNullValueEnabled = default!; _explicitNullProperties?.Remove("enabled"); }
-            else if (parseNode.GetChildNode("enabled") is { } nullNodeEnabled && nullNodeEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Enabled = null;
-            if (parseNode.GetChildNode("previousRewriteModel") is null) { _explicitNullValuePreviousRewriteModel = default!; _explicitNullProperties?.Remove("previousRewriteModel"); }
-            else if (parseNode.GetChildNode("previousRewriteModel") is { } nullNodePreviousRewriteModel && nullNodePreviousRewriteModel.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousRewriteModel = null;
-            if (parseNode.GetChildNode("rule") is null) { _explicitNullValueRule = default!; _explicitNullProperties?.Remove("rule"); }
-            else if (parseNode.GetChildNode("rule") is { } nullNodeRule && nullNodeRule.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Rule = null;
+            if (parseNode.GetChildNode("router") is null) { _explicitNullValueRouter = default!; _explicitNullProperties?.Remove("router"); }
+            else if (parseNode.GetChildNode("router") is { } nullNodeRouter && nullNodeRouter.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Router = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -40,28 +36,15 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public List<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf335ChangedFieldsItem?> ChangedFields { get => _explicitNullValueChangedFields; set { _explicitNullValueChangedFields = value; AdditionalData?.Remove("changedFields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("changedFields"); else _explicitNullProperties?.Remove("changedFields"); } }
         private List<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf335ChangedFieldsItem?> _explicitNullValueChangedFields = default!;
 #endif
-        /// <summary>The enabled property</summary>
-        public bool? Enabled { get => _explicitNullValueEnabled; set { _explicitNullValueEnabled = value; AdditionalData?.Remove("enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enabled"); else _explicitNullProperties?.Remove("enabled"); } }
-        private bool? _explicitNullValueEnabled = default!;
-        /// <summary>The previousRewriteModel property</summary>
+        /// <summary>The router property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? PreviousRewriteModel { get => _explicitNullValuePreviousRewriteModel; set { _explicitNullValuePreviousRewriteModel = value; AdditionalData?.Remove("previousRewriteModel"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previousRewriteModel"); else _explicitNullProperties?.Remove("previousRewriteModel"); } }
-        private string? _explicitNullValuePreviousRewriteModel = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf335Router? Router { get => _explicitNullValueRouter; set { _explicitNullValueRouter = value; AdditionalData?.Remove("router"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("router"); else _explicitNullProperties?.Remove("router"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf335Router? _explicitNullValueRouter = default!;
 #nullable restore
 #else
-        public string PreviousRewriteModel { get => _explicitNullValuePreviousRewriteModel; set { _explicitNullValuePreviousRewriteModel = value; AdditionalData?.Remove("previousRewriteModel"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previousRewriteModel"); else _explicitNullProperties?.Remove("previousRewriteModel"); } }
-        private string _explicitNullValuePreviousRewriteModel = default!;
-#endif
-        /// <summary>The rule property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf335Rule? Rule { get => _explicitNullValueRule; set { _explicitNullValueRule = value; AdditionalData?.Remove("rule"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rule"); else _explicitNullProperties?.Remove("rule"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf335Rule? _explicitNullValueRule = default!;
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf335Rule Rule { get => _explicitNullValueRule; set { _explicitNullValueRule = value; AdditionalData?.Remove("rule"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rule"); else _explicitNullProperties?.Remove("rule"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf335Rule _explicitNullValueRule = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf335Router Router { get => _explicitNullValueRouter; set { _explicitNullValueRouter = value; AdditionalData?.Remove("router"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("router"); else _explicitNullProperties?.Remove("router"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf335Router _explicitNullValueRouter = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf335"/> and sets the default values.
@@ -86,12 +69,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>
             {
                 { "changedFields", n => { ChangedFields = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf335ChangedFieldsItem>()?.AsList(); } },
-                { "enabled", n => { Enabled = n.GetBoolValue(); } },
-                { "previousRewriteModel", n => { PreviousRewriteModel = n.GetStringValue(); } },
-                { "rule", n => { Rule = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf335Rule>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf335Rule.CreateFromDiscriminatorValue); } },
+                { "router", n => { Router = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf335Router>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf335Router.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -102,9 +83,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf335ChangedFieldsItem>("changedFields", ChangedFields);
-            writer.WriteBoolValue("enabled", Enabled);
-            writer.WriteStringValue("previousRewriteModel", PreviousRewriteModel);
-            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf335Rule>("rule", Rule);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf335Router>("router", Router);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

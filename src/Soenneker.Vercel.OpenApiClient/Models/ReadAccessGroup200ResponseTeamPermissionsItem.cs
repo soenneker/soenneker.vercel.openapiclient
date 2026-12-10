@@ -36,6 +36,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         ConnectorManager,
         #pragma warning restore CS1591
+        [EnumMember(Value = "ConnectorProjectDeveloper")]
+        #pragma warning disable CS1591
+        ConnectorProjectDeveloper,
+        #pragma warning restore CS1591
         [EnumMember(Value = "CreateProject")]
         #pragma warning disable CS1591
         CreateProject,

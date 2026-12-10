@@ -35,7 +35,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Organizations.Item.Teams
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TeamsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/{organizationId}/teams{?cursor*,includeMemberCount*}", pathParameters)
+        public TeamsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/{organizationId}/teams{?cursor*,includeAuthenticationStatus*,includeMemberCount*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Organizations.Item.Teams
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TeamsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/{organizationId}/teams{?cursor*,includeMemberCount*}", rawUrl)
+        public TeamsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/{organizationId}/teams{?cursor*,includeAuthenticationStatus*,includeMemberCount*}", rawUrl)
         {
         }
         /// <summary>
@@ -150,6 +150,9 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Organizations.Item.Teams
             [QueryParameter("cursor")]
             public string Cursor { get; set; }
 #endif
+            /// <summary>When true, includes the requesting OrgAdmin&apos;s authentication status for each child team where it can be determined.</summary>
+            [QueryParameter("includeAuthenticationStatus")]
+            public bool? IncludeAuthenticationStatus { get; set; }
             /// <summary>When true, includes each team&apos;s member count, including organization Directory Sync members. Counting Directory Sync members can add latency.</summary>
             [QueryParameter("includeMemberCount")]
             public bool? IncludeMemberCount { get; set; }

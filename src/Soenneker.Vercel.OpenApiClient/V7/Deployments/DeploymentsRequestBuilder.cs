@@ -22,7 +22,7 @@ namespace Soenneker.Vercel.OpenApiClient.V7.Deployments
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public DeploymentsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v7/deployments{?app*,branch*,creators*,from*,limit*,projectId*,projectIds*,rollbackCandidate*,sha*,since*,slug*,state*,target*,teamId*,to*,until*,users*}", pathParameters)
+        public DeploymentsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v7/deployments{?app*,branch*,creators*,from*,ids*,limit*,projectId*,projectIds*,rollbackCandidate*,sha*,since*,slug*,state*,target*,teamId*,to*,until*,users*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Vercel.OpenApiClient.V7.Deployments
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public DeploymentsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v7/deployments{?app*,branch*,creators*,from*,limit*,projectId*,projectIds*,rollbackCandidate*,sha*,since*,slug*,state*,target*,teamId*,to*,until*,users*}", rawUrl)
+        public DeploymentsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v7/deployments{?app*,branch*,creators*,from*,ids*,limit*,projectId*,projectIds*,rollbackCandidate*,sha*,since*,slug*,state*,target*,teamId*,to*,until*,users*}", rawUrl)
         {
         }
         /// <summary>
@@ -119,6 +119,16 @@ namespace Soenneker.Vercel.OpenApiClient.V7.Deployments
             [Obsolete("")]
             [QueryParameter("from")]
             public double? From { get; set; }
+            /// <summary>Filter deployments by ID. Repeat the parameter for multiple IDs. The response contains only deployments that the token can list. Set `limit` to the number of IDs to get all of them in one page.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("ids")]
+            public string[]? Ids { get; set; }
+#nullable restore
+#else
+            [QueryParameter("ids")]
+            public string[] Ids { get; set; }
+#endif
             /// <summary>Maximum number of deployments to list from a request.</summary>
             [QueryParameter("limit")]
             public double? Limit { get; set; }

@@ -239,6 +239,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         AiGatewayInferenceHooksHeadersUpdated,
         #pragma warning restore CS1591
+        [EnumMember(Value = "ai-gateway-inference-hooks-option-changed")]
+        #pragma warning disable CS1591
+        AiGatewayInferenceHooksOptionChanged,
+        #pragma warning restore CS1591
         [EnumMember(Value = "ai-gateway-inference-hooks-previous-signing-secret-retired")]
         #pragma warning disable CS1591
         AiGatewayInferenceHooksPreviousSigningSecretRetired,
@@ -282,6 +286,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "ai-gateway-model-catalog-alert-settings-updated")]
         #pragma warning disable CS1591
         AiGatewayModelCatalogAlertSettingsUpdated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ai-gateway-policy-override-updated")]
+        #pragma warning disable CS1591
+        AiGatewayPolicyOverrideUpdated,
         #pragma warning restore CS1591
         [EnumMember(Value = "ai-gateway-private-model-created")]
         #pragma warning disable CS1591
@@ -1447,6 +1455,18 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         IntegrationResourceTokenMinted,
         #pragma warning restore CS1591
+        [EnumMember(Value = "integration-resource-token-rotation-policy-updated")]
+        #pragma warning disable CS1591
+        IntegrationResourceTokenRotationPolicyUpdated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "integration-resource-token-signing-key-activated")]
+        #pragma warning disable CS1591
+        IntegrationResourceTokenSigningKeyActivated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "integration-resource-token-signing-key-rotated")]
+        #pragma warning disable CS1591
+        IntegrationResourceTokenSigningKeyRotated,
+        #pragma warning restore CS1591
         [EnumMember(Value = "integration-scope-changed")]
         #pragma warning disable CS1591
         IntegrationScopeChanged,
@@ -2603,6 +2623,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         SamlIdpMaterialDeleted,
         #pragma warning restore CS1591
+        [EnumMember(Value = "saml-idp-material-pending-set")]
+        #pragma warning disable CS1591
+        SamlIdpMaterialPendingSet,
+        #pragma warning restore CS1591
         [EnumMember(Value = "saml-idp-material-set")]
         #pragma warning disable CS1591
         SamlIdpMaterialSet,
@@ -3366,6 +3390,14 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "vercel-agent-elevated-permissions-approved")]
         #pragma warning disable CS1591
         VercelAgentElevatedPermissionsApproved,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "vercel-agent-elevated-permissions-closed")]
+        #pragma warning disable CS1591
+        VercelAgentElevatedPermissionsClosed,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "vercel-agent-elevated-permissions-denied")]
+        #pragma warning disable CS1591
+        VercelAgentElevatedPermissionsDenied,
         #pragma warning restore CS1591
         [EnumMember(Value = "vercel-agent-elevated-permissions-requested")]
         #pragma warning disable CS1591
