@@ -143,6 +143,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("paused") is { } nullNodePaused && nullNodePaused.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Paused = null;
             if (parseNode.GetChildNode("permissions") is null) { _explicitNullValuePermissions = default!; _explicitNullProperties?.Remove("permissions"); }
             else if (parseNode.GetChildNode("permissions") is { } nullNodePermissions && nullNodePermissions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Permissions = null;
+            if (parseNode.GetChildNode("previewDeploymentsDisabled") is null) { _explicitNullValuePreviewDeploymentsDisabled = default!; _explicitNullProperties?.Remove("previewDeploymentsDisabled"); }
+            else if (parseNode.GetChildNode("previewDeploymentsDisabled") is { } nullNodePreviewDeploymentsDisabled && nullNodePreviewDeploymentsDisabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviewDeploymentsDisabled = null;
+            if (parseNode.GetChildNode("previewDeploymentSuffix") is null) { _explicitNullValuePreviewDeploymentSuffix = default!; _explicitNullProperties?.Remove("previewDeploymentSuffix"); }
+            else if (parseNode.GetChildNode("previewDeploymentSuffix") is { } nullNodePreviewDeploymentSuffix && nullNodePreviewDeploymentSuffix.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviewDeploymentSuffix = null;
             if (parseNode.GetChildNode("productionDeploymentsFastLane") is null) { _explicitNullValueProductionDeploymentsFastLane = default!; _explicitNullProperties?.Remove("productionDeploymentsFastLane"); }
             else if (parseNode.GetChildNode("productionDeploymentsFastLane") is { } nullNodeProductionDeploymentsFastLane && nullNodeProductionDeploymentsFastLane.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProductionDeploymentsFastLane = null;
             if (parseNode.GetChildNode("protectedSourcemaps") is null) { _explicitNullValueProtectedSourcemaps = default!; _explicitNullProperties?.Remove("protectedSourcemaps"); }
@@ -163,6 +167,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("sandbox") is { } nullNodeSandbox && nullNodeSandbox.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Sandbox = null;
             if (parseNode.GetChildNode("security") is null) { _explicitNullValueSecurity = default!; _explicitNullProperties?.Remove("security"); }
             else if (parseNode.GetChildNode("security") is { } nullNodeSecurity && nullNodeSecurity.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Security = null;
+            if (parseNode.GetChildNode("serverlessFunctionRegion") is null) { _explicitNullValueServerlessFunctionRegion = default!; _explicitNullProperties?.Remove("serverlessFunctionRegion"); }
+            else if (parseNode.GetChildNode("serverlessFunctionRegion") is { } nullNodeServerlessFunctionRegion && nullNodeServerlessFunctionRegion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ServerlessFunctionRegion = null;
             if (parseNode.GetChildNode("serverlessFunctionZeroConfigFailover") is null) { _explicitNullValueServerlessFunctionZeroConfigFailover = default!; _explicitNullProperties?.Remove("serverlessFunctionZeroConfigFailover"); }
             else if (parseNode.GetChildNode("serverlessFunctionZeroConfigFailover") is { } nullNodeServerlessFunctionZeroConfigFailover && nullNodeServerlessFunctionZeroConfigFailover.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ServerlessFunctionZeroConfigFailover = null;
             if (parseNode.GetChildNode("services") is null) { _explicitNullValueServices = default!; _explicitNullProperties?.Remove("services"); }
@@ -735,6 +741,19 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponsePermissions Permissions { get => _explicitNullValuePermissions; set { _explicitNullValuePermissions = value; AdditionalData?.Remove("permissions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("permissions"); else _explicitNullProperties?.Remove("permissions"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponsePermissions _explicitNullValuePermissions = default!;
 #endif
+        /// <summary>The previewDeploymentsDisabled property</summary>
+        public bool? PreviewDeploymentsDisabled { get => _explicitNullValuePreviewDeploymentsDisabled; set { _explicitNullValuePreviewDeploymentsDisabled = value; AdditionalData?.Remove("previewDeploymentsDisabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previewDeploymentsDisabled"); else _explicitNullProperties?.Remove("previewDeploymentsDisabled"); } }
+        private bool? _explicitNullValuePreviewDeploymentsDisabled = default!;
+        /// <summary>The previewDeploymentSuffix property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PreviewDeploymentSuffix { get => _explicitNullValuePreviewDeploymentSuffix; set { _explicitNullValuePreviewDeploymentSuffix = value; AdditionalData?.Remove("previewDeploymentSuffix"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previewDeploymentSuffix"); else _explicitNullProperties?.Remove("previewDeploymentSuffix"); } }
+        private string? _explicitNullValuePreviewDeploymentSuffix = default!;
+#nullable restore
+#else
+        public string PreviewDeploymentSuffix { get => _explicitNullValuePreviewDeploymentSuffix; set { _explicitNullValuePreviewDeploymentSuffix = value; AdditionalData?.Remove("previewDeploymentSuffix"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previewDeploymentSuffix"); else _explicitNullProperties?.Remove("previewDeploymentSuffix"); } }
+        private string _explicitNullValuePreviewDeploymentSuffix = default!;
+#endif
         /// <summary>The productionDeploymentsFastLane property</summary>
         public bool? ProductionDeploymentsFastLane { get => _explicitNullValueProductionDeploymentsFastLane; set { _explicitNullValueProductionDeploymentsFastLane = value; AdditionalData?.Remove("productionDeploymentsFastLane"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("productionDeploymentsFastLane"); else _explicitNullProperties?.Remove("productionDeploymentsFastLane"); } }
         private bool? _explicitNullValueProductionDeploymentsFastLane = default!;
@@ -820,6 +839,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 #else
         public global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponseSecurity Security { get => _explicitNullValueSecurity; set { _explicitNullValueSecurity = value; AdditionalData?.Remove("security"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("security"); else _explicitNullProperties?.Remove("security"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponseSecurity _explicitNullValueSecurity = default!;
+#endif
+        /// <summary>The serverlessFunctionRegion property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ServerlessFunctionRegion { get => _explicitNullValueServerlessFunctionRegion; set { _explicitNullValueServerlessFunctionRegion = value; AdditionalData?.Remove("serverlessFunctionRegion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("serverlessFunctionRegion"); else _explicitNullProperties?.Remove("serverlessFunctionRegion"); } }
+        private string? _explicitNullValueServerlessFunctionRegion = default!;
+#nullable restore
+#else
+        public string ServerlessFunctionRegion { get => _explicitNullValueServerlessFunctionRegion; set { _explicitNullValueServerlessFunctionRegion = value; AdditionalData?.Remove("serverlessFunctionRegion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("serverlessFunctionRegion"); else _explicitNullProperties?.Remove("serverlessFunctionRegion"); } }
+        private string _explicitNullValueServerlessFunctionRegion = default!;
 #endif
         /// <summary>The serverlessFunctionZeroConfigFailover property</summary>
         public bool? ServerlessFunctionZeroConfigFailover { get => _explicitNullValueServerlessFunctionZeroConfigFailover; set { _explicitNullValueServerlessFunctionZeroConfigFailover = value; AdditionalData?.Remove("serverlessFunctionZeroConfigFailover"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("serverlessFunctionZeroConfigFailover"); else _explicitNullProperties?.Remove("serverlessFunctionZeroConfigFailover"); } }
@@ -1017,7 +1046,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(98)
+            return new Dictionary<string, Action<IParseNode>>(101)
             {
                 { "accountId", n => { AccountId = n.GetStringValue(); } },
                 { "alias", n => { Alias = n.GetCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponseAliasItem>(global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponseAliasItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -1082,6 +1111,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "passwordProtection", n => { PasswordProtection = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponsePasswordProtection>(global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponsePasswordProtection.CreateFromDiscriminatorValue); } },
                 { "paused", n => { Paused = n.GetBoolValue(); } },
                 { "permissions", n => { Permissions = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponsePermissions>(global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponsePermissions.CreateFromDiscriminatorValue); } },
+                { "previewDeploymentSuffix", n => { PreviewDeploymentSuffix = n.GetStringValue(); } },
+                { "previewDeploymentsDisabled", n => { PreviewDeploymentsDisabled = n.GetBoolValue(); } },
                 { "productionDeploymentsFastLane", n => { ProductionDeploymentsFastLane = n.GetBoolValue(); } },
                 { "protectedSourcemaps", n => { ProtectedSourcemaps = n.GetBoolValue(); } },
                 { "protectionBypass", n => { ProtectionBypass = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponseProtectionBypass>(global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponseProtectionBypass.CreateFromDiscriminatorValue); } },
@@ -1092,6 +1123,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "rootDirectory", n => { RootDirectory = n.GetStringValue(); } },
                 { "sandbox", n => { Sandbox = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponseSandbox>(global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponseSandbox.CreateFromDiscriminatorValue); } },
                 { "security", n => { Security = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponseSecurity>(global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponseSecurity.CreateFromDiscriminatorValue); } },
+                { "serverlessFunctionRegion", n => { ServerlessFunctionRegion = n.GetStringValue(); } },
                 { "serverlessFunctionZeroConfigFailover", n => { ServerlessFunctionZeroConfigFailover = n.GetBoolValue(); } },
                 { "services", n => { Services = n.GetCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponseServicesItem>(global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponseServicesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "skewProtectionAllowedDomains", n => { SkewProtectionAllowedDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -1189,6 +1221,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponsePasswordProtection>("passwordProtection", PasswordProtection);
             writer.WriteBoolValue("paused", Paused);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponsePermissions>("permissions", Permissions);
+            writer.WriteBoolValue("previewDeploymentsDisabled", PreviewDeploymentsDisabled);
+            writer.WriteStringValue("previewDeploymentSuffix", PreviewDeploymentSuffix);
             writer.WriteBoolValue("productionDeploymentsFastLane", ProductionDeploymentsFastLane);
             writer.WriteBoolValue("protectedSourcemaps", ProtectedSourcemaps);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponseProtectionBypass>("protectionBypass", ProtectionBypass);
@@ -1199,6 +1233,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteStringValue("rootDirectory", RootDirectory);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponseSandbox>("sandbox", Sandbox);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponseSecurity>("security", Security);
+            writer.WriteStringValue("serverlessFunctionRegion", ServerlessFunctionRegion);
             writer.WriteBoolValue("serverlessFunctionZeroConfigFailover", ServerlessFunctionZeroConfigFailover);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.DeleteProjectAvatar200ResponseServicesItem>("services", Services);
             writer.WriteCollectionOfPrimitiveValues<string>("skewProtectionAllowedDomains", SkewProtectionAllowedDomains);

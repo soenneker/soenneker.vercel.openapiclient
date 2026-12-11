@@ -47,7 +47,7 @@ namespace Soenneker.Vercel.OpenApiClient.V2.Sandboxes.Sessions.Item.Cmd
         {
         }
         /// <summary>
-        /// Retrieves a list of all commands that have been executed in a session, including their current status, exit codes, and execution times, ordered from the most recent to the oldest.
+        /// Retrieves up to 50 commands executed in a session, including their status, exit codes, and execution times. Commands are selected in command ID order and the returned commands are sorted by start time, newest first.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Vercel.OpenApiClient.Models.ListSessionCommands200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -85,7 +85,7 @@ namespace Soenneker.Vercel.OpenApiClient.V2.Sandboxes.Sessions.Item.Cmd
             return await RequestAdapter.SendAsync<global::Soenneker.Vercel.OpenApiClient.Models.RunSessionCommand200Response>(requestInfo, global::Soenneker.Vercel.OpenApiClient.Models.RunSessionCommand200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieves a list of all commands that have been executed in a session, including their current status, exit codes, and execution times, ordered from the most recent to the oldest.
+        /// Retrieves up to 50 commands executed in a session, including their status, exit codes, and execution times. Commands are selected in command ID order and the returned commands are sorted by start time, newest first.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -135,7 +135,7 @@ namespace Soenneker.Vercel.OpenApiClient.V2.Sandboxes.Sessions.Item.Cmd
             return new global::Soenneker.Vercel.OpenApiClient.V2.Sandboxes.Sessions.Item.Cmd.CmdRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Retrieves a list of all commands that have been executed in a session, including their current status, exit codes, and execution times, ordered from the most recent to the oldest.
+        /// Retrieves up to 50 commands executed in a session, including their status, exit codes, and execution times. Commands are selected in command ID order and the returned commands are sorted by start time, newest first.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CmdRequestBuilderGetQueryParameters 

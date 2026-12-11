@@ -35,7 +35,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Organizations.Item.Teams
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TeamsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/{organizationId}/teams{?cursor*,includeAuthenticationStatus*,includeMemberCount*}", pathParameters)
+        public TeamsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/{organizationId}/teams{?billingPlan*,cursor*,includeAuthenticationStatus*,includeMemberCount*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,11 +43,11 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Organizations.Item.Teams
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public TeamsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/{organizationId}/teams{?cursor*,includeAuthenticationStatus*,includeMemberCount*}", rawUrl)
+        public TeamsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/organizations/{organizationId}/teams{?billingPlan*,cursor*,includeAuthenticationStatus*,includeMemberCount*}", rawUrl)
         {
         }
         /// <summary>
-        /// List up to 100 teams in an organization, each enriched with the team&apos;s slug, name, and avatar. Set `includeMemberCount` to include counts that include pending memberships and organization Directory Sync grants, while excluding suppressed memberships and email invitations without a membership record. Teams whose underlying record no longer exists are omitted, so a page may contain fewer teams than the page size (or be empty) while still returning a `cursor`; paginate until `cursor` is absent. This endpoint is in private beta. Contact your Vercel account team for access.
+        /// List up to 100 teams in an organization, each enriched with the team&apos;s slug, name, and avatar. Set `includeMemberCount` to include counts that include pending memberships and organization Directory Sync grants, while excluding suppressed memberships and email invitations without a membership record. Teams whose underlying record no longer exists are omitted, so a page may contain fewer teams than the page size (or be empty) while still returning a `cursor`; paginate until `cursor` is absent. With `billingPlan=enterprise`, `teams` contains the organization&apos;s billing team and Enterprise child teams. With `billingPlan=platform`, it contains Platform child teams, including legacy child links without a billing plan. This endpoint is in private beta. Contact your Vercel account team for access.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Vercel.OpenApiClient.Models.ListOrganizationTeams200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -85,7 +85,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Organizations.Item.Teams
             return await RequestAdapter.SendAsync<global::Soenneker.Vercel.OpenApiClient.Models.OrganizationTeam>(requestInfo, global::Soenneker.Vercel.OpenApiClient.Models.OrganizationTeam.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List up to 100 teams in an organization, each enriched with the team&apos;s slug, name, and avatar. Set `includeMemberCount` to include counts that include pending memberships and organization Directory Sync grants, while excluding suppressed memberships and email invitations without a membership record. Teams whose underlying record no longer exists are omitted, so a page may contain fewer teams than the page size (or be empty) while still returning a `cursor`; paginate until `cursor` is absent. This endpoint is in private beta. Contact your Vercel account team for access.
+        /// List up to 100 teams in an organization, each enriched with the team&apos;s slug, name, and avatar. Set `includeMemberCount` to include counts that include pending memberships and organization Directory Sync grants, while excluding suppressed memberships and email invitations without a membership record. Teams whose underlying record no longer exists are omitted, so a page may contain fewer teams than the page size (or be empty) while still returning a `cursor`; paginate until `cursor` is absent. With `billingPlan=enterprise`, `teams` contains the organization&apos;s billing team and Enterprise child teams. With `billingPlan=platform`, it contains Platform child teams, including legacy child links without a billing plan. This endpoint is in private beta. Contact your Vercel account team for access.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -135,11 +135,14 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Organizations.Item.Teams
             return new global::Soenneker.Vercel.OpenApiClient.V1.Organizations.Item.Teams.TeamsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List up to 100 teams in an organization, each enriched with the team&apos;s slug, name, and avatar. Set `includeMemberCount` to include counts that include pending memberships and organization Directory Sync grants, while excluding suppressed memberships and email invitations without a membership record. Teams whose underlying record no longer exists are omitted, so a page may contain fewer teams than the page size (or be empty) while still returning a `cursor`; paginate until `cursor` is absent. This endpoint is in private beta. Contact your Vercel account team for access.
+        /// List up to 100 teams in an organization, each enriched with the team&apos;s slug, name, and avatar. Set `includeMemberCount` to include counts that include pending memberships and organization Directory Sync grants, while excluding suppressed memberships and email invitations without a membership record. Teams whose underlying record no longer exists are omitted, so a page may contain fewer teams than the page size (or be empty) while still returning a `cursor`; paginate until `cursor` is absent. With `billingPlan=enterprise`, `teams` contains the organization&apos;s billing team and Enterprise child teams. With `billingPlan=platform`, it contains Platform child teams, including legacy child links without a billing plan. This endpoint is in private beta. Contact your Vercel account team for access.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TeamsRequestBuilderGetQueryParameters 
         {
+            /// <summary>Filter by child-team billing plan. Enterprise includes the org billing team. Platform includes legacy child links with no billing plan and excludes the org billing team.</summary>
+            [QueryParameter("billingPlan")]
+            public global::Soenneker.Vercel.OpenApiClient.Models.ListOrganizationTeamsBillingPlanParameter? BillingPlan { get; set; }
             /// <summary>Pagination cursor.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

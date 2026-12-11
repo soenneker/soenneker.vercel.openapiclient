@@ -143,6 +143,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         AiCodeReview,
         #pragma warning restore CS1591
+        [EnumMember(Value = "ai-code-review-scope")]
+        #pragma warning disable CS1591
+        AiCodeReviewScope,
+        #pragma warning restore CS1591
         [EnumMember(Value = "ai-gateway-access-policy-created")]
         #pragma warning disable CS1591
         AiGatewayAccessPolicyCreated,
@@ -538,6 +542,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "aliases-assigned")]
         #pragma warning disable CS1591
         AliasesAssigned,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "api-key-updated")]
+        #pragma warning disable CS1591
+        ApiKeyUpdated,
         #pragma warning restore CS1591
         [EnumMember(Value = "attack-mode-disabled")]
         #pragma warning disable CS1591

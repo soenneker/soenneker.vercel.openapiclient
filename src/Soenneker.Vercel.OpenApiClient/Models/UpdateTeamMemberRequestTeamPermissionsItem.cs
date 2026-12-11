@@ -76,6 +76,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         AiGatewayTranscriptsViewer,
         #pragma warning restore CS1591
+        [EnumMember(Value = "AiTranscriptsFromTeamViewer")]
+        #pragma warning disable CS1591
+        AiTranscriptsFromTeamViewer,
+        #pragma warning restore CS1591
         [EnumMember(Value = "V0Builder")]
         #pragma warning disable CS1591
         V0Builder,

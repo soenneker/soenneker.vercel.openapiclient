@@ -18,6 +18,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
             base.CaptureExplicitNulls(parseNode);
+            if (parseNode.GetChildNode("auth") is null) { _explicitNullValueAuth = default!; _explicitNullProperties?.Remove("auth"); }
+            else if (parseNode.GetChildNode("auth") is { } nullNodeAuth && nullNodeAuth.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Auth = null;
             if (parseNode.GetChildNode("compression") is null) { _explicitNullValueCompression = default!; _explicitNullProperties?.Remove("compression"); }
             else if (parseNode.GetChildNode("compression") is { } nullNodeCompression && nullNodeCompression.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Compression = null;
             if (parseNode.GetChildNode("encoding") is null) { _explicitNullValueEncoding = default!; _explicitNullProperties?.Remove("encoding"); }
@@ -30,6 +32,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("secret") is { } nullNodeSecret && nullNodeSecret.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Secret = null;
         }
 
+        /// <summary>The auth property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf1Auth? Auth { get => _explicitNullValueAuth; set { _explicitNullValueAuth = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auth"); else _explicitNullProperties?.Remove("auth"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf1Auth? _explicitNullValueAuth = default!;
+#nullable restore
+#else
+        public global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf1Auth Auth { get => _explicitNullValueAuth; set { _explicitNullValueAuth = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auth"); else _explicitNullProperties?.Remove("auth"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf1Auth _explicitNullValueAuth = default!;
+#endif
         /// <summary>The compression property</summary>
         public global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf1Compression? Compression { get => _explicitNullValueCompression; set { _explicitNullValueCompression = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("compression"); else _explicitNullProperties?.Remove("compression"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf1Compression? _explicitNullValueCompression = default!;
@@ -84,6 +96,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
+                { "auth", n => { Auth = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf1Auth>(global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf1Auth.CreateFromDiscriminatorValue); } },
                 { "compression", n => { Compression = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf1Compression>(); } },
                 { "encoding", n => { Encoding = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf1Encoding>(); } },
                 { "endpoint", n => { Endpoint = n.GetStringValue(); } },
@@ -99,6 +112,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf1Auth>("auth", Auth);
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf1Compression>("compression", Compression);
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf1Encoding>("encoding", Encoding);
             writer.WriteStringValue("endpoint", Endpoint);

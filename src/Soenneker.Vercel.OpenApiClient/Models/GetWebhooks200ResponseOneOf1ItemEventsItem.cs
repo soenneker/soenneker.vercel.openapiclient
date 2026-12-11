@@ -19,6 +19,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         AiGatewayBudgetUpdated,
         #pragma warning restore CS1591
+        [EnumMember(Value = "alert.action_triggered")]
+        #pragma warning disable CS1591
+        AlertActionTriggered,
+        #pragma warning restore CS1591
         [EnumMember(Value = "alerts.triggered")]
         #pragma warning disable CS1591
         AlertsTriggered,

@@ -65,12 +65,13 @@ namespace Soenneker.Vercel.OpenApiClient.V1.LogDrains
             return await RequestAdapter.SendAsync<global::Soenneker.Vercel.OpenApiClient.Models.GetAllLogDrains200Response>(requestInfo, global::Soenneker.Vercel.OpenApiClient.Models.GetAllLogDrains200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a configurable log drain. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)
+        /// Creates a configurable log drain. This endpoint is deprecated. To create a drain, use `POST /v1/drains`. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CreateConfigurableLogDrain200ResponseSchema"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::Soenneker.Vercel.OpenApiClient.Models.CreateConfigurableLogDrain200ResponseSchema?> PostAsync(global::Soenneker.Vercel.OpenApiClient.Models.CreateConfigurableLogDrainRequest body, Action<RequestConfiguration<global::Soenneker.Vercel.OpenApiClient.V1.LogDrains.LogDrainsRequestBuilder.LogDrainsRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -104,11 +105,12 @@ namespace Soenneker.Vercel.OpenApiClient.V1.LogDrains
             return requestInfo;
         }
         /// <summary>
-        /// Creates a configurable log drain. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)
+        /// Creates a configurable log drain. This endpoint is deprecated. To create a drain, use `POST /v1/drains`. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public RequestInformation ToPostRequestInformation(global::Soenneker.Vercel.OpenApiClient.Models.CreateConfigurableLogDrainRequest body, Action<RequestConfiguration<global::Soenneker.Vercel.OpenApiClient.V1.LogDrains.LogDrainsRequestBuilder.LogDrainsRequestBuilderPostQueryParameters>>? requestConfiguration = default)
@@ -195,7 +197,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.LogDrains
 #endif
         }
         /// <summary>
-        /// Creates a configurable log drain. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)
+        /// Creates a configurable log drain. This endpoint is deprecated. To create a drain, use `POST /v1/drains`. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class LogDrainsRequestBuilderPostQueryParameters 

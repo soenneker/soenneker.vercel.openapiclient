@@ -25,6 +25,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("attackModeUpdatedAt") is { } nullNodeAttackModeUpdatedAt && nullNodeAttackModeUpdatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AttackModeUpdatedAt = null;
             if (parseNode.GetChildNode("botIdEnabled") is null) { _explicitNullValueBotIdEnabled = default!; _explicitNullProperties?.Remove("botIdEnabled"); }
             else if (parseNode.GetChildNode("botIdEnabled") is { } nullNodeBotIdEnabled && nullNodeBotIdEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BotIdEnabled = null;
+            if (parseNode.GetChildNode("botIdRoutes") is null) { _explicitNullValueBotIdRoutes = default!; _explicitNullProperties?.Remove("botIdRoutes"); }
+            else if (parseNode.GetChildNode("botIdRoutes") is { } nullNodeBotIdRoutes && nullNodeBotIdRoutes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BotIdRoutes = null;
             if (parseNode.GetChildNode("firewallBypassIps") is null) { _explicitNullValueFirewallBypassIps = default!; _explicitNullProperties?.Remove("firewallBypassIps"); }
             else if (parseNode.GetChildNode("firewallBypassIps") is { } nullNodeFirewallBypassIps && nullNodeFirewallBypassIps.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FirewallBypassIps = null;
             if (parseNode.GetChildNode("firewallConfigVersion") is null) { _explicitNullValueFirewallConfigVersion = default!; _explicitNullProperties?.Remove("firewallConfigVersion"); }
@@ -63,6 +65,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>The botIdEnabled property</summary>
         public bool? BotIdEnabled { get => _explicitNullValueBotIdEnabled; set { _explicitNullValueBotIdEnabled = value; AdditionalData?.Remove("botIdEnabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("botIdEnabled"); else _explicitNullProperties?.Remove("botIdEnabled"); } }
         private bool? _explicitNullValueBotIdEnabled = default!;
+        /// <summary>The botIdRoutes property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.GetProject200ResponseSecurityBotIdRoutesItem>? BotIdRoutes { get => _explicitNullValueBotIdRoutes; set { _explicitNullValueBotIdRoutes = value; AdditionalData?.Remove("botIdRoutes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("botIdRoutes"); else _explicitNullProperties?.Remove("botIdRoutes"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.GetProject200ResponseSecurityBotIdRoutesItem>? _explicitNullValueBotIdRoutes = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.GetProject200ResponseSecurityBotIdRoutesItem> BotIdRoutes { get => _explicitNullValueBotIdRoutes; set { _explicitNullValueBotIdRoutes = value; AdditionalData?.Remove("botIdRoutes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("botIdRoutes"); else _explicitNullProperties?.Remove("botIdRoutes"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.GetProject200ResponseSecurityBotIdRoutesItem> _explicitNullValueBotIdRoutes = default!;
+#endif
         /// <summary>The firewallBypassIps property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -147,12 +159,13 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(16)
             {
                 { "attackModeActiveUntil", n => { AttackModeActiveUntil = n.GetDoubleValue(); } },
                 { "attackModeEnabled", n => { AttackModeEnabled = n.GetBoolValue(); } },
                 { "attackModeUpdatedAt", n => { AttackModeUpdatedAt = n.GetDoubleValue(); } },
                 { "botIdEnabled", n => { BotIdEnabled = n.GetBoolValue(); } },
+                { "botIdRoutes", n => { BotIdRoutes = n.GetCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.GetProject200ResponseSecurityBotIdRoutesItem>(global::Soenneker.Vercel.OpenApiClient.Models.GetProject200ResponseSecurityBotIdRoutesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "firewallBypassIps", n => { FirewallBypassIps = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "firewallConfigVersion", n => { FirewallConfigVersion = n.GetDoubleValue(); } },
                 { "firewallEnabled", n => { FirewallEnabled = n.GetBoolValue(); } },
@@ -177,6 +190,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteBoolValue("attackModeEnabled", AttackModeEnabled);
             writer.WriteDoubleValue("attackModeUpdatedAt", AttackModeUpdatedAt);
             writer.WriteBoolValue("botIdEnabled", BotIdEnabled);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.GetProject200ResponseSecurityBotIdRoutesItem>("botIdRoutes", BotIdRoutes);
             writer.WriteCollectionOfPrimitiveValues<string>("firewallBypassIps", FirewallBypassIps);
             writer.WriteDoubleValue("firewallConfigVersion", FirewallConfigVersion);
             writer.WriteBoolValue("firewallEnabled", FirewallEnabled);

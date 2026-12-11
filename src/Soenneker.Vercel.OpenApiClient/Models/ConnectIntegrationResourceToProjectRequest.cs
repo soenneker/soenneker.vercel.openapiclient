@@ -27,7 +27,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The envVarEnvironments property</summary>
+        /// <summary>The environments to add the environment variables to. Defaults to `production`, `preview` and `development`. When `makeEnvVarsSensitive` is `true`, defaults to `production` and `preview`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? EnvVarEnvironments { get => _explicitNullValueEnvVarEnvironments; set { _explicitNullValueEnvVarEnvironments = value; AdditionalData?.Remove("envVarEnvironments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("envVarEnvironments"); else _explicitNullProperties?.Remove("envVarEnvironments"); } }
@@ -37,7 +37,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public List<string> EnvVarEnvironments { get => _explicitNullValueEnvVarEnvironments; set { _explicitNullValueEnvVarEnvironments = value; AdditionalData?.Remove("envVarEnvironments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("envVarEnvironments"); else _explicitNullProperties?.Remove("envVarEnvironments"); } }
         private List<string> _explicitNullValueEnvVarEnvironments = default!;
 #endif
-        /// <summary>The makeEnvVarsSensitive property</summary>
+        /// <summary>When `true`, every environment variable added by this connection is created as `sensitive`, so its value cannot be read after creation. Sensitive environment variables cannot target `development`, so the request fails if `envVarEnvironments` includes `development`.</summary>
         public bool? MakeEnvVarsSensitive { get => _explicitNullValueMakeEnvVarsSensitive; set { _explicitNullValueMakeEnvVarsSensitive = value; AdditionalData?.Remove("makeEnvVarsSensitive"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("makeEnvVarsSensitive"); else _explicitNullProperties?.Remove("makeEnvVarsSensitive"); } }
         private bool? _explicitNullValueMakeEnvVarsSensitive = default!;
         /// <summary>The projectId property</summary>

@@ -56,6 +56,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("aiGatewayUsage") is { } nullNodeAiGatewayUsage && nullNodeAiGatewayUsage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiGatewayUsage = null;
             if (parseNode.GetChildNode("aiGatewayVirtualModelConfigs") is null) { _explicitNullValueAiGatewayVirtualModelConfigs = default!; _explicitNullProperties?.Remove("aiGatewayVirtualModelConfigs"); }
             else if (parseNode.GetChildNode("aiGatewayVirtualModelConfigs") is { } nullNodeAiGatewayVirtualModelConfigs && nullNodeAiGatewayVirtualModelConfigs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiGatewayVirtualModelConfigs = null;
+            if (parseNode.GetChildNode("aiTranscriptsFromSelf") is null) { _explicitNullValueAiTranscriptsFromSelf = default!; _explicitNullProperties?.Remove("aiTranscriptsFromSelf"); }
+            else if (parseNode.GetChildNode("aiTranscriptsFromSelf") is { } nullNodeAiTranscriptsFromSelf && nullNodeAiTranscriptsFromSelf.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiTranscriptsFromSelf = null;
+            if (parseNode.GetChildNode("aiTranscriptsFromTeam") is null) { _explicitNullValueAiTranscriptsFromTeam = default!; _explicitNullProperties?.Remove("aiTranscriptsFromTeam"); }
+            else if (parseNode.GetChildNode("aiTranscriptsFromTeam") is { } nullNodeAiTranscriptsFromTeam && nullNodeAiTranscriptsFromTeam.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiTranscriptsFromTeam = null;
             if (parseNode.GetChildNode("alertRules") is null) { _explicitNullValueAlertRules = default!; _explicitNullProperties?.Remove("alertRules"); }
             else if (parseNode.GetChildNode("alertRules") is { } nullNodeAlertRules && nullNodeAlertRules.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AlertRules = null;
             if (parseNode.GetChildNode("alerts") is null) { _explicitNullValueAlerts = default!; _explicitNullProperties?.Remove("alerts"); }
@@ -827,6 +831,26 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 #else
         public List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> AiGatewayVirtualModelConfigs { get => _explicitNullValueAiGatewayVirtualModelConfigs; set { _explicitNullValueAiGatewayVirtualModelConfigs = value; AdditionalData?.Remove("aiGatewayVirtualModelConfigs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("aiGatewayVirtualModelConfigs"); else _explicitNullProperties?.Remove("aiGatewayVirtualModelConfigs"); } }
         private List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> _explicitNullValueAiGatewayVirtualModelConfigs = default!;
+#endif
+        /// <summary>Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?>? AiTranscriptsFromSelf { get => _explicitNullValueAiTranscriptsFromSelf; set { _explicitNullValueAiTranscriptsFromSelf = value; AdditionalData?.Remove("aiTranscriptsFromSelf"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("aiTranscriptsFromSelf"); else _explicitNullProperties?.Remove("aiTranscriptsFromSelf"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?>? _explicitNullValueAiTranscriptsFromSelf = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> AiTranscriptsFromSelf { get => _explicitNullValueAiTranscriptsFromSelf; set { _explicitNullValueAiTranscriptsFromSelf = value; AdditionalData?.Remove("aiTranscriptsFromSelf"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("aiTranscriptsFromSelf"); else _explicitNullProperties?.Remove("aiTranscriptsFromSelf"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> _explicitNullValueAiTranscriptsFromSelf = default!;
+#endif
+        /// <summary>Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?>? AiTranscriptsFromTeam { get => _explicitNullValueAiTranscriptsFromTeam; set { _explicitNullValueAiTranscriptsFromTeam = value; AdditionalData?.Remove("aiTranscriptsFromTeam"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("aiTranscriptsFromTeam"); else _explicitNullProperties?.Remove("aiTranscriptsFromTeam"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?>? _explicitNullValueAiTranscriptsFromTeam = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> AiTranscriptsFromTeam { get => _explicitNullValueAiTranscriptsFromTeam; set { _explicitNullValueAiTranscriptsFromTeam = value; AdditionalData?.Remove("aiTranscriptsFromTeam"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("aiTranscriptsFromTeam"); else _explicitNullProperties?.Remove("aiTranscriptsFromTeam"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> _explicitNullValueAiTranscriptsFromTeam = default!;
 #endif
         /// <summary>Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -3741,7 +3765,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(308)
+            return new Dictionary<string, Action<IParseNode>>(310)
             {
                 { "accessGroup", n => { AccessGroup = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "agent", n => { Agent = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
@@ -3762,6 +3786,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "aiGatewayTranscriptsSettings", n => { AiGatewayTranscriptsSettings = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "aiGatewayUsage", n => { AiGatewayUsage = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "aiGatewayVirtualModelConfigs", n => { AiGatewayVirtualModelConfigs = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
+                { "aiTranscriptsFromSelf", n => { AiTranscriptsFromSelf = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
+                { "aiTranscriptsFromTeam", n => { AiTranscriptsFromTeam = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "alertRules", n => { AlertRules = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "alerts", n => { Alerts = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "aliasGlobal", n => { AliasGlobal = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
@@ -4079,6 +4105,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("aiGatewayTranscriptsSettings", AiGatewayTranscriptsSettings);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("aiGatewayUsage", AiGatewayUsage);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("aiGatewayVirtualModelConfigs", AiGatewayVirtualModelConfigs);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("aiTranscriptsFromSelf", AiTranscriptsFromSelf);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("aiTranscriptsFromTeam", AiTranscriptsFromTeam);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("alertRules", AlertRules);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("alerts", Alerts);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("aliasGlobal", AliasGlobal);

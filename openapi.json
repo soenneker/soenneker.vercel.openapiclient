@@ -1399,6 +1399,7 @@
                           "AiGatewayTranscriptsManager",
                           "AiGatewayTranscriptsViewer",
                           "AiGatewayUser",
+                          "AiTranscriptsFromTeamViewer",
                           "ConnectorManager",
                           "ConnectorProjectDeveloper",
                           "CreateProject",
@@ -24739,41 +24740,34 @@
                                   true
                                 ]
                               },
-                              "triggers": {
+                              "experimentalTriggers": {
                                 "items": {
                                   "oneOf": [
                                     {
                                       "properties": {
                                         "consumer": {
-                                          "type": "string",
-                                          "description": "Name of the consumer group for this trigger (REQUIRED)"
+                                          "type": "string"
                                         },
                                         "initialDelaySeconds": {
-                                          "type": "number",
-                                          "description": "Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration."
+                                          "type": "number"
                                         },
                                         "maxConcurrency": {
-                                          "type": "number",
-                                          "description": "Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
+                                          "type": "number"
                                         },
                                         "maxDeliveries": {
-                                          "type": "number",
-                                          "description": "Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
+                                          "type": "number"
                                         },
                                         "retryAfterSeconds": {
-                                          "type": "number",
-                                          "description": "Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration."
+                                          "type": "number"
                                         },
                                         "topic": {
-                                          "type": "string",
-                                          "description": "Name of the queue topic to consume from (REQUIRED)"
+                                          "type": "string"
                                         },
                                         "type": {
                                           "type": "string",
                                           "enum": [
                                             "queue/v1beta"
-                                          ],
-                                          "description": "Event type - must be \"queue/v1beta\" (REQUIRED)"
+                                          ]
                                         }
                                       },
                                       "required": [
@@ -24781,45 +24775,37 @@
                                         "topic",
                                         "type"
                                       ],
-                                      "type": "object",
-                                      "description": "Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name."
+                                      "type": "object"
                                     },
                                     {
                                       "properties": {
                                         "initialDelaySeconds": {
-                                          "type": "number",
-                                          "description": "Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration."
+                                          "type": "number"
                                         },
                                         "maxConcurrency": {
-                                          "type": "number",
-                                          "description": "Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
+                                          "type": "number"
                                         },
                                         "maxDeliveries": {
-                                          "type": "number",
-                                          "description": "Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
+                                          "type": "number"
                                         },
                                         "retryAfterSeconds": {
-                                          "type": "number",
-                                          "description": "Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration."
+                                          "type": "number"
                                         },
                                         "topic": {
-                                          "type": "string",
-                                          "description": "Name of the queue topic to consume from (REQUIRED)"
+                                          "type": "string"
                                         },
                                         "type": {
                                           "type": "string",
                                           "enum": [
                                             "queue/v2beta"
-                                          ],
-                                          "description": "Event type - must be \"queue/v2beta\" (REQUIRED)"
+                                          ]
                                         }
                                       },
                                       "required": [
                                         "topic",
                                         "type"
                                       ],
-                                      "type": "object",
-                                      "description": "Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed."
+                                      "type": "object"
                                     },
                                     {
                                       "properties": {
@@ -24827,8 +24813,21 @@
                                           "type": "string",
                                           "enum": [
                                             "schedule/v1beta"
-                                          ],
-                                          "description": "Event type - must be \"schedule/v1beta\" (REQUIRED)"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "properties": {
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "queue/v1"
+                                          ]
                                         }
                                       },
                                       "required": [
@@ -24840,7 +24839,7 @@
                                 },
                                 "type": "array"
                               },
-                              "experimentalTriggers": {
+                              "triggers": {
                                 "items": {
                                   "oneOf": [
                                     {
@@ -34535,41 +34534,34 @@
                                   true
                                 ]
                               },
-                              "triggers": {
+                              "experimentalTriggers": {
                                 "items": {
                                   "oneOf": [
                                     {
                                       "properties": {
                                         "consumer": {
-                                          "type": "string",
-                                          "description": "Name of the consumer group for this trigger (REQUIRED)"
+                                          "type": "string"
                                         },
                                         "initialDelaySeconds": {
-                                          "type": "number",
-                                          "description": "Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration."
+                                          "type": "number"
                                         },
                                         "maxConcurrency": {
-                                          "type": "number",
-                                          "description": "Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
+                                          "type": "number"
                                         },
                                         "maxDeliveries": {
-                                          "type": "number",
-                                          "description": "Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
+                                          "type": "number"
                                         },
                                         "retryAfterSeconds": {
-                                          "type": "number",
-                                          "description": "Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration."
+                                          "type": "number"
                                         },
                                         "topic": {
-                                          "type": "string",
-                                          "description": "Name of the queue topic to consume from (REQUIRED)"
+                                          "type": "string"
                                         },
                                         "type": {
                                           "type": "string",
                                           "enum": [
                                             "queue/v1beta"
-                                          ],
-                                          "description": "Event type - must be \"queue/v1beta\" (REQUIRED)"
+                                          ]
                                         }
                                       },
                                       "required": [
@@ -34577,45 +34569,37 @@
                                         "topic",
                                         "type"
                                       ],
-                                      "type": "object",
-                                      "description": "Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name."
+                                      "type": "object"
                                     },
                                     {
                                       "properties": {
                                         "initialDelaySeconds": {
-                                          "type": "number",
-                                          "description": "Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration."
+                                          "type": "number"
                                         },
                                         "maxConcurrency": {
-                                          "type": "number",
-                                          "description": "Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
+                                          "type": "number"
                                         },
                                         "maxDeliveries": {
-                                          "type": "number",
-                                          "description": "Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
+                                          "type": "number"
                                         },
                                         "retryAfterSeconds": {
-                                          "type": "number",
-                                          "description": "Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration."
+                                          "type": "number"
                                         },
                                         "topic": {
-                                          "type": "string",
-                                          "description": "Name of the queue topic to consume from (REQUIRED)"
+                                          "type": "string"
                                         },
                                         "type": {
                                           "type": "string",
                                           "enum": [
                                             "queue/v2beta"
-                                          ],
-                                          "description": "Event type - must be \"queue/v2beta\" (REQUIRED)"
+                                          ]
                                         }
                                       },
                                       "required": [
                                         "topic",
                                         "type"
                                       ],
-                                      "type": "object",
-                                      "description": "Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed."
+                                      "type": "object"
                                     },
                                     {
                                       "properties": {
@@ -34623,8 +34607,21 @@
                                           "type": "string",
                                           "enum": [
                                             "schedule/v1beta"
-                                          ],
-                                          "description": "Event type - must be \"schedule/v1beta\" (REQUIRED)"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "properties": {
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "queue/v1"
+                                          ]
                                         }
                                       },
                                       "required": [
@@ -34636,7 +34633,7 @@
                                 },
                                 "type": "array"
                               },
-                              "experimentalTriggers": {
+                              "triggers": {
                                 "items": {
                                   "oneOf": [
                                     {
@@ -43257,41 +43254,34 @@
                               true
                             ]
                           },
-                          "triggers": {
+                          "experimentalTriggers": {
                             "items": {
                               "oneOf": [
                                 {
                                   "properties": {
                                     "consumer": {
-                                      "type": "string",
-                                      "description": "Name of the consumer group for this trigger (REQUIRED)"
+                                      "type": "string"
                                     },
                                     "initialDelaySeconds": {
-                                      "type": "number",
-                                      "description": "Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration."
+                                      "type": "number"
                                     },
                                     "maxConcurrency": {
-                                      "type": "number",
-                                      "description": "Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
+                                      "type": "number"
                                     },
                                     "maxDeliveries": {
-                                      "type": "number",
-                                      "description": "Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
+                                      "type": "number"
                                     },
                                     "retryAfterSeconds": {
-                                      "type": "number",
-                                      "description": "Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration."
+                                      "type": "number"
                                     },
                                     "topic": {
-                                      "type": "string",
-                                      "description": "Name of the queue topic to consume from (REQUIRED)"
+                                      "type": "string"
                                     },
                                     "type": {
                                       "type": "string",
                                       "enum": [
                                         "queue/v1beta"
-                                      ],
-                                      "description": "Event type - must be \"queue/v1beta\" (REQUIRED)"
+                                      ]
                                     }
                                   },
                                   "required": [
@@ -43299,45 +43289,37 @@
                                     "topic",
                                     "type"
                                   ],
-                                  "type": "object",
-                                  "description": "Queue trigger input event for v1beta (from vercel.json config). Requires explicit consumer name."
+                                  "type": "object"
                                 },
                                 {
                                   "properties": {
                                     "initialDelaySeconds": {
-                                      "type": "number",
-                                      "description": "Initial delay in seconds before first execution attempt (OPTIONAL) Must be 0 or greater. Use 0 for no initial delay. Behavior when not specified depends on the server's default configuration."
+                                      "type": "number"
                                     },
                                     "maxConcurrency": {
-                                      "type": "number",
-                                      "description": "Maximum number of concurrent executions for this consumer (OPTIONAL) Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
+                                      "type": "number"
                                     },
                                     "maxDeliveries": {
-                                      "type": "number",
-                                      "description": "Maximum number of delivery attempts for message processing (OPTIONAL) This represents the total number of times a message can be delivered, not the number of retries. Must be at least 1 if specified. Behavior when not specified depends on the server's default configuration."
+                                      "type": "number"
                                     },
                                     "retryAfterSeconds": {
-                                      "type": "number",
-                                      "description": "Delay in seconds before retrying failed executions (OPTIONAL) Behavior when not specified depends on the server's default configuration."
+                                      "type": "number"
                                     },
                                     "topic": {
-                                      "type": "string",
-                                      "description": "Name of the queue topic to consume from (REQUIRED)"
+                                      "type": "string"
                                     },
                                     "type": {
                                       "type": "string",
                                       "enum": [
                                         "queue/v2beta"
-                                      ],
-                                      "description": "Event type - must be \"queue/v2beta\" (REQUIRED)"
+                                      ]
                                     }
                                   },
                                   "required": [
                                     "topic",
                                     "type"
                                   ],
-                                  "type": "object",
-                                  "description": "Queue trigger input event for v2beta (from vercel.json config). Consumer name is implicitly derived from the function path. Only one trigger per function is allowed."
+                                  "type": "object"
                                 },
                                 {
                                   "properties": {
@@ -43345,8 +43327,21 @@
                                       "type": "string",
                                       "enum": [
                                         "schedule/v1beta"
-                                      ],
-                                      "description": "Event type - must be \"schedule/v1beta\" (REQUIRED)"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "type"
+                                  ],
+                                  "type": "object"
+                                },
+                                {
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "queue/v1"
+                                      ]
                                     }
                                   },
                                   "required": [
@@ -43358,7 +43353,7 @@
                             },
                             "type": "array"
                           },
-                          "experimentalTriggers": {
+                          "triggers": {
                             "items": {
                               "oneOf": [
                                 {
@@ -58245,6 +58240,77 @@
                                     "oneOf": [
                                       {
                                         "properties": {
+                                          "auth": {
+                                            "oneOf": [
+                                              {
+                                                "properties": {
+                                                  "audience": {
+                                                    "type": "string",
+                                                    "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                                  },
+                                                  "mode": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "jwt_bearer"
+                                                    ]
+                                                  },
+                                                  "type": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "oidc"
+                                                    ]
+                                                  }
+                                                },
+                                                "required": [
+                                                  "mode",
+                                                  "type"
+                                                ],
+                                                "type": "object"
+                                              },
+                                              {
+                                                "properties": {
+                                                  "audience": {
+                                                    "type": "string",
+                                                    "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                                  },
+                                                  "authorizationDetails": {
+                                                    "type": "string",
+                                                    "description": "RFC 9396 authorization details, as a JSON object or array string."
+                                                  },
+                                                  "clientId": {
+                                                    "type": "string"
+                                                  },
+                                                  "mode": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "token_exchange"
+                                                    ]
+                                                  },
+                                                  "resource": {
+                                                    "type": "string"
+                                                  },
+                                                  "scope": {
+                                                    "type": "string"
+                                                  },
+                                                  "tokenUrl": {
+                                                    "type": "string"
+                                                  },
+                                                  "type": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "oidc"
+                                                    ]
+                                                  }
+                                                },
+                                                "required": [
+                                                  "mode",
+                                                  "tokenUrl",
+                                                  "type"
+                                                ],
+                                                "type": "object"
+                                              }
+                                            ]
+                                          },
                                           "compression": {
                                             "type": "string",
                                             "enum": [
@@ -58306,6 +58372,77 @@
                                       },
                                       {
                                         "properties": {
+                                          "auth": {
+                                            "oneOf": [
+                                              {
+                                                "properties": {
+                                                  "audience": {
+                                                    "type": "string",
+                                                    "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                                  },
+                                                  "mode": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "jwt_bearer"
+                                                    ]
+                                                  },
+                                                  "type": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "oidc"
+                                                    ]
+                                                  }
+                                                },
+                                                "required": [
+                                                  "mode",
+                                                  "type"
+                                                ],
+                                                "type": "object"
+                                              },
+                                              {
+                                                "properties": {
+                                                  "audience": {
+                                                    "type": "string",
+                                                    "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                                  },
+                                                  "authorizationDetails": {
+                                                    "type": "string",
+                                                    "description": "RFC 9396 authorization details, as a JSON object or array string."
+                                                  },
+                                                  "clientId": {
+                                                    "type": "string"
+                                                  },
+                                                  "mode": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "token_exchange"
+                                                    ]
+                                                  },
+                                                  "resource": {
+                                                    "type": "string"
+                                                  },
+                                                  "scope": {
+                                                    "type": "string"
+                                                  },
+                                                  "tokenUrl": {
+                                                    "type": "string"
+                                                  },
+                                                  "type": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "oidc"
+                                                    ]
+                                                  }
+                                                },
+                                                "required": [
+                                                  "mode",
+                                                  "tokenUrl",
+                                                  "type"
+                                                ],
+                                                "type": "object"
+                                              }
+                                            ]
+                                          },
                                           "encoding": {
                                             "type": "string",
                                             "enum": [
@@ -58833,6 +58970,77 @@
                                     "oneOf": [
                                       {
                                         "properties": {
+                                          "auth": {
+                                            "oneOf": [
+                                              {
+                                                "properties": {
+                                                  "audience": {
+                                                    "type": "string",
+                                                    "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                                  },
+                                                  "mode": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "jwt_bearer"
+                                                    ]
+                                                  },
+                                                  "type": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "oidc"
+                                                    ]
+                                                  }
+                                                },
+                                                "required": [
+                                                  "mode",
+                                                  "type"
+                                                ],
+                                                "type": "object"
+                                              },
+                                              {
+                                                "properties": {
+                                                  "audience": {
+                                                    "type": "string",
+                                                    "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                                  },
+                                                  "authorizationDetails": {
+                                                    "type": "string",
+                                                    "description": "RFC 9396 authorization details, as a JSON object or array string."
+                                                  },
+                                                  "clientId": {
+                                                    "type": "string"
+                                                  },
+                                                  "mode": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "token_exchange"
+                                                    ]
+                                                  },
+                                                  "resource": {
+                                                    "type": "string"
+                                                  },
+                                                  "scope": {
+                                                    "type": "string"
+                                                  },
+                                                  "tokenUrl": {
+                                                    "type": "string"
+                                                  },
+                                                  "type": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "oidc"
+                                                    ]
+                                                  }
+                                                },
+                                                "required": [
+                                                  "mode",
+                                                  "tokenUrl",
+                                                  "type"
+                                                ],
+                                                "type": "object"
+                                              }
+                                            ]
+                                          },
                                           "compression": {
                                             "type": "string",
                                             "enum": [
@@ -58894,6 +59102,77 @@
                                       },
                                       {
                                         "properties": {
+                                          "auth": {
+                                            "oneOf": [
+                                              {
+                                                "properties": {
+                                                  "audience": {
+                                                    "type": "string",
+                                                    "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                                  },
+                                                  "mode": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "jwt_bearer"
+                                                    ]
+                                                  },
+                                                  "type": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "oidc"
+                                                    ]
+                                                  }
+                                                },
+                                                "required": [
+                                                  "mode",
+                                                  "type"
+                                                ],
+                                                "type": "object"
+                                              },
+                                              {
+                                                "properties": {
+                                                  "audience": {
+                                                    "type": "string",
+                                                    "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                                  },
+                                                  "authorizationDetails": {
+                                                    "type": "string",
+                                                    "description": "RFC 9396 authorization details, as a JSON object or array string."
+                                                  },
+                                                  "clientId": {
+                                                    "type": "string"
+                                                  },
+                                                  "mode": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "token_exchange"
+                                                    ]
+                                                  },
+                                                  "resource": {
+                                                    "type": "string"
+                                                  },
+                                                  "scope": {
+                                                    "type": "string"
+                                                  },
+                                                  "tokenUrl": {
+                                                    "type": "string"
+                                                  },
+                                                  "type": {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "oidc"
+                                                    ]
+                                                  }
+                                                },
+                                                "required": [
+                                                  "mode",
+                                                  "tokenUrl",
+                                                  "type"
+                                                ],
+                                                "type": "object"
+                                              }
+                                            ]
+                                          },
                                           "encoding": {
                                             "type": "string",
                                             "enum": [
@@ -59559,7 +59838,7 @@
         ]
       },
       "post": {
-        "description": "Creates a configurable log drain. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)",
+        "description": "Creates a configurable log drain. This endpoint is deprecated. To create a drain, use `POST /v1/drains`. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)",
         "operationId": "createConfigurableLogDrain",
         "security": [
           {
@@ -59570,6 +59849,7 @@
         "tags": [
           "logDrains"
         ],
+        "deprecated": true,
         "responses": {
           "200": {
             "description": "",
@@ -59739,6 +60019,77 @@
                           "oneOf": [
                             {
                               "properties": {
+                                "auth": {
+                                  "oneOf": [
+                                    {
+                                      "properties": {
+                                        "audience": {
+                                          "type": "string",
+                                          "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                        },
+                                        "mode": {
+                                          "type": "string",
+                                          "enum": [
+                                            "jwt_bearer"
+                                          ]
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "oidc"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "mode",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "properties": {
+                                        "audience": {
+                                          "type": "string",
+                                          "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                        },
+                                        "authorizationDetails": {
+                                          "type": "string",
+                                          "description": "RFC 9396 authorization details, as a JSON object or array string."
+                                        },
+                                        "clientId": {
+                                          "type": "string"
+                                        },
+                                        "mode": {
+                                          "type": "string",
+                                          "enum": [
+                                            "token_exchange"
+                                          ]
+                                        },
+                                        "resource": {
+                                          "type": "string"
+                                        },
+                                        "scope": {
+                                          "type": "string"
+                                        },
+                                        "tokenUrl": {
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "oidc"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "mode",
+                                        "tokenUrl",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    }
+                                  ]
+                                },
                                 "compression": {
                                   "type": "string",
                                   "enum": [
@@ -59800,6 +60151,77 @@
                             },
                             {
                               "properties": {
+                                "auth": {
+                                  "oneOf": [
+                                    {
+                                      "properties": {
+                                        "audience": {
+                                          "type": "string",
+                                          "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                        },
+                                        "mode": {
+                                          "type": "string",
+                                          "enum": [
+                                            "jwt_bearer"
+                                          ]
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "oidc"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "mode",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "properties": {
+                                        "audience": {
+                                          "type": "string",
+                                          "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                        },
+                                        "authorizationDetails": {
+                                          "type": "string",
+                                          "description": "RFC 9396 authorization details, as a JSON object or array string."
+                                        },
+                                        "clientId": {
+                                          "type": "string"
+                                        },
+                                        "mode": {
+                                          "type": "string",
+                                          "enum": [
+                                            "token_exchange"
+                                          ]
+                                        },
+                                        "resource": {
+                                          "type": "string"
+                                        },
+                                        "scope": {
+                                          "type": "string"
+                                        },
+                                        "tokenUrl": {
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "oidc"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "mode",
+                                        "tokenUrl",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    }
+                                  ]
+                                },
                                 "encoding": {
                                   "type": "string",
                                   "enum": [
@@ -60324,6 +60746,77 @@
                           "oneOf": [
                             {
                               "properties": {
+                                "auth": {
+                                  "oneOf": [
+                                    {
+                                      "properties": {
+                                        "audience": {
+                                          "type": "string",
+                                          "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                        },
+                                        "mode": {
+                                          "type": "string",
+                                          "enum": [
+                                            "jwt_bearer"
+                                          ]
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "oidc"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "mode",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "properties": {
+                                        "audience": {
+                                          "type": "string",
+                                          "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                        },
+                                        "authorizationDetails": {
+                                          "type": "string",
+                                          "description": "RFC 9396 authorization details, as a JSON object or array string."
+                                        },
+                                        "clientId": {
+                                          "type": "string"
+                                        },
+                                        "mode": {
+                                          "type": "string",
+                                          "enum": [
+                                            "token_exchange"
+                                          ]
+                                        },
+                                        "resource": {
+                                          "type": "string"
+                                        },
+                                        "scope": {
+                                          "type": "string"
+                                        },
+                                        "tokenUrl": {
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "oidc"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "mode",
+                                        "tokenUrl",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    }
+                                  ]
+                                },
                                 "compression": {
                                   "type": "string",
                                   "enum": [
@@ -60385,6 +60878,77 @@
                             },
                             {
                               "properties": {
+                                "auth": {
+                                  "oneOf": [
+                                    {
+                                      "properties": {
+                                        "audience": {
+                                          "type": "string",
+                                          "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                        },
+                                        "mode": {
+                                          "type": "string",
+                                          "enum": [
+                                            "jwt_bearer"
+                                          ]
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "oidc"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "mode",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "properties": {
+                                        "audience": {
+                                          "type": "string",
+                                          "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                        },
+                                        "authorizationDetails": {
+                                          "type": "string",
+                                          "description": "RFC 9396 authorization details, as a JSON object or array string."
+                                        },
+                                        "clientId": {
+                                          "type": "string"
+                                        },
+                                        "mode": {
+                                          "type": "string",
+                                          "enum": [
+                                            "token_exchange"
+                                          ]
+                                        },
+                                        "resource": {
+                                          "type": "string"
+                                        },
+                                        "scope": {
+                                          "type": "string"
+                                        },
+                                        "tokenUrl": {
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "oidc"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "mode",
+                                        "tokenUrl",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    }
+                                  ]
+                                },
                                 "encoding": {
                                   "type": "string",
                                   "enum": [
@@ -61185,6 +61749,65 @@
                           },
                           "secret": {
                             "type": "string"
+                          },
+                          "auth": {
+                            "type": "object",
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "type",
+                                  "mode"
+                                ],
+                                "properties": {
+                                  "type": {
+                                    "type": "string"
+                                  },
+                                  "mode": {
+                                    "type": "string"
+                                  },
+                                  "audience": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "type",
+                                  "mode",
+                                  "tokenUrl"
+                                ],
+                                "properties": {
+                                  "type": {
+                                    "type": "string"
+                                  },
+                                  "mode": {
+                                    "type": "string"
+                                  },
+                                  "tokenUrl": {
+                                    "type": "string"
+                                  },
+                                  "audience": {
+                                    "type": "string"
+                                  },
+                                  "clientId": {
+                                    "type": "string"
+                                  },
+                                  "scope": {
+                                    "type": "string"
+                                  },
+                                  "resource": {
+                                    "type": "string"
+                                  },
+                                  "authorizationDetails": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            ]
                           }
                         }
                       },
@@ -61232,6 +61855,65 @@
                           },
                           "secret": {
                             "type": "string"
+                          },
+                          "auth": {
+                            "type": "object",
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "type",
+                                  "mode"
+                                ],
+                                "properties": {
+                                  "type": {
+                                    "type": "string"
+                                  },
+                                  "mode": {
+                                    "type": "string"
+                                  },
+                                  "audience": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "type",
+                                  "mode",
+                                  "tokenUrl"
+                                ],
+                                "properties": {
+                                  "type": {
+                                    "type": "string"
+                                  },
+                                  "mode": {
+                                    "type": "string"
+                                  },
+                                  "tokenUrl": {
+                                    "type": "string"
+                                  },
+                                  "audience": {
+                                    "type": "string"
+                                  },
+                                  "clientId": {
+                                    "type": "string"
+                                  },
+                                  "scope": {
+                                    "type": "string"
+                                  },
+                                  "resource": {
+                                    "type": "string"
+                                  },
+                                  "authorizationDetails": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            ]
                           }
                         }
                       },
@@ -61457,6 +62139,77 @@
                                 "oneOf": [
                                   {
                                     "properties": {
+                                      "auth": {
+                                        "oneOf": [
+                                          {
+                                            "properties": {
+                                              "audience": {
+                                                "type": "string",
+                                                "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                              },
+                                              "mode": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "jwt_bearer"
+                                                ]
+                                              },
+                                              "type": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "oidc"
+                                                ]
+                                              }
+                                            },
+                                            "required": [
+                                              "mode",
+                                              "type"
+                                            ],
+                                            "type": "object"
+                                          },
+                                          {
+                                            "properties": {
+                                              "audience": {
+                                                "type": "string",
+                                                "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                              },
+                                              "authorizationDetails": {
+                                                "type": "string",
+                                                "description": "RFC 9396 authorization details, as a JSON object or array string."
+                                              },
+                                              "clientId": {
+                                                "type": "string"
+                                              },
+                                              "mode": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "token_exchange"
+                                                ]
+                                              },
+                                              "resource": {
+                                                "type": "string"
+                                              },
+                                              "scope": {
+                                                "type": "string"
+                                              },
+                                              "tokenUrl": {
+                                                "type": "string"
+                                              },
+                                              "type": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "oidc"
+                                                ]
+                                              }
+                                            },
+                                            "required": [
+                                              "mode",
+                                              "tokenUrl",
+                                              "type"
+                                            ],
+                                            "type": "object"
+                                          }
+                                        ]
+                                      },
                                       "compression": {
                                         "type": "string",
                                         "enum": [
@@ -61518,6 +62271,77 @@
                                   },
                                   {
                                     "properties": {
+                                      "auth": {
+                                        "oneOf": [
+                                          {
+                                            "properties": {
+                                              "audience": {
+                                                "type": "string",
+                                                "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                              },
+                                              "mode": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "jwt_bearer"
+                                                ]
+                                              },
+                                              "type": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "oidc"
+                                                ]
+                                              }
+                                            },
+                                            "required": [
+                                              "mode",
+                                              "type"
+                                            ],
+                                            "type": "object"
+                                          },
+                                          {
+                                            "properties": {
+                                              "audience": {
+                                                "type": "string",
+                                                "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                              },
+                                              "authorizationDetails": {
+                                                "type": "string",
+                                                "description": "RFC 9396 authorization details, as a JSON object or array string."
+                                              },
+                                              "clientId": {
+                                                "type": "string"
+                                              },
+                                              "mode": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "token_exchange"
+                                                ]
+                                              },
+                                              "resource": {
+                                                "type": "string"
+                                              },
+                                              "scope": {
+                                                "type": "string"
+                                              },
+                                              "tokenUrl": {
+                                                "type": "string"
+                                              },
+                                              "type": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "oidc"
+                                                ]
+                                              }
+                                            },
+                                            "required": [
+                                              "mode",
+                                              "tokenUrl",
+                                              "type"
+                                            ],
+                                            "type": "object"
+                                          }
+                                        ]
+                                      },
                                       "encoding": {
                                         "type": "string",
                                         "enum": [
@@ -62045,6 +62869,77 @@
                                 "oneOf": [
                                   {
                                     "properties": {
+                                      "auth": {
+                                        "oneOf": [
+                                          {
+                                            "properties": {
+                                              "audience": {
+                                                "type": "string",
+                                                "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                              },
+                                              "mode": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "jwt_bearer"
+                                                ]
+                                              },
+                                              "type": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "oidc"
+                                                ]
+                                              }
+                                            },
+                                            "required": [
+                                              "mode",
+                                              "type"
+                                            ],
+                                            "type": "object"
+                                          },
+                                          {
+                                            "properties": {
+                                              "audience": {
+                                                "type": "string",
+                                                "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                              },
+                                              "authorizationDetails": {
+                                                "type": "string",
+                                                "description": "RFC 9396 authorization details, as a JSON object or array string."
+                                              },
+                                              "clientId": {
+                                                "type": "string"
+                                              },
+                                              "mode": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "token_exchange"
+                                                ]
+                                              },
+                                              "resource": {
+                                                "type": "string"
+                                              },
+                                              "scope": {
+                                                "type": "string"
+                                              },
+                                              "tokenUrl": {
+                                                "type": "string"
+                                              },
+                                              "type": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "oidc"
+                                                ]
+                                              }
+                                            },
+                                            "required": [
+                                              "mode",
+                                              "tokenUrl",
+                                              "type"
+                                            ],
+                                            "type": "object"
+                                          }
+                                        ]
+                                      },
                                       "compression": {
                                         "type": "string",
                                         "enum": [
@@ -62106,6 +63001,77 @@
                                   },
                                   {
                                     "properties": {
+                                      "auth": {
+                                        "oneOf": [
+                                          {
+                                            "properties": {
+                                              "audience": {
+                                                "type": "string",
+                                                "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                              },
+                                              "mode": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "jwt_bearer"
+                                                ]
+                                              },
+                                              "type": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "oidc"
+                                                ]
+                                              }
+                                            },
+                                            "required": [
+                                              "mode",
+                                              "type"
+                                            ],
+                                            "type": "object"
+                                          },
+                                          {
+                                            "properties": {
+                                              "audience": {
+                                                "type": "string",
+                                                "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                              },
+                                              "authorizationDetails": {
+                                                "type": "string",
+                                                "description": "RFC 9396 authorization details, as a JSON object or array string."
+                                              },
+                                              "clientId": {
+                                                "type": "string"
+                                              },
+                                              "mode": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "token_exchange"
+                                                ]
+                                              },
+                                              "resource": {
+                                                "type": "string"
+                                              },
+                                              "scope": {
+                                                "type": "string"
+                                              },
+                                              "tokenUrl": {
+                                                "type": "string"
+                                              },
+                                              "type": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "oidc"
+                                                ]
+                                              }
+                                            },
+                                            "required": [
+                                              "mode",
+                                              "tokenUrl",
+                                              "type"
+                                            ],
+                                            "type": "object"
+                                          }
+                                        ]
+                                      },
                                       "encoding": {
                                         "type": "string",
                                         "enum": [
@@ -62852,6 +63818,77 @@
                       "oneOf": [
                         {
                           "properties": {
+                            "auth": {
+                              "oneOf": [
+                                {
+                                  "properties": {
+                                    "audience": {
+                                      "type": "string",
+                                      "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                    },
+                                    "mode": {
+                                      "type": "string",
+                                      "enum": [
+                                        "jwt_bearer"
+                                      ]
+                                    },
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "oidc"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "mode",
+                                    "type"
+                                  ],
+                                  "type": "object"
+                                },
+                                {
+                                  "properties": {
+                                    "audience": {
+                                      "type": "string",
+                                      "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                    },
+                                    "authorizationDetails": {
+                                      "type": "string",
+                                      "description": "RFC 9396 authorization details, as a JSON object or array string."
+                                    },
+                                    "clientId": {
+                                      "type": "string"
+                                    },
+                                    "mode": {
+                                      "type": "string",
+                                      "enum": [
+                                        "token_exchange"
+                                      ]
+                                    },
+                                    "resource": {
+                                      "type": "string"
+                                    },
+                                    "scope": {
+                                      "type": "string"
+                                    },
+                                    "tokenUrl": {
+                                      "type": "string"
+                                    },
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "oidc"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "mode",
+                                    "tokenUrl",
+                                    "type"
+                                  ],
+                                  "type": "object"
+                                }
+                              ]
+                            },
                             "compression": {
                               "type": "string",
                               "enum": [
@@ -62913,6 +63950,77 @@
                         },
                         {
                           "properties": {
+                            "auth": {
+                              "oneOf": [
+                                {
+                                  "properties": {
+                                    "audience": {
+                                      "type": "string",
+                                      "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                    },
+                                    "mode": {
+                                      "type": "string",
+                                      "enum": [
+                                        "jwt_bearer"
+                                      ]
+                                    },
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "oidc"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "mode",
+                                    "type"
+                                  ],
+                                  "type": "object"
+                                },
+                                {
+                                  "properties": {
+                                    "audience": {
+                                      "type": "string",
+                                      "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                    },
+                                    "authorizationDetails": {
+                                      "type": "string",
+                                      "description": "RFC 9396 authorization details, as a JSON object or array string."
+                                    },
+                                    "clientId": {
+                                      "type": "string"
+                                    },
+                                    "mode": {
+                                      "type": "string",
+                                      "enum": [
+                                        "token_exchange"
+                                      ]
+                                    },
+                                    "resource": {
+                                      "type": "string"
+                                    },
+                                    "scope": {
+                                      "type": "string"
+                                    },
+                                    "tokenUrl": {
+                                      "type": "string"
+                                    },
+                                    "type": {
+                                      "type": "string",
+                                      "enum": [
+                                        "oidc"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "mode",
+                                    "tokenUrl",
+                                    "type"
+                                  ],
+                                  "type": "object"
+                                }
+                              ]
+                            },
                             "encoding": {
                               "type": "string",
                               "enum": [
@@ -63527,6 +64635,77 @@
                           "oneOf": [
                             {
                               "properties": {
+                                "auth": {
+                                  "oneOf": [
+                                    {
+                                      "properties": {
+                                        "audience": {
+                                          "type": "string",
+                                          "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                        },
+                                        "mode": {
+                                          "type": "string",
+                                          "enum": [
+                                            "jwt_bearer"
+                                          ]
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "oidc"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "mode",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "properties": {
+                                        "audience": {
+                                          "type": "string",
+                                          "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                        },
+                                        "authorizationDetails": {
+                                          "type": "string",
+                                          "description": "RFC 9396 authorization details, as a JSON object or array string."
+                                        },
+                                        "clientId": {
+                                          "type": "string"
+                                        },
+                                        "mode": {
+                                          "type": "string",
+                                          "enum": [
+                                            "token_exchange"
+                                          ]
+                                        },
+                                        "resource": {
+                                          "type": "string"
+                                        },
+                                        "scope": {
+                                          "type": "string"
+                                        },
+                                        "tokenUrl": {
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "oidc"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "mode",
+                                        "tokenUrl",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    }
+                                  ]
+                                },
                                 "compression": {
                                   "type": "string",
                                   "enum": [
@@ -63588,6 +64767,77 @@
                             },
                             {
                               "properties": {
+                                "auth": {
+                                  "oneOf": [
+                                    {
+                                      "properties": {
+                                        "audience": {
+                                          "type": "string",
+                                          "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                        },
+                                        "mode": {
+                                          "type": "string",
+                                          "enum": [
+                                            "jwt_bearer"
+                                          ]
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "oidc"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "mode",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "properties": {
+                                        "audience": {
+                                          "type": "string",
+                                          "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                        },
+                                        "authorizationDetails": {
+                                          "type": "string",
+                                          "description": "RFC 9396 authorization details, as a JSON object or array string."
+                                        },
+                                        "clientId": {
+                                          "type": "string"
+                                        },
+                                        "mode": {
+                                          "type": "string",
+                                          "enum": [
+                                            "token_exchange"
+                                          ]
+                                        },
+                                        "resource": {
+                                          "type": "string"
+                                        },
+                                        "scope": {
+                                          "type": "string"
+                                        },
+                                        "tokenUrl": {
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "oidc"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "mode",
+                                        "tokenUrl",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    }
+                                  ]
+                                },
                                 "encoding": {
                                   "type": "string",
                                   "enum": [
@@ -64112,6 +65362,77 @@
                           "oneOf": [
                             {
                               "properties": {
+                                "auth": {
+                                  "oneOf": [
+                                    {
+                                      "properties": {
+                                        "audience": {
+                                          "type": "string",
+                                          "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                        },
+                                        "mode": {
+                                          "type": "string",
+                                          "enum": [
+                                            "jwt_bearer"
+                                          ]
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "oidc"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "mode",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "properties": {
+                                        "audience": {
+                                          "type": "string",
+                                          "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                        },
+                                        "authorizationDetails": {
+                                          "type": "string",
+                                          "description": "RFC 9396 authorization details, as a JSON object or array string."
+                                        },
+                                        "clientId": {
+                                          "type": "string"
+                                        },
+                                        "mode": {
+                                          "type": "string",
+                                          "enum": [
+                                            "token_exchange"
+                                          ]
+                                        },
+                                        "resource": {
+                                          "type": "string"
+                                        },
+                                        "scope": {
+                                          "type": "string"
+                                        },
+                                        "tokenUrl": {
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "oidc"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "mode",
+                                        "tokenUrl",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    }
+                                  ]
+                                },
                                 "compression": {
                                   "type": "string",
                                   "enum": [
@@ -64173,6 +65494,77 @@
                             },
                             {
                               "properties": {
+                                "auth": {
+                                  "oneOf": [
+                                    {
+                                      "properties": {
+                                        "audience": {
+                                          "type": "string",
+                                          "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                        },
+                                        "mode": {
+                                          "type": "string",
+                                          "enum": [
+                                            "jwt_bearer"
+                                          ]
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "oidc"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "mode",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "properties": {
+                                        "audience": {
+                                          "type": "string",
+                                          "description": "Defaults to `https://vercel.com/<ownerSlug>` at delivery time."
+                                        },
+                                        "authorizationDetails": {
+                                          "type": "string",
+                                          "description": "RFC 9396 authorization details, as a JSON object or array string."
+                                        },
+                                        "clientId": {
+                                          "type": "string"
+                                        },
+                                        "mode": {
+                                          "type": "string",
+                                          "enum": [
+                                            "token_exchange"
+                                          ]
+                                        },
+                                        "resource": {
+                                          "type": "string"
+                                        },
+                                        "scope": {
+                                          "type": "string"
+                                        },
+                                        "tokenUrl": {
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "oidc"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "mode",
+                                        "tokenUrl",
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    }
+                                  ]
+                                },
                                 "encoding": {
                                   "type": "string",
                                   "enum": [
@@ -64984,6 +66376,65 @@
                           },
                           "secret": {
                             "type": "string"
+                          },
+                          "auth": {
+                            "type": "object",
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "type",
+                                  "mode"
+                                ],
+                                "properties": {
+                                  "type": {
+                                    "type": "string"
+                                  },
+                                  "mode": {
+                                    "type": "string"
+                                  },
+                                  "audience": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "type",
+                                  "mode",
+                                  "tokenUrl"
+                                ],
+                                "properties": {
+                                  "type": {
+                                    "type": "string"
+                                  },
+                                  "mode": {
+                                    "type": "string"
+                                  },
+                                  "tokenUrl": {
+                                    "type": "string"
+                                  },
+                                  "audience": {
+                                    "type": "string"
+                                  },
+                                  "clientId": {
+                                    "type": "string"
+                                  },
+                                  "scope": {
+                                    "type": "string"
+                                  },
+                                  "resource": {
+                                    "type": "string"
+                                  },
+                                  "authorizationDetails": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            ]
                           }
                         }
                       },
@@ -65031,6 +66482,65 @@
                           },
                           "secret": {
                             "type": "string"
+                          },
+                          "auth": {
+                            "type": "object",
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "type",
+                                  "mode"
+                                ],
+                                "properties": {
+                                  "type": {
+                                    "type": "string"
+                                  },
+                                  "mode": {
+                                    "type": "string"
+                                  },
+                                  "audience": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "type",
+                                  "mode",
+                                  "tokenUrl"
+                                ],
+                                "properties": {
+                                  "type": {
+                                    "type": "string"
+                                  },
+                                  "mode": {
+                                    "type": "string"
+                                  },
+                                  "tokenUrl": {
+                                    "type": "string"
+                                  },
+                                  "audience": {
+                                    "type": "string"
+                                  },
+                                  "clientId": {
+                                    "type": "string"
+                                  },
+                                  "scope": {
+                                    "type": "string"
+                                  },
+                                  "resource": {
+                                    "type": "string"
+                                  },
+                                  "authorizationDetails": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            ]
                           }
                         }
                       },
@@ -65387,6 +66897,65 @@
                           },
                           "secret": {
                             "type": "string"
+                          },
+                          "auth": {
+                            "type": "object",
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "type",
+                                  "mode"
+                                ],
+                                "properties": {
+                                  "type": {
+                                    "type": "string"
+                                  },
+                                  "mode": {
+                                    "type": "string"
+                                  },
+                                  "audience": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "type",
+                                  "mode",
+                                  "tokenUrl"
+                                ],
+                                "properties": {
+                                  "type": {
+                                    "type": "string"
+                                  },
+                                  "mode": {
+                                    "type": "string"
+                                  },
+                                  "tokenUrl": {
+                                    "type": "string"
+                                  },
+                                  "audience": {
+                                    "type": "string"
+                                  },
+                                  "clientId": {
+                                    "type": "string"
+                                  },
+                                  "scope": {
+                                    "type": "string"
+                                  },
+                                  "resource": {
+                                    "type": "string"
+                                  },
+                                  "authorizationDetails": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            ]
                           }
                         }
                       },
@@ -65434,6 +67003,65 @@
                           },
                           "secret": {
                             "type": "string"
+                          },
+                          "auth": {
+                            "type": "object",
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "type",
+                                  "mode"
+                                ],
+                                "properties": {
+                                  "type": {
+                                    "type": "string"
+                                  },
+                                  "mode": {
+                                    "type": "string"
+                                  },
+                                  "audience": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": [
+                                  "type",
+                                  "mode",
+                                  "tokenUrl"
+                                ],
+                                "properties": {
+                                  "type": {
+                                    "type": "string"
+                                  },
+                                  "mode": {
+                                    "type": "string"
+                                  },
+                                  "tokenUrl": {
+                                    "type": "string"
+                                  },
+                                  "audience": {
+                                    "type": "string"
+                                  },
+                                  "clientId": {
+                                    "type": "string"
+                                  },
+                                  "scope": {
+                                    "type": "string"
+                                  },
+                                  "resource": {
+                                    "type": "string"
+                                  },
+                                  "authorizationDetails": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            ]
                           }
                         }
                       },
@@ -82675,6 +84303,7 @@
                   },
                   "envVarEnvironments": {
                     "type": "array",
+                    "description": "The environments to add the environment variables to. Defaults to `production`, `preview` and `development`. When `makeEnvVarsSensitive` is `true`, defaults to `production` and `preview`.",
                     "items": {
                       "type": "string",
                       "title": "EnvVarEnvironmentsTarget",
@@ -82695,7 +84324,8 @@
                     }
                   },
                   "makeEnvVarsSensitive": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "description": "When `true`, every environment variable added by this connection is created as `sensitive`, so its value cannot be read after creation. Sensitive environment variables cannot target `development`, so the request fails if `envVarEnvironments` includes `development`."
                   }
                 }
               }
@@ -85965,6 +87595,9 @@
             "description": ""
           },
           "410": {
+            "description": ""
+          },
+          "499": {
             "description": ""
           }
         },
@@ -99564,6 +101197,20 @@
                                 "type": "array",
                                 "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                               },
+                              "aiTranscriptsFromSelf": {
+                                "items": {
+                                  "$ref": "#/components/schemas/ACLAction"
+                                },
+                                "type": "array",
+                                "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                              },
+                              "aiTranscriptsFromTeam": {
+                                "items": {
+                                  "$ref": "#/components/schemas/ACLAction"
+                                },
+                                "type": "array",
+                                "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                              },
                               "alertRules": {
                                 "items": {
                                   "$ref": "#/components/schemas/ACLAction"
@@ -101591,6 +103238,17 @@
                             "type": "object",
                             "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                           },
+                          "previewDeploymentsDisabled": {
+                            "type": "boolean",
+                            "enum": [
+                              false,
+                              true
+                            ]
+                          },
+                          "previewDeploymentSuffix": {
+                            "nullable": true,
+                            "type": "string"
+                          },
                           "productionDeploymentsFastLane": {
                             "type": "boolean",
                             "enum": [
@@ -102353,6 +104011,24 @@
                                   true
                                 ]
                               },
+                              "botIdRoutes": {
+                                "items": {
+                                  "properties": {
+                                    "method": {
+                                      "type": "string"
+                                    },
+                                    "path": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "method",
+                                    "path"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
                               "firewallBypassIps": {
                                 "items": {
                                   "type": "string"
@@ -102661,6 +104337,9 @@
                               }
                             },
                             "type": "object"
+                          },
+                          "serverlessFunctionRegion": {
+                            "type": "string"
                           },
                           "serverlessFunctionZeroConfigFailover": {
                             "type": "boolean",
@@ -105113,12 +106792,12 @@
         "parameters": [
           {
             "name": "organizationId",
-            "description": "The ID or slug of the organization to retrieve.",
+            "description": "The ID or slug of the organization.",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
-              "description": "The ID or slug of the organization to retrieve."
+              "description": "The ID or slug of the organization."
             }
           },
           {
@@ -105186,12 +106865,12 @@
         "parameters": [
           {
             "name": "organizationId",
-            "description": "The ID of the organization to update.",
+            "description": "The ID or slug of the organization.",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
-              "description": "The ID of the organization to update."
+              "description": "The ID or slug of the organization."
             }
           }
         ],
@@ -105230,7 +106909,7 @@
     },
     "/v1/organizations/{organizationId}/teams": {
       "get": {
-        "description": "List up to 100 teams in an organization, each enriched with the team's slug, name, and avatar. Set `includeMemberCount` to include counts that include pending memberships and organization Directory Sync grants, while excluding suppressed memberships and email invitations without a membership record. Teams whose underlying record no longer exists are omitted, so a page may contain fewer teams than the page size (or be empty) while still returning a `cursor`; paginate until `cursor` is absent. This endpoint is in private beta. Contact your Vercel account team for access.",
+        "description": "List up to 100 teams in an organization, each enriched with the team's slug, name, and avatar. Set `includeMemberCount` to include counts that include pending memberships and organization Directory Sync grants, while excluding suppressed memberships and email invitations without a membership record. Teams whose underlying record no longer exists are omitted, so a page may contain fewer teams than the page size (or be empty) while still returning a `cursor`; paginate until `cursor` is absent. With `billingPlan=enterprise`, `teams` contains the organization's billing team and Enterprise child teams. With `billingPlan=platform`, it contains Platform child teams, including legacy child links without a billing plan. This endpoint is in private beta. Contact your Vercel account team for access.",
         "operationId": "listOrganizationTeams",
         "security": [
           {
@@ -105285,12 +106964,12 @@
         "parameters": [
           {
             "name": "organizationId",
-            "description": "The ID of the organization.",
+            "description": "The ID or slug of the organization.",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
-              "description": "The ID of the organization."
+              "description": "The ID or slug of the organization."
             }
           },
           {
@@ -105301,6 +106980,20 @@
             "schema": {
               "type": "string",
               "description": "Pagination cursor."
+            }
+          },
+          {
+            "name": "billingPlan",
+            "description": "Filter by child-team billing plan. Enterprise includes the org billing team. Platform includes legacy child links with no billing plan and excludes the org billing team.",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "enterprise",
+                "platform"
+              ],
+              "description": "Filter by child-team billing plan. Enterprise includes the org billing team. Platform includes legacy child links with no billing plan and excludes the org billing team."
             }
           },
           {
@@ -105373,12 +107066,12 @@
         "parameters": [
           {
             "name": "organizationId",
-            "description": "The ID of the organization to create or add a team under.",
+            "description": "The ID or slug of the organization.",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
-              "description": "The ID of the organization to create or add a team under."
+              "description": "The ID or slug of the organization."
             }
           }
         ],
@@ -105544,12 +107237,12 @@
         "parameters": [
           {
             "name": "organizationId",
-            "description": "The ID of the organization.",
+            "description": "The ID or slug of the organization.",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
-              "description": "The ID of the organization."
+              "description": "The ID or slug of the organization."
             }
           },
           {
@@ -105634,10 +107327,12 @@
         "parameters": [
           {
             "name": "organizationId",
+            "description": "The ID or slug of the organization.",
             "in": "path",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "description": "The ID or slug of the organization."
             }
           },
           {
@@ -105753,12 +107448,12 @@
         "parameters": [
           {
             "name": "organizationId",
-            "description": "The ID of the organization.",
+            "description": "The ID or slug of the organization.",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
-              "description": "The ID of the organization."
+              "description": "The ID or slug of the organization."
             }
           },
           {
@@ -105872,10 +107567,12 @@
           },
           {
             "name": "organizationId",
+            "description": "The ID or slug of the organization.",
             "in": "path",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "description": "The ID or slug of the organization."
             }
           },
           {
@@ -106041,10 +107738,12 @@
           },
           {
             "name": "organizationId",
+            "description": "The ID or slug of the organization.",
             "in": "path",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "description": "The ID or slug of the organization."
             }
           },
           {
@@ -106127,10 +107826,12 @@
         "parameters": [
           {
             "name": "organizationId",
+            "description": "The ID or slug of the organization.",
             "in": "path",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "description": "The ID or slug of the organization."
             }
           },
           {
@@ -115203,6 +116904,24 @@
                                   true
                                 ]
                               },
+                              "botIdRoutes": {
+                                "items": {
+                                  "properties": {
+                                    "method": {
+                                      "type": "string"
+                                    },
+                                    "path": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "method",
+                                    "path"
+                                  ],
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
                               "firewallBypassIps": {
                                 "items": {
                                   "type": "string"
@@ -119855,6 +121574,24 @@
                                       false,
                                       true
                                     ]
+                                  },
+                                  "botIdRoutes": {
+                                    "items": {
+                                      "properties": {
+                                        "method": {
+                                          "type": "string"
+                                        },
+                                        "path": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "method",
+                                        "path"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    "type": "array"
                                   },
                                   "firewallBypassIps": {
                                     "items": {
@@ -125615,6 +127352,20 @@
                                     "type": "array",
                                     "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                                   },
+                                  "aiTranscriptsFromSelf": {
+                                    "items": {
+                                      "$ref": "#/components/schemas/ACLAction"
+                                    },
+                                    "type": "array",
+                                    "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                                  },
+                                  "aiTranscriptsFromTeam": {
+                                    "items": {
+                                      "$ref": "#/components/schemas/ACLAction"
+                                    },
+                                    "type": "array",
+                                    "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                                  },
                                   "alertRules": {
                                     "items": {
                                       "$ref": "#/components/schemas/ACLAction"
@@ -127642,6 +129393,17 @@
                                 "type": "object",
                                 "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                               },
+                              "previewDeploymentsDisabled": {
+                                "type": "boolean",
+                                "enum": [
+                                  false,
+                                  true
+                                ]
+                              },
+                              "previewDeploymentSuffix": {
+                                "nullable": true,
+                                "type": "string"
+                              },
                               "productionDeploymentsFastLane": {
                                 "type": "boolean",
                                 "enum": [
@@ -128404,6 +130166,24 @@
                                       true
                                     ]
                                   },
+                                  "botIdRoutes": {
+                                    "items": {
+                                      "properties": {
+                                        "method": {
+                                          "type": "string"
+                                        },
+                                        "path": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "method",
+                                        "path"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    "type": "array"
+                                  },
                                   "firewallBypassIps": {
                                     "items": {
                                       "type": "string"
@@ -128712,6 +130492,9 @@
                                   }
                                 },
                                 "type": "object"
+                              },
+                              "serverlessFunctionRegion": {
+                                "type": "string"
                               },
                               "serverlessFunctionZeroConfigFailover": {
                                 "type": "boolean",
@@ -134437,6 +136220,20 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "aiTranscriptsFromSelf": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "aiTranscriptsFromTeam": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "alertRules": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -136464,6 +138261,17 @@
                       "type": "object",
                       "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                     },
+                    "previewDeploymentsDisabled": {
+                      "type": "boolean",
+                      "enum": [
+                        false,
+                        true
+                      ]
+                    },
+                    "previewDeploymentSuffix": {
+                      "nullable": true,
+                      "type": "string"
+                    },
                     "productionDeploymentsFastLane": {
                       "type": "boolean",
                       "enum": [
@@ -137226,6 +139034,24 @@
                             true
                           ]
                         },
+                        "botIdRoutes": {
+                          "items": {
+                            "properties": {
+                              "method": {
+                                "type": "string"
+                              },
+                              "path": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "method",
+                              "path"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
                         "firewallBypassIps": {
                           "items": {
                             "type": "string"
@@ -137534,6 +139360,9 @@
                         }
                       },
                       "type": "object"
+                    },
+                    "serverlessFunctionRegion": {
+                      "type": "string"
                     },
                     "serverlessFunctionZeroConfigFailover": {
                       "type": "boolean",
@@ -143571,6 +145400,20 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "aiTranscriptsFromSelf": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "aiTranscriptsFromTeam": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "alertRules": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -145598,6 +147441,17 @@
                       "type": "object",
                       "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                     },
+                    "previewDeploymentsDisabled": {
+                      "type": "boolean",
+                      "enum": [
+                        false,
+                        true
+                      ]
+                    },
+                    "previewDeploymentSuffix": {
+                      "nullable": true,
+                      "type": "string"
+                    },
                     "productionDeploymentsFastLane": {
                       "type": "boolean",
                       "enum": [
@@ -146360,6 +148214,24 @@
                             true
                           ]
                         },
+                        "botIdRoutes": {
+                          "items": {
+                            "properties": {
+                              "method": {
+                                "type": "string"
+                              },
+                              "path": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "method",
+                              "path"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
                         "firewallBypassIps": {
                           "items": {
                             "type": "string"
@@ -146668,6 +148540,9 @@
                         }
                       },
                       "type": "object"
+                    },
+                    "serverlessFunctionRegion": {
+                      "type": "string"
                     },
                     "serverlessFunctionZeroConfigFailover": {
                       "type": "boolean",
@@ -151957,6 +153832,20 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "aiTranscriptsFromSelf": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "aiTranscriptsFromTeam": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "alertRules": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -153984,6 +155873,17 @@
                       "type": "object",
                       "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                     },
+                    "previewDeploymentsDisabled": {
+                      "type": "boolean",
+                      "enum": [
+                        false,
+                        true
+                      ]
+                    },
+                    "previewDeploymentSuffix": {
+                      "nullable": true,
+                      "type": "string"
+                    },
                     "productionDeploymentsFastLane": {
                       "type": "boolean",
                       "enum": [
@@ -154746,6 +156646,24 @@
                             true
                           ]
                         },
+                        "botIdRoutes": {
+                          "items": {
+                            "properties": {
+                              "method": {
+                                "type": "string"
+                              },
+                              "path": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "method",
+                              "path"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
                         "firewallBypassIps": {
                           "items": {
                             "type": "string"
@@ -155054,6 +156972,9 @@
                         }
                       },
                       "type": "object"
+                    },
+                    "serverlessFunctionRegion": {
+                      "type": "string"
                     },
                     "serverlessFunctionZeroConfigFailover": {
                       "type": "boolean",
@@ -161713,6 +163634,20 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "aiTranscriptsFromSelf": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "aiTranscriptsFromTeam": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "alertRules": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -163740,6 +165675,17 @@
                       "type": "object",
                       "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                     },
+                    "previewDeploymentsDisabled": {
+                      "type": "boolean",
+                      "enum": [
+                        false,
+                        true
+                      ]
+                    },
+                    "previewDeploymentSuffix": {
+                      "nullable": true,
+                      "type": "string"
+                    },
                     "productionDeploymentsFastLane": {
                       "type": "boolean",
                       "enum": [
@@ -164502,6 +166448,24 @@
                             true
                           ]
                         },
+                        "botIdRoutes": {
+                          "items": {
+                            "properties": {
+                              "method": {
+                                "type": "string"
+                              },
+                              "path": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "method",
+                              "path"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
                         "firewallBypassIps": {
                           "items": {
                             "type": "string"
@@ -164810,6 +166774,9 @@
                         }
                       },
                       "type": "object"
+                    },
+                    "serverlessFunctionRegion": {
+                      "type": "string"
                     },
                     "serverlessFunctionZeroConfigFailover": {
                       "type": "boolean",
@@ -170102,6 +172069,20 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "aiTranscriptsFromSelf": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "aiTranscriptsFromTeam": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "alertRules": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -172129,6 +174110,17 @@
                       "type": "object",
                       "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                     },
+                    "previewDeploymentsDisabled": {
+                      "type": "boolean",
+                      "enum": [
+                        false,
+                        true
+                      ]
+                    },
+                    "previewDeploymentSuffix": {
+                      "nullable": true,
+                      "type": "string"
+                    },
                     "productionDeploymentsFastLane": {
                       "type": "boolean",
                       "enum": [
@@ -172891,6 +174883,24 @@
                             true
                           ]
                         },
+                        "botIdRoutes": {
+                          "items": {
+                            "properties": {
+                              "method": {
+                                "type": "string"
+                              },
+                              "path": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "method",
+                              "path"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
                         "firewallBypassIps": {
                           "items": {
                             "type": "string"
@@ -173199,6 +175209,9 @@
                         }
                       },
                       "type": "object"
+                    },
+                    "serverlessFunctionRegion": {
+                      "type": "string"
                     },
                     "serverlessFunctionZeroConfigFailover": {
                       "type": "boolean",
@@ -186767,6 +188780,15 @@
                   "callbackSecret": {
                     "type": "string",
                     "description": "The secret to use to sign the webhook payload with HMAC-SHA256."
+                  },
+                  "appId": {
+                    "type": "string",
+                    "description": "The ID of the App that initiated the transfer."
+                  },
+                  "clientId": {
+                    "type": "string",
+                    "description": "Legacy alias for \"appId\". When both are provided they must be equal.",
+                    "deprecated": true
                   }
                 }
               }
@@ -191583,6 +193605,20 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "aiTranscriptsFromSelf": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
+                        "aiTranscriptsFromTeam": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "alertRules": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -193610,6 +195646,17 @@
                       "type": "object",
                       "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                     },
+                    "previewDeploymentsDisabled": {
+                      "type": "boolean",
+                      "enum": [
+                        false,
+                        true
+                      ]
+                    },
+                    "previewDeploymentSuffix": {
+                      "nullable": true,
+                      "type": "string"
+                    },
                     "productionDeploymentsFastLane": {
                       "type": "boolean",
                       "enum": [
@@ -194372,6 +196419,24 @@
                             true
                           ]
                         },
+                        "botIdRoutes": {
+                          "items": {
+                            "properties": {
+                              "method": {
+                                "type": "string"
+                              },
+                              "path": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "method",
+                              "path"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
                         "firewallBypassIps": {
                           "items": {
                             "type": "string"
@@ -194680,6 +196745,9 @@
                         }
                       },
                       "type": "object"
+                    },
+                    "serverlessFunctionRegion": {
+                      "type": "string"
                     },
                     "serverlessFunctionZeroConfigFailover": {
                       "type": "boolean",
@@ -199661,7 +201729,7 @@
     },
     "/v2/sandboxes/sessions/{sessionId}/cmd": {
       "get": {
-        "description": "Retrieves a list of all commands that have been executed in a session, including their current status, exit codes, and execution times, ordered from the most recent to the oldest.",
+        "description": "Retrieves up to 50 commands executed in a session, including their status, exit codes, and execution times. Commands are selected in command ID order and the returned commands are sorted by start time, newest first.",
         "operationId": "listSessionCommands",
         "security": [
           {
@@ -205269,6 +207337,38 @@
                             true
                           ]
                         },
+                        "botIdRoutes": {
+                          "items": {
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "method": {
+                                "type": "string",
+                                "enum": [
+                                  "*",
+                                  "DELETE",
+                                  "GET",
+                                  "HEAD",
+                                  "OPTIONS",
+                                  "PATCH",
+                                  "POST",
+                                  "PUT"
+                                ]
+                              },
+                              "path": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "method",
+                              "path"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
                         "changes": {
                           "items": {
                             "type": "object",
@@ -206888,6 +208988,38 @@
                             true
                           ]
                         },
+                        "botIdRoutes": {
+                          "items": {
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "method": {
+                                "type": "string",
+                                "enum": [
+                                  "*",
+                                  "DELETE",
+                                  "GET",
+                                  "HEAD",
+                                  "OPTIONS",
+                                  "PATCH",
+                                  "POST",
+                                  "PUT"
+                                ]
+                              },
+                              "path": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "method",
+                              "path"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
                         "changes": {
                           "items": {
                             "type": "object",
@@ -208506,6 +210638,38 @@
                               false,
                               true
                             ]
+                          },
+                          "botIdRoutes": {
+                            "items": {
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "method": {
+                                  "type": "string",
+                                  "enum": [
+                                    "*",
+                                    "DELETE",
+                                    "GET",
+                                    "HEAD",
+                                    "OPTIONS",
+                                    "PATCH",
+                                    "POST",
+                                    "PUT"
+                                  ]
+                                },
+                                "path": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "method",
+                                "path"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
                           },
                           "changes": {
                             "items": {
@@ -210174,6 +212338,38 @@
                             false,
                             true
                           ]
+                        },
+                        "botIdRoutes": {
+                          "items": {
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "method": {
+                                "type": "string",
+                                "enum": [
+                                  "*",
+                                  "DELETE",
+                                  "GET",
+                                  "HEAD",
+                                  "OPTIONS",
+                                  "PATCH",
+                                  "POST",
+                                  "PUT"
+                                ]
+                              },
+                              "path": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "method",
+                              "path"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
                         },
                         "changes": {
                           "items": {
@@ -214518,6 +216714,117 @@
                     "additionalProperties": false
                   },
                   {
+                    "description": "Add a Bot ID route",
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "pattern": "^/[A-Za-z0-9\\\\-._~!$&'()+,;=:@%/]*(?:\\\\*[A-Za-z0-9\\\\-._~!$&'()+,;=:@%/]*){0,3}$"
+                          },
+                          "method": {
+                            "type": "string",
+                            "enum": [
+                              "*",
+                              "GET",
+                              "HEAD",
+                              "POST",
+                              "PUT",
+                              "PATCH",
+                              "DELETE",
+                              "OPTIONS"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "method"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "description": "Update a Bot ID route",
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "maxLength": 256,
+                            "pattern": "^/[A-Za-z0-9\\\\-._~!$&'()+,;=:@%/]*(?:\\\\*[A-Za-z0-9\\\\-._~!$&'()+,;=:@%/]*){0,3}$"
+                          },
+                          "method": {
+                            "type": "string",
+                            "enum": [
+                              "*",
+                              "GET",
+                              "HEAD",
+                              "POST",
+                              "PUT",
+                              "PATCH",
+                              "DELETE",
+                              "OPTIONS"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "method"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "id",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "description": "Remove a Bot ID route",
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string"
+                      },
+                      "id": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "action",
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
                     "description": "Update log headers configuration",
                     "type": "object",
                     "properties": {
@@ -214584,6 +216891,38 @@
                         false,
                         true
                       ]
+                    },
+                    "botIdRoutes": {
+                      "items": {
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "method": {
+                            "type": "string",
+                            "enum": [
+                              "*",
+                              "DELETE",
+                              "GET",
+                              "HEAD",
+                              "OPTIONS",
+                              "PATCH",
+                              "POST",
+                              "PUT"
+                            ]
+                          },
+                          "path": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "method",
+                          "path"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
                     },
                     "changes": {
                       "items": {
@@ -216357,6 +218696,38 @@
                         false,
                         true
                       ]
+                    },
+                    "botIdRoutes": {
+                      "items": {
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "method": {
+                            "type": "string",
+                            "enum": [
+                              "*",
+                              "DELETE",
+                              "GET",
+                              "HEAD",
+                              "OPTIONS",
+                              "PATCH",
+                              "POST",
+                              "PUT"
+                            ]
+                          },
+                          "path": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "method",
+                          "path"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
                     },
                     "changes": {
                       "items": {
@@ -225062,6 +227433,7 @@
                                 "AiGatewayTranscriptsManager",
                                 "AiGatewayTranscriptsViewer",
                                 "AiGatewayUser",
+                                "AiTranscriptsFromTeamViewer",
                                 "ConnectorManager",
                                 "ConnectorProjectDeveloper",
                                 "CreateProject",
@@ -226362,6 +228734,7 @@
                         "AiGatewayBudgetManager",
                         "AiGatewayTranscriptsManager",
                         "AiGatewayTranscriptsViewer",
+                        "AiTranscriptsFromTeamViewer",
                         "V0Builder",
                         "V0Chatter",
                         "V0Viewer"
@@ -232707,7 +235080,8 @@
                 "gitlab",
                 "bitbucket",
                 "vercel",
-                "cursor-origin"
+                "cursor-origin",
+                "entire"
               ],
               "description": "Repository provider (e.g., \\\"github\\\")."
             }
@@ -241661,6 +244035,7 @@
                           "ai-gateway.auto-reload.limit-reached",
                           "ai-gateway.balance-depleted",
                           "ai-gateway.budget.updated",
+                          "alert.action_triggered",
                           "alerts.triggered",
                           "botid.anomaly",
                           "budget.reached",
@@ -242007,6 +244382,7 @@
                         "function.archival-required",
                         "function.removal-required",
                         "alerts.triggered",
+                        "alert.action_triggered",
                         "integration-configuration.permission-upgraded",
                         "integration-configuration.removed",
                         "integration-configuration.scope-change-confirmed",
@@ -242222,6 +244598,7 @@
                                 "ai-gateway.auto-reload.limit-reached",
                                 "ai-gateway.balance-depleted",
                                 "ai-gateway.budget.updated",
+                                "alert.action_triggered",
                                 "alerts.triggered",
                                 "botid.anomaly",
                                 "budget.reached",
@@ -242591,6 +244968,7 @@
                                 "ai-gateway.auto-reload.limit-reached",
                                 "ai-gateway.balance-depleted",
                                 "ai-gateway.budget.updated",
+                                "alert.action_triggered",
                                 "alerts.triggered",
                                 "botid.anomaly",
                                 "budget.reached",
@@ -242924,6 +245302,7 @@
                           "ai-gateway.auto-reload.limit-reached",
                           "ai-gateway.balance-depleted",
                           "ai-gateway.budget.updated",
+                          "alert.action_triggered",
                           "alerts.triggered",
                           "botid.anomaly",
                           "budget.reached",
@@ -267622,6 +270001,7 @@
                                   "AiGatewayTranscriptsManager",
                                   "AiGatewayTranscriptsViewer",
                                   "AiGatewayUser",
+                                  "AiTranscriptsFromTeamViewer",
                                   "ConnectorManager",
                                   "ConnectorProjectDeveloper",
                                   "CreateProject",
@@ -267705,6 +270085,7 @@
                                   "AiGatewayTranscriptsManager",
                                   "AiGatewayTranscriptsViewer",
                                   "AiGatewayUser",
+                                  "AiTranscriptsFromTeamViewer",
                                   "ConnectorManager",
                                   "ConnectorProjectDeveloper",
                                   "CreateProject",
@@ -269250,6 +271631,36 @@
                     ],
                     "type": "object"
                   },
+                  "changes": {
+                    "properties": {
+                      "addedRestrictions": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "descriptionChanged": {
+                        "type": "boolean",
+                        "enum": [
+                          false,
+                          true
+                        ]
+                      },
+                      "removedRestrictions": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "updatedRestrictions": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "type": "object"
+                  },
                   "parentAccessPolicy": {
                     "nullable": true,
                     "properties": {
@@ -269327,8 +271738,7 @@
                       }
                     },
                     "required": [
-                      "id",
-                      "name"
+                      "id"
                     ],
                     "type": "object"
                   },
@@ -269340,6 +271750,7 @@
                       "kind": {
                         "type": "string",
                         "enum": [
+                          "api-key",
                           "iam-access-group",
                           "project",
                           "team",
@@ -269366,6 +271777,21 @@
               },
               {
                 "properties": {
+                  "accessPolicy": {
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "type": "object",
+                    "description": "Access policy bound to the key at creation."
+                  },
                   "apiKey": {
                     "properties": {
                       "id": {
@@ -272456,6 +274882,44 @@
               },
               {
                 "properties": {
+                  "apiKey": {
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "purpose": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "purpose"
+                    ],
+                    "type": "object"
+                  },
+                  "changedFields": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "previousName": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "apiKey",
+                  "changedFields"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "appId": {
                     "type": "string"
                   },
@@ -272538,6 +275002,7 @@
                         "read:kms",
                         "read:messageboard",
                         "read:monitoring",
+                        "read:own-ai-transcripts",
                         "read:page-integrity",
                         "read:project",
                         "read:project-env-vars-non-production",
@@ -272684,6 +275149,7 @@
                         "read:kms",
                         "read:messageboard",
                         "read:monitoring",
+                        "read:own-ai-transcripts",
                         "read:page-integrity",
                         "read:project",
                         "read:project-env-vars-non-production",
@@ -272809,6 +275275,7 @@
                             "read:kms",
                             "read:messageboard",
                             "read:monitoring",
+                            "read:own-ai-transcripts",
                             "read:page-integrity",
                             "read:project",
                             "read:project-env-vars-non-production",
@@ -272964,6 +275431,7 @@
                             "read:kms",
                             "read:messageboard",
                             "read:monitoring",
+                            "read:own-ai-transcripts",
                             "read:page-integrity",
                             "read:project",
                             "read:project-env-vars-non-production",
@@ -273135,6 +275603,7 @@
                         "read:kms",
                         "read:messageboard",
                         "read:monitoring",
+                        "read:own-ai-transcripts",
                         "read:page-integrity",
                         "read:project",
                         "read:project-env-vars-non-production",
@@ -276153,6 +278622,7 @@
                         "AiGatewayTranscriptsManager",
                         "AiGatewayTranscriptsViewer",
                         "AiGatewayUser",
+                        "AiTranscriptsFromTeamViewer",
                         "ConnectorManager",
                         "ConnectorProjectDeveloper",
                         "CreateProject",
@@ -276203,6 +278673,7 @@
                         "AiGatewayTranscriptsManager",
                         "AiGatewayTranscriptsViewer",
                         "AiGatewayUser",
+                        "AiTranscriptsFromTeamViewer",
                         "ConnectorManager",
                         "ConnectorProjectDeveloper",
                         "CreateProject",
@@ -280378,6 +282849,44 @@
                 "properties": {
                   "next": {
                     "properties": {
+                      "repositoryScope": {
+                        "type": "string",
+                        "enum": [
+                          "all",
+                          "none",
+                          "selected"
+                        ]
+                      }
+                    },
+                    "type": "object",
+                    "description": "Mirrors the `code-review` setting value in `@api/api-settings`."
+                  },
+                  "previous": {
+                    "properties": {
+                      "repositoryScope": {
+                        "type": "string",
+                        "enum": [
+                          "all",
+                          "none",
+                          "selected"
+                        ]
+                      }
+                    },
+                    "type": "object",
+                    "description": "Mirrors the `code-review` setting value in `@api/api-settings`."
+                  }
+                },
+                "required": [
+                  "next",
+                  "previous"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "next": {
+                    "properties": {
                       "enabled": {
                         "type": "boolean",
                         "enum": [
@@ -282375,6 +284884,7 @@
               "ai-agent-usage-billing-consent",
               "ai-alert-investigation",
               "ai-code-review",
+              "ai-code-review-scope",
               "ai-gateway-access-policy-created",
               "ai-gateway-access-policy-deleted",
               "ai-gateway-access-policy-member-added",
@@ -282474,6 +284984,7 @@
               "alias-user-scoped-access-requested",
               "alias-user-scoped-access-revoked",
               "aliases-assigned",
+              "api-key-updated",
               "attack-mode-disabled",
               "attack-mode-enabled",
               "audit-log-export-downloaded",
@@ -283508,6 +286019,7 @@
               "ai-agent-usage-billing-consent",
               "ai-alert-investigation",
               "ai-code-review",
+              "ai-code-review-scope",
               "ai-gateway-access-policy-created",
               "ai-gateway-access-policy-deleted",
               "ai-gateway-access-policy-member-added",
@@ -283607,6 +286119,7 @@
               "alias-user-scoped-access-requested",
               "alias-user-scoped-access-revoked",
               "aliases-assigned",
+              "api-key-updated",
               "attack-mode-disabled",
               "attack-mode-enabled",
               "audit-log-export-downloaded",
@@ -284399,6 +286912,7 @@
                 "ai-agent-usage-billing-consent",
                 "ai-alert-investigation",
                 "ai-code-review",
+                "ai-code-review-scope",
                 "ai-gateway-access-policy-created",
                 "ai-gateway-access-policy-deleted",
                 "ai-gateway-access-policy-member-added",
@@ -284498,6 +287012,7 @@
                 "alias-user-scoped-access-requested",
                 "alias-user-scoped-access-revoked",
                 "aliases-assigned",
+                "api-key-updated",
                 "attack-mode-disabled",
                 "attack-mode-enabled",
                 "audit-log-export-downloaded",
@@ -288040,6 +290555,7 @@
                 "AiGatewayTranscriptsManager",
                 "AiGatewayTranscriptsViewer",
                 "AiGatewayUser",
+                "AiTranscriptsFromTeamViewer",
                 "ConnectorManager",
                 "ConnectorProjectDeveloper",
                 "CreateProject",
@@ -288353,6 +290869,7 @@
                     "AiGatewayTranscriptsManager",
                     "AiGatewayTranscriptsViewer",
                     "AiGatewayUser",
+                    "AiTranscriptsFromTeamViewer",
                     "ConnectorManager",
                     "ConnectorProjectDeveloper",
                     "CreateProject",
@@ -288931,6 +291448,7 @@
                     "AiGatewayTranscriptsManager",
                     "AiGatewayTranscriptsViewer",
                     "AiGatewayUser",
+                    "AiTranscriptsFromTeamViewer",
                     "ConnectorManager",
                     "ConnectorProjectDeveloper",
                     "CreateProject",
@@ -289263,6 +291781,7 @@
                               "AiGatewayTranscriptsManager",
                               "AiGatewayTranscriptsViewer",
                               "AiGatewayUser",
+                              "AiTranscriptsFromTeamViewer",
                               "ConnectorManager",
                               "ConnectorProjectDeveloper",
                               "CreateProject",
@@ -289644,6 +292163,7 @@
                     "AiGatewayTranscriptsManager",
                     "AiGatewayTranscriptsViewer",
                     "AiGatewayUser",
+                    "AiTranscriptsFromTeamViewer",
                     "ConnectorManager",
                     "ConnectorProjectDeveloper",
                     "CreateProject",

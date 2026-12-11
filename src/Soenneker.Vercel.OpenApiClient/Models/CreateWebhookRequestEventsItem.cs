@@ -160,6 +160,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         AlertsTriggered,
         #pragma warning restore CS1591
+        [EnumMember(Value = "alert.action_triggered")]
+        #pragma warning disable CS1591
+        AlertActionTriggered,
+        #pragma warning restore CS1591
         [EnumMember(Value = "integration-configuration.permission-upgraded")]
         #pragma warning disable CS1591
         IntegrationConfigurationPermissionUpgraded,
