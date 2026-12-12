@@ -47,6 +47,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("projectsMetadata") is { } nullNodeProjectsMetadata && nullNodeProjectsMetadata.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectsMetadata = null;
             if (parseNode.GetChildNode("protocolSettings") is null) { _explicitNullValueProtocolSettings = default!; _explicitNullProperties?.Remove("protocolSettings"); }
             else if (parseNode.GetChildNode("protocolSettings") is { } nullNodeProtocolSettings && nullNodeProtocolSettings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProtocolSettings = null;
+            if (parseNode.GetChildNode("resourceTokenMetadata") is null) { _explicitNullValueResourceTokenMetadata = default!; _explicitNullProperties?.Remove("resourceTokenMetadata"); }
+            else if (parseNode.GetChildNode("resourceTokenMetadata") is { } nullNodeResourceTokenMetadata && nullNodeResourceTokenMetadata.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResourceTokenMetadata = null;
             if (parseNode.GetChildNode("secretRotationCompletedAt") is null) { _explicitNullValueSecretRotationCompletedAt = default!; _explicitNullProperties?.Remove("secretRotationCompletedAt"); }
             else if (parseNode.GetChildNode("secretRotationCompletedAt") is { } nullNodeSecretRotationCompletedAt && nullNodeSecretRotationCompletedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SecretRotationCompletedAt = null;
             if (parseNode.GetChildNode("secretRotationRequestedAt") is null) { _explicitNullValueSecretRotationRequestedAt = default!; _explicitNullProperties?.Remove("secretRotationRequestedAt"); }
@@ -214,6 +216,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreProtocolSettings ProtocolSettings { get => _explicitNullValueProtocolSettings; set { _explicitNullValueProtocolSettings = value; AdditionalData?.Remove("protocolSettings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("protocolSettings"); else _explicitNullProperties?.Remove("protocolSettings"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreProtocolSettings _explicitNullValueProtocolSettings = default!;
 #endif
+        /// <summary>Metadata about the OIDC resource tokens Vercel can mint for this resource.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreResourceTokenMetadata? ResourceTokenMetadata { get => _explicitNullValueResourceTokenMetadata; set { _explicitNullValueResourceTokenMetadata = value; AdditionalData?.Remove("resourceTokenMetadata"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resourceTokenMetadata"); else _explicitNullProperties?.Remove("resourceTokenMetadata"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreResourceTokenMetadata? _explicitNullValueResourceTokenMetadata = default!;
+#nullable restore
+#else
+        public global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreResourceTokenMetadata ResourceTokenMetadata { get => _explicitNullValueResourceTokenMetadata; set { _explicitNullValueResourceTokenMetadata = value; AdditionalData?.Remove("resourceTokenMetadata"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resourceTokenMetadata"); else _explicitNullProperties?.Remove("resourceTokenMetadata"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreResourceTokenMetadata _explicitNullValueResourceTokenMetadata = default!;
+#endif
         /// <summary>The timestamp when secret rotation was completed.</summary>
         public double? SecretRotationCompletedAt { get => _explicitNullValueSecretRotationCompletedAt; set { _explicitNullValueSecretRotationCompletedAt = value; AdditionalData?.Remove("secretRotationCompletedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("secretRotationCompletedAt"); else _explicitNullProperties?.Remove("secretRotationCompletedAt"); } }
         private double? _explicitNullValueSecretRotationCompletedAt = default!;
@@ -304,7 +316,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(25)
+            return new Dictionary<string, Action<IParseNode>>(26)
             {
                 { "billingPlan", n => { BillingPlan = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreBillingPlan>(global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreBillingPlan.CreateFromDiscriminatorValue); } },
                 { "capabilities", n => { Capabilities = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreCapabilities>(global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreCapabilities.CreateFromDiscriminatorValue); } },
@@ -321,6 +333,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "projectFilter", n => { ProjectFilter = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreProjectFilter>(global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreProjectFilter.CreateFromDiscriminatorValue); } },
                 { "projectsMetadata", n => { ProjectsMetadata = n.GetCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreProjectsMetadataItem>(global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreProjectsMetadataItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "protocolSettings", n => { ProtocolSettings = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreProtocolSettings>(global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreProtocolSettings.CreateFromDiscriminatorValue); } },
+                { "resourceTokenMetadata", n => { ResourceTokenMetadata = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreResourceTokenMetadata>(global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreResourceTokenMetadata.CreateFromDiscriminatorValue); } },
                 { "secretRotationCompletedAt", n => { SecretRotationCompletedAt = n.GetDoubleValue(); } },
                 { "secretRotationRequestedAt", n => { SecretRotationRequestedAt = n.GetDoubleValue(); } },
                 { "secretRotationRequestedBy", n => { SecretRotationRequestedBy = n.GetStringValue(); } },
@@ -355,6 +368,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreProjectFilter>("projectFilter", ProjectFilter);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreProjectsMetadataItem>("projectsMetadata", ProjectsMetadata);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreProtocolSettings>("protocolSettings", ProtocolSettings);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateIntegrationStoreDirect200ResponseStoreResourceTokenMetadata>("resourceTokenMetadata", ResourceTokenMetadata);
             writer.WriteDoubleValue("secretRotationCompletedAt", SecretRotationCompletedAt);
             writer.WriteDoubleValue("secretRotationRequestedAt", SecretRotationRequestedAt);
             writer.WriteStringValue("secretRotationRequestedBy", SecretRotationRequestedBy);

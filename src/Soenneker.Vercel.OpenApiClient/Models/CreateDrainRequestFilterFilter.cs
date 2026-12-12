@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CreateDrainRequestFilterFilterOneOf1"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CreateDrainRequestFilterFilterOneOf2"/>
+    /// Composed type wrapper for classes <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CreateDrainRequestFilterFilterOneOf1"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CreateDrainRequestFilterFilterOneOf2"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CreateDrainRequestFilterFilterOneOf3"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CreateDrainRequestFilterFilter : IComposedTypeWrapper, IParsable
@@ -34,6 +34,14 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 #else
         public global::Soenneker.Vercel.OpenApiClient.Models.CreateDrainRequestFilterFilterOneOf2 CreateDrainRequestFilterFilterOneOf2 { get; set; }
 #endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CreateDrainRequestFilterFilterOneOf3"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Vercel.OpenApiClient.Models.CreateDrainRequestFilterFilterOneOf3? CreateDrainRequestFilterFilterOneOf3 { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Vercel.OpenApiClient.Models.CreateDrainRequestFilterFilterOneOf3 CreateDrainRequestFilterFilterOneOf3 { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -52,18 +60,25 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             {
                 
             }
+            else if("CreateDrainRequestFilterFilterOneOf3".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema11225(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema11256(unionPayload) } : null;
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema11240(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema11271(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema11275(unionPayload) } : null;
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
             bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
+            bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
             int matchingUnionBranches = 0;
             if (matchesUnionBranch0 != false) matchingUnionBranches++;
             if (matchesUnionBranch1 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.CreateDrainRequestFilterFilterOneOf1 == null && result.CreateDrainRequestFilterFilterOneOf2 == null;
+            if (matchesUnionBranch2 != false) matchingUnionBranches++;
+            bool noSelectedUnionBranch = result.CreateDrainRequestFilterFilterOneOf1 == null && result.CreateDrainRequestFilterFilterOneOf2 == null && result.CreateDrainRequestFilterFilterOneOf3 == null;
             if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.CreateDrainRequestFilterFilterOneOf1 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.CreateDrainRequestFilterFilterOneOf1(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.CreateDrainRequestFilterFilterOneOf2 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.CreateDrainRequestFilterFilterOneOf2(), parseNode);
-            if (result.CreateDrainRequestFilterFilterOneOf1 == null && result.CreateDrainRequestFilterFilterOneOf2 == null) result.UnrecognizedValue = unionPayload;
+            if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.CreateDrainRequestFilterFilterOneOf3 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.CreateDrainRequestFilterFilterOneOf3(), parseNode);
+            if (result.CreateDrainRequestFilterFilterOneOf1 == null && result.CreateDrainRequestFilterFilterOneOf2 == null && result.CreateDrainRequestFilterFilterOneOf3 == null) result.UnrecognizedValue = unionPayload;
 return result;
         }
         /// <summary>
@@ -82,6 +97,10 @@ return result;
             {
                 return CreateDrainRequestFilterFilterOneOf2.GetFieldDeserializers();
             }
+            else if(CreateDrainRequestFilterFilterOneOf3 != null)
+            {
+                return CreateDrainRequestFilterFilterOneOf3.GetFieldDeserializers();
+            }
             return new Dictionary<string, Action<IParseNode>>();
         }
         /// <summary>
@@ -91,12 +110,14 @@ return result;
         public virtual void Serialize(ISerializationWriter writer)
         {
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (CreateDrainRequestFilterFilterOneOf1 == null && CreateDrainRequestFilterFilterOneOf2 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            if (CreateDrainRequestFilterFilterOneOf1 == null && CreateDrainRequestFilterFilterOneOf2 == null && CreateDrainRequestFilterFilterOneOf3 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
             int selectedUnionBranches = 0;
             if (CreateDrainRequestFilterFilterOneOf1 != null) selectedUnionBranches++;
             if (CreateDrainRequestFilterFilterOneOf2 != null) selectedUnionBranches++;
+            if (CreateDrainRequestFilterFilterOneOf3 != null) selectedUnionBranches++;
             if (CreateDrainRequestFilterFilterOneOf1 != null && selectedUnionBranches == 1) { if (CreateDrainRequestFilterFilterOneOf1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, CreateDrainRequestFilterFilterOneOf1); return; }
             if (CreateDrainRequestFilterFilterOneOf2 != null && selectedUnionBranches == 1) { if (CreateDrainRequestFilterFilterOneOf2 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, CreateDrainRequestFilterFilterOneOf2); return; }
+            if (CreateDrainRequestFilterFilterOneOf3 != null && selectedUnionBranches == 1) { if (CreateDrainRequestFilterFilterOneOf3 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, CreateDrainRequestFilterFilterOneOf3); return; }
 
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             if(CreateDrainRequestFilterFilterOneOf1 != null)
@@ -108,6 +129,11 @@ return result;
             {
                 if (CreateDrainRequestFilterFilterOneOf2 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
                 writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrainRequestFilterFilterOneOf2>(null, CreateDrainRequestFilterFilterOneOf2);
+            }
+            else if(CreateDrainRequestFilterFilterOneOf3 != null)
+            {
+                if (CreateDrainRequestFilterFilterOneOf3 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrainRequestFilterFilterOneOf3>(null, CreateDrainRequestFilterFilterOneOf3);
             }
         }
     }

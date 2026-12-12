@@ -88,7 +88,7 @@ namespace Soenneker.Vercel.OpenApiClient.AiGateway.ByokCredentials.List
             /// <summary>Not supported. Credential values are never returned.</summary>
             [QueryParameter("decrypt")]
             public global::Soenneker.Vercel.OpenApiClient.Models.ListAiGatewayByokCredentialsDecryptParameter? Decrypt { get; set; }
-            /// <summary>Whether to include soft-deleted credentials</summary>
+            /// <summary>Whether to include soft-deleted credentials. Only those on the first page of the read are returned, so the set can be partial.</summary>
             [QueryParameter("includeDeleted")]
             public global::Soenneker.Vercel.OpenApiClient.Models.ListAiGatewayByokCredentialsIncludeDeletedParameter? IncludeDeleted { get; set; }
             /// <summary>Whether to include model mappings for each credential in the response</summary>

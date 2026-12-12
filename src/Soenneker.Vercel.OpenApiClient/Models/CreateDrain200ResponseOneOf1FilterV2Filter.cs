@@ -52,6 +52,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             return mappingValue switch
             {
                 "basic" => new global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1FilterV2FilterOneOf1Variant(),
+                "kql" => new global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1FilterV2FilterOneOf3Variant(),
                 "odata" => new global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1FilterV2FilterOneOf2Variant(),
                 _ => new global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1FilterV2Filter(),
             };

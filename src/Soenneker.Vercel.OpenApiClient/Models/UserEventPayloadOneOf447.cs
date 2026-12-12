@@ -18,6 +18,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("activatedFromPending") is null) { _explicitNullValueActivatedFromPending = default!; _explicitNullProperties?.Remove("activatedFromPending"); }
+            else if (parseNode.GetChildNode("activatedFromPending") is { } nullNodeActivatedFromPending && nullNodeActivatedFromPending.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ActivatedFromPending = null;
             if (parseNode.GetChildNode("attributeMappingChanged") is null) { _explicitNullValueAttributeMappingChanged = default!; _explicitNullProperties?.Remove("attributeMappingChanged"); }
             else if (parseNode.GetChildNode("attributeMappingChanged") is { } nullNodeAttributeMappingChanged && nullNodeAttributeMappingChanged.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AttributeMappingChanged = null;
             if (parseNode.GetChildNode("attributeMappingOnly") is null) { _explicitNullValueAttributeMappingOnly = default!; _explicitNullProperties?.Remove("attributeMappingOnly"); }
@@ -26,16 +28,23 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("certificateFingerprints") is { } nullNodeCertificateFingerprints && nullNodeCertificateFingerprints.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CertificateFingerprints = null;
             if (parseNode.GetChildNode("connectionId") is null) { _explicitNullValueConnectionId = default!; _explicitNullProperties?.Remove("connectionId"); }
             else if (parseNode.GetChildNode("connectionId") is { } nullNodeConnectionId && nullNodeConnectionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConnectionId = null;
-            if (parseNode.GetChildNode("liveCertificateFingerprints") is null) { _explicitNullValueLiveCertificateFingerprints = default!; _explicitNullProperties?.Remove("liveCertificateFingerprints"); }
-            else if (parseNode.GetChildNode("liveCertificateFingerprints") is { } nullNodeLiveCertificateFingerprints && nullNodeLiveCertificateFingerprints.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LiveCertificateFingerprints = null;
+            if (parseNode.GetChildNode("created") is null) { _explicitNullValueCreated = default!; _explicitNullProperties?.Remove("created"); }
+            else if (parseNode.GetChildNode("created") is { } nullNodeCreated && nullNodeCreated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Created = null;
+            if (parseNode.GetChildNode("previousCertificateFingerprints") is null) { _explicitNullValuePreviousCertificateFingerprints = default!; _explicitNullProperties?.Remove("previousCertificateFingerprints"); }
+            else if (parseNode.GetChildNode("previousCertificateFingerprints") is { } nullNodePreviousCertificateFingerprints && nullNodePreviousCertificateFingerprints.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousCertificateFingerprints = null;
+            if (parseNode.GetChildNode("rebind") is null) { _explicitNullValueRebind = default!; _explicitNullProperties?.Remove("rebind"); }
+            else if (parseNode.GetChildNode("rebind") is { } nullNodeRebind && nullNodeRebind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Rebind = null;
         }
 
+        /// <summary>The details went live from ones saved earlier and tested.</summary>
+        public bool? ActivatedFromPending { get => _explicitNullValueActivatedFromPending; set { _explicitNullValueActivatedFromPending = value; AdditionalData?.Remove("activatedFromPending"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("activatedFromPending"); else _explicitNullProperties?.Remove("activatedFromPending"); } }
+        private bool? _explicitNullValueActivatedFromPending = default!;
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The attributeMappingChanged property</summary>
         public bool? AttributeMappingChanged { get => _explicitNullValueAttributeMappingChanged; set { _explicitNullValueAttributeMappingChanged = value; AdditionalData?.Remove("attributeMappingChanged"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attributeMappingChanged"); else _explicitNullProperties?.Remove("attributeMappingChanged"); } }
         private bool? _explicitNullValueAttributeMappingChanged = default!;
-        /// <summary>The attributeMappingOnly property</summary>
+        /// <summary>Only the attribute mapping changed; the IdP and its URLs are kept.</summary>
         public bool? AttributeMappingOnly { get => _explicitNullValueAttributeMappingOnly; set { _explicitNullValueAttributeMappingOnly = value; AdditionalData?.Remove("attributeMappingOnly"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attributeMappingOnly"); else _explicitNullProperties?.Remove("attributeMappingOnly"); } }
         private bool? _explicitNullValueAttributeMappingOnly = default!;
         /// <summary>The certificateFingerprints property</summary>
@@ -58,16 +67,22 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public string ConnectionId { get => _explicitNullValueConnectionId; set { _explicitNullValueConnectionId = value; AdditionalData?.Remove("connectionId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connectionId"); else _explicitNullProperties?.Remove("connectionId"); } }
         private string _explicitNullValueConnectionId = default!;
 #endif
-        /// <summary>The liveCertificateFingerprints property</summary>
+        /// <summary>The created property</summary>
+        public bool? Created { get => _explicitNullValueCreated; set { _explicitNullValueCreated = value; AdditionalData?.Remove("created"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("created"); else _explicitNullProperties?.Remove("created"); } }
+        private bool? _explicitNullValueCreated = default!;
+        /// <summary>The previousCertificateFingerprints property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<string>? LiveCertificateFingerprints { get => _explicitNullValueLiveCertificateFingerprints; set { _explicitNullValueLiveCertificateFingerprints = value; AdditionalData?.Remove("liveCertificateFingerprints"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("liveCertificateFingerprints"); else _explicitNullProperties?.Remove("liveCertificateFingerprints"); } }
-        private List<string>? _explicitNullValueLiveCertificateFingerprints = default!;
+        public List<string>? PreviousCertificateFingerprints { get => _explicitNullValuePreviousCertificateFingerprints; set { _explicitNullValuePreviousCertificateFingerprints = value; AdditionalData?.Remove("previousCertificateFingerprints"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previousCertificateFingerprints"); else _explicitNullProperties?.Remove("previousCertificateFingerprints"); } }
+        private List<string>? _explicitNullValuePreviousCertificateFingerprints = default!;
 #nullable restore
 #else
-        public List<string> LiveCertificateFingerprints { get => _explicitNullValueLiveCertificateFingerprints; set { _explicitNullValueLiveCertificateFingerprints = value; AdditionalData?.Remove("liveCertificateFingerprints"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("liveCertificateFingerprints"); else _explicitNullProperties?.Remove("liveCertificateFingerprints"); } }
-        private List<string> _explicitNullValueLiveCertificateFingerprints = default!;
+        public List<string> PreviousCertificateFingerprints { get => _explicitNullValuePreviousCertificateFingerprints; set { _explicitNullValuePreviousCertificateFingerprints = value; AdditionalData?.Remove("previousCertificateFingerprints"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previousCertificateFingerprints"); else _explicitNullProperties?.Remove("previousCertificateFingerprints"); } }
+        private List<string> _explicitNullValuePreviousCertificateFingerprints = default!;
 #endif
+        /// <summary>The IdP or the user id rule changed, so members re-bind by email once.</summary>
+        public bool? Rebind { get => _explicitNullValueRebind; set { _explicitNullValueRebind = value; AdditionalData?.Remove("rebind"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rebind"); else _explicitNullProperties?.Remove("rebind"); } }
+        private bool? _explicitNullValueRebind = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf447"/> and sets the default values.
         /// </summary>
@@ -91,13 +106,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
+                { "activatedFromPending", n => { ActivatedFromPending = n.GetBoolValue(); } },
                 { "attributeMappingChanged", n => { AttributeMappingChanged = n.GetBoolValue(); } },
                 { "attributeMappingOnly", n => { AttributeMappingOnly = n.GetBoolValue(); } },
                 { "certificateFingerprints", n => { CertificateFingerprints = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "connectionId", n => { ConnectionId = n.GetStringValue(); } },
-                { "liveCertificateFingerprints", n => { LiveCertificateFingerprints = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "created", n => { Created = n.GetBoolValue(); } },
+                { "previousCertificateFingerprints", n => { PreviousCertificateFingerprints = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "rebind", n => { Rebind = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -107,11 +125,14 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("activatedFromPending", ActivatedFromPending);
             writer.WriteBoolValue("attributeMappingChanged", AttributeMappingChanged);
             writer.WriteBoolValue("attributeMappingOnly", AttributeMappingOnly);
             writer.WriteCollectionOfPrimitiveValues<string>("certificateFingerprints", CertificateFingerprints);
             writer.WriteStringValue("connectionId", ConnectionId);
-            writer.WriteCollectionOfPrimitiveValues<string>("liveCertificateFingerprints", LiveCertificateFingerprints);
+            writer.WriteBoolValue("created", Created);
+            writer.WriteCollectionOfPrimitiveValues<string>("previousCertificateFingerprints", PreviousCertificateFingerprints);
+            writer.WriteBoolValue("rebind", Rebind);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

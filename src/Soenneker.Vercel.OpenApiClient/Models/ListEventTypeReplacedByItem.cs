@@ -231,6 +231,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         AiGatewayHipaaComplianceToggled,
         #pragma warning restore CS1591
+        [EnumMember(Value = "ai-gateway-inference-hooks-consent-given")]
+        #pragma warning disable CS1591
+        AiGatewayInferenceHooksConsentGiven,
+        #pragma warning restore CS1591
         [EnumMember(Value = "ai-gateway-inference-hooks-endpoint-updated")]
         #pragma warning disable CS1591
         AiGatewayInferenceHooksEndpointUpdated,
@@ -902,6 +906,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "disconnect-bitbucket-app")]
         #pragma warning disable CS1591
         DisconnectBitbucketApp,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "disconnect-entire")]
+        #pragma warning disable CS1591
+        DisconnectEntire,
         #pragma warning restore CS1591
         [EnumMember(Value = "disconnect-github")]
         #pragma warning disable CS1591

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
-    /// <summary>Whether to include soft-deleted credentials</summary>
+    /// <summary>Whether to include soft-deleted credentials. Only those on the first page of the read are returned, so the set can be partial.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ListAiGatewayByokCredentialsIncludeDeletedParameter
     {
