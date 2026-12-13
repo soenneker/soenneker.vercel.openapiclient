@@ -274521,6 +274521,7 @@
         "enum": [
           "high",
           "low",
+          "max",
           "medium",
           "minimal",
           "none",
@@ -274538,6 +274539,10 @@
             {
               "value": "low",
               "name": "Low"
+            },
+            {
+              "value": "max",
+              "name": "Max"
             },
             {
               "value": "medium",
