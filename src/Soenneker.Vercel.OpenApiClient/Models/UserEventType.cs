@@ -467,6 +467,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         AlertInvestigationProjectAllowlistUpdated,
         #pragma warning restore CS1591
+        [EnumMember(Value = "alert-investigation-severity-scope-updated")]
+        #pragma warning disable CS1591
+        AlertInvestigationSeverityScopeUpdated,
+        #pragma warning restore CS1591
         [EnumMember(Value = "alert-resolved")]
         #pragma warning disable CS1591
         AlertResolved,

@@ -53590,6 +53590,9 @@
           },
           {
             "$ref": "#/components/schemas/UserEventPayloadOneOf586"
+          },
+          {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf587"
           }
         ]
       },
@@ -66512,6 +66515,22 @@
       },
       "UserEventPayloadOneOf539": {
         "required": [
+          "isDefault",
+          "minimumSeverity"
+        ],
+        "type": "object",
+        "properties": {
+          "isDefault": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf539IsDefault"
+          },
+          "minimumSeverity": {
+            "type": "string"
+          }
+        },
+        "description": "The payload of the event, if requested."
+      },
+      "UserEventPayloadOneOf540": {
+        "required": [
           "nextProjectCount",
           "previousProjectCount"
         ],
@@ -66528,7 +66547,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf540": {
+      "UserEventPayloadOneOf541": {
         "required": [
           "customAlertTitle"
         ],
@@ -66540,7 +66559,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf541": {
+      "UserEventPayloadOneOf542": {
         "required": [
           "alertType",
           "detectionCount",
@@ -66568,35 +66587,8 @@
           "detections": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf541DetectionsItem"
+              "$ref": "#/components/schemas/UserEventPayloadOneOf542DetectionsItem"
             }
-          }
-        },
-        "description": "The payload of the event, if requested."
-      },
-      "UserEventPayloadOneOf542": {
-        "required": [
-          "alertType",
-          "destinations",
-          "groupId",
-          "projectId"
-        ],
-        "type": "object",
-        "properties": {
-          "alertType": {
-            "type": "string"
-          },
-          "groupId": {
-            "type": "string"
-          },
-          "projectId": {
-            "type": "string"
-          },
-          "severity": {
-            "type": "string"
-          },
-          "destinations": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf542Destinations"
           }
         },
         "description": "The payload of the event, if requested."
@@ -66624,6 +66616,33 @@
           },
           "destinations": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf543Destinations"
+          }
+        },
+        "description": "The payload of the event, if requested."
+      },
+      "UserEventPayloadOneOf544": {
+        "required": [
+          "alertType",
+          "destinations",
+          "groupId",
+          "projectId"
+        ],
+        "type": "object",
+        "properties": {
+          "alertType": {
+            "type": "string"
+          },
+          "groupId": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string"
+          },
+          "destinations": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf544Destinations"
           },
           "title": {
             "type": "string"
@@ -66631,7 +66650,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf544": {
+      "UserEventPayloadOneOf545": {
         "required": [
           "alertId",
           "alertType",
@@ -66669,7 +66688,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf545": {
+      "UserEventPayloadOneOf546": {
         "required": [
           "driveName",
           "projectId",
@@ -66693,7 +66712,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf546": {
+      "UserEventPayloadOneOf547": {
         "required": [
           "driveName",
           "projectId",
@@ -66725,7 +66744,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf547": {
+      "UserEventPayloadOneOf548": {
         "required": [
           "projectId",
           "sandboxId"
@@ -66741,7 +66760,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf548": {
+      "UserEventPayloadOneOf549": {
         "required": [
           "expiryNotificationLeadTime",
           "projectId",
@@ -66765,7 +66784,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf549": {
+      "UserEventPayloadOneOf550": {
         "required": [
           "processes",
           "projectId",
@@ -66774,7 +66793,7 @@
         "type": "object",
         "properties": {
           "processes": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf549Processes"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf550Processes"
           },
           "projectId": {
             "type": "string"
@@ -66785,7 +66804,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf550": {
+      "UserEventPayloadOneOf551": {
         "required": [
           "email",
           "name",
@@ -66809,7 +66828,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf551": {
+      "UserEventPayloadOneOf552": {
         "required": [
           "projectId",
           "projectName",
@@ -66836,7 +66855,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf552": {
+      "UserEventPayloadOneOf553": {
         "required": [
           "projectId",
           "projectName",
@@ -66856,7 +66875,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf553": {
+      "UserEventPayloadOneOf554": {
         "required": [
           "digest",
           "projectId",
@@ -66884,7 +66903,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf554": {
+      "UserEventPayloadOneOf555": {
         "required": [
           "projectId",
           "projectName",
@@ -66908,7 +66927,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf555": {
+      "UserEventPayloadOneOf556": {
         "required": [
           "projectId",
           "projectName",
@@ -66936,7 +66955,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf556": {
+      "UserEventPayloadOneOf557": {
         "required": [
           "projectId",
           "projectName",
@@ -66960,7 +66979,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf557": {
+      "UserEventPayloadOneOf558": {
         "required": [
           "projectId",
           "projectName",
@@ -66976,7 +66995,7 @@
             "type": "string"
           },
           "public": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf557Public"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf558Public"
           },
           "repositoryName": {
             "type": "string"
@@ -66984,7 +67003,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf558": {
+      "UserEventPayloadOneOf559": {
         "required": [
           "projectId",
           "projectName",
@@ -67011,7 +67030,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf559": {
+      "UserEventPayloadOneOf560": {
         "required": [
           "chatId",
           "events",
@@ -67030,7 +67049,7 @@
           "events": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf559EventsItem"
+              "$ref": "#/components/schemas/UserEventPayloadOneOf560EventsItem"
             }
           },
           "inputTokens": {
@@ -67054,7 +67073,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf560": {
+      "UserEventPayloadOneOf561": {
         "required": [
           "chatId"
         ],
@@ -67069,7 +67088,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf561": {
+      "UserEventPayloadOneOf562": {
         "required": [
           "chatId",
           "messageId"
@@ -67088,7 +67107,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf562": {
+      "UserEventPayloadOneOf563": {
         "required": [
           "next",
           "previous",
@@ -67097,10 +67116,10 @@
         "type": "object",
         "properties": {
           "next": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf562Next"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf563Next"
           },
           "previous": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf562Previous"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf563Previous"
           },
           "userId": {
             "type": "string"
@@ -67111,7 +67130,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf563": {
+      "UserEventPayloadOneOf564": {
         "required": [
           "next",
           "previous"
@@ -67119,15 +67138,15 @@
         "type": "object",
         "properties": {
           "next": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf563Next"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf564Next"
           },
           "previous": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf563Previous"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf564Previous"
           }
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf564": {
+      "UserEventPayloadOneOf565": {
         "required": [
           "decision",
           "version"
@@ -67135,7 +67154,7 @@
         "type": "object",
         "properties": {
           "decision": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf564Decision"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf565Decision"
           },
           "version": {
             "type": "string"
@@ -67143,7 +67162,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf565": {
+      "UserEventPayloadOneOf566": {
         "required": [
           "billingConsent",
           "source"
@@ -67159,7 +67178,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf566": {
+      "UserEventPayloadOneOf567": {
         "required": [
           "action",
           "codeReviewEnabled",
@@ -67175,13 +67194,13 @@
         "type": "object",
         "properties": {
           "action": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf566Action"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf567Action"
           },
           "codeReviewEnabled": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf566CodeReviewEnabled"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf567CodeReviewEnabled"
           },
           "codeReviewSelection": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf566CodeReviewSelection"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf567CodeReviewSelection"
           },
           "cumulativeBalance": {
             "type": "string"
@@ -67193,10 +67212,10 @@
             "type": "string"
           },
           "next": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf566Next"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf567Next"
           },
           "previous": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf566Previous"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf567Previous"
           },
           "removedTopupIds": {
             "type": "array",
@@ -67208,51 +67227,35 @@
             "type": "string"
           },
           "topupCleanupCompleted": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf566TopupCleanupCompleted"
-          }
-        },
-        "description": "The payload of the event, if requested."
-      },
-      "UserEventPayloadOneOf567": {
-        "required": [
-          "next"
-        ],
-        "type": "object",
-        "properties": {
-          "action": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf567Action"
-          },
-          "codeReviewSelection": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf567CodeReviewSelection"
-          },
-          "endpoint": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf567Endpoint"
-          },
-          "next": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf567Next"
-          },
-          "previous": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf567Previous"
-          },
-          "source": {
-            "type": "string",
-            "description": "Caller-reported surface, not proof of a browser interaction or consent."
+            "$ref": "#/components/schemas/UserEventPayloadOneOf567TopupCleanupCompleted"
           }
         },
         "description": "The payload of the event, if requested."
       },
       "UserEventPayloadOneOf568": {
         "required": [
-          "next",
-          "previous"
+          "next"
         ],
         "type": "object",
         "properties": {
+          "action": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf568Action"
+          },
+          "codeReviewSelection": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf568CodeReviewSelection"
+          },
+          "endpoint": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf568Endpoint"
+          },
           "next": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf568Next"
           },
           "previous": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf568Previous"
+          },
+          "source": {
+            "type": "string",
+            "description": "Caller-reported surface, not proof of a browser interaction or consent."
           }
         },
         "description": "The payload of the event, if requested."
@@ -67291,6 +67294,22 @@
       },
       "UserEventPayloadOneOf571": {
         "required": [
+          "next",
+          "previous"
+        ],
+        "type": "object",
+        "properties": {
+          "next": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf571Next"
+          },
+          "previous": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf571Previous"
+          }
+        },
+        "description": "The payload of the event, if requested."
+      },
+      "UserEventPayloadOneOf572": {
+        "required": [
           "amount",
           "currency",
           "expiresAt",
@@ -67313,7 +67332,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf572": {
+      "UserEventPayloadOneOf573": {
         "required": [
           "eventId",
           "occurredAt",
@@ -67343,7 +67362,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf573": {
+      "UserEventPayloadOneOf574": {
         "required": [
           "elevatedScopeCount",
           "elevatedScopes",
@@ -67425,7 +67444,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf574": {
+      "UserEventPayloadOneOf575": {
         "required": [
           "elevatedScopeCount",
           "elevatedScopes",
@@ -67507,97 +67526,9 @@
             "description": "Scopes requested by the model-authored plan."
           },
           "outcome": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf574Outcome"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf575Outcome"
           },
           "reason": {
-            "type": "string"
-          }
-        },
-        "description": "The payload of the event, if requested."
-      },
-      "UserEventPayloadOneOf575": {
-        "required": [
-          "branchRef",
-          "deploymentId",
-          "environment",
-          "eventId",
-          "findingId",
-          "findingNumber",
-          "occurredAt",
-          "sessionId",
-          "sessionKind",
-          "severity",
-          "surface",
-          "targetId",
-          "targetKind",
-          "targetName",
-          "vulnerabilityClass"
-        ],
-        "type": "object",
-        "properties": {
-          "eventId": {
-            "type": "string"
-          },
-          "occurredAt": {
-            "type": "number"
-          },
-          "sessionId": {
-            "type": "string"
-          },
-          "sessionKind": {
-            "type": "string",
-            "description": "Currently emitted session kinds: chat, investigation."
-          },
-          "surface": {
-            "type": "string",
-            "description": "Currently emitted surfaces: dashboard, internal, slack, automation, github."
-          },
-          "branchRef": {
-            "type": "string",
-            "nullable": true
-          },
-          "commitSha": {
-            "type": "string",
-            "nullable": true
-          },
-          "deploymentId": {
-            "type": "string",
-            "description": "Null for a repository\u0027s findings and those of an undeployed commit.",
-            "nullable": true
-          },
-          "environment": {
-            "type": "string",
-            "description": "Null for a repository\u0027s findings.",
-            "nullable": true
-          },
-          "findingId": {
-            "type": "string"
-          },
-          "findingNumber": {
-            "type": "number"
-          },
-          "pullRequestNumber": {
-            "type": "number",
-            "nullable": true
-          },
-          "repository": {
-            "type": "string",
-            "description": "The GitHub repository, such as \u0060acme/app\u0060, commit, and pull request the event\u0027s review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent.",
-            "nullable": true
-          },
-          "severity": {
-            "type": "string"
-          },
-          "targetId": {
-            "type": "string"
-          },
-          "targetKind": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf575TargetKind"
-          },
-          "targetName": {
-            "type": "string"
-          },
-          "vulnerabilityClass": {
             "type": "string"
           }
         },
@@ -67606,7 +67537,6 @@
       "UserEventPayloadOneOf576": {
         "required": [
           "branchRef",
-          "closeReason",
           "deploymentId",
           "environment",
           "eventId",
@@ -67688,9 +67618,6 @@
           },
           "vulnerabilityClass": {
             "type": "string"
-          },
-          "closeReason": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf576CloseReason"
           }
         },
         "description": "The payload of the event, if requested."
@@ -67698,8 +67625,8 @@
       "UserEventPayloadOneOf577": {
         "required": [
           "branchRef",
+          "closeReason",
           "deploymentId",
-          "dismissalReason",
           "environment",
           "eventId",
           "findingId",
@@ -67781,13 +67708,105 @@
           "vulnerabilityClass": {
             "type": "string"
           },
-          "dismissalReason": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf577DismissalReason"
+          "closeReason": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf577CloseReason"
           }
         },
         "description": "The payload of the event, if requested."
       },
       "UserEventPayloadOneOf578": {
+        "required": [
+          "branchRef",
+          "deploymentId",
+          "dismissalReason",
+          "environment",
+          "eventId",
+          "findingId",
+          "findingNumber",
+          "occurredAt",
+          "sessionId",
+          "sessionKind",
+          "severity",
+          "surface",
+          "targetId",
+          "targetKind",
+          "targetName",
+          "vulnerabilityClass"
+        ],
+        "type": "object",
+        "properties": {
+          "eventId": {
+            "type": "string"
+          },
+          "occurredAt": {
+            "type": "number"
+          },
+          "sessionId": {
+            "type": "string"
+          },
+          "sessionKind": {
+            "type": "string",
+            "description": "Currently emitted session kinds: chat, investigation."
+          },
+          "surface": {
+            "type": "string",
+            "description": "Currently emitted surfaces: dashboard, internal, slack, automation, github."
+          },
+          "branchRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "commitSha": {
+            "type": "string",
+            "nullable": true
+          },
+          "deploymentId": {
+            "type": "string",
+            "description": "Null for a repository\u0027s findings and those of an undeployed commit.",
+            "nullable": true
+          },
+          "environment": {
+            "type": "string",
+            "description": "Null for a repository\u0027s findings.",
+            "nullable": true
+          },
+          "findingId": {
+            "type": "string"
+          },
+          "findingNumber": {
+            "type": "number"
+          },
+          "pullRequestNumber": {
+            "type": "number",
+            "nullable": true
+          },
+          "repository": {
+            "type": "string",
+            "description": "The GitHub repository, such as \u0060acme/app\u0060, commit, and pull request the event\u0027s review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent.",
+            "nullable": true
+          },
+          "severity": {
+            "type": "string"
+          },
+          "targetId": {
+            "type": "string"
+          },
+          "targetKind": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf578TargetKind"
+          },
+          "targetName": {
+            "type": "string"
+          },
+          "vulnerabilityClass": {
+            "type": "string"
+          },
+          "dismissalReason": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf578DismissalReason"
+          }
+        },
+        "description": "The payload of the event, if requested."
+      },
+      "UserEventPayloadOneOf579": {
         "required": [
           "eventId",
           "occurredAt",
@@ -67811,7 +67830,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf579": {
+      "UserEventPayloadOneOf580": {
         "required": [
           "deploymentId",
           "projectId",
@@ -67834,7 +67853,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf580": {
+      "UserEventPayloadOneOf581": {
         "required": [
           "domain",
           "projectId"
@@ -67850,7 +67869,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf581": {
+      "UserEventPayloadOneOf582": {
         "required": [
           "appName",
           "atTTL",
@@ -67861,7 +67880,7 @@
         "type": "object",
         "properties": {
           "app": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf581App"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf582App"
           },
           "appName": {
             "type": "string",
@@ -67872,16 +67891,16 @@
             "description": "access_token TTL"
           },
           "authMethod": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf581AuthMethod"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf582AuthMethod"
           },
           "geolocation": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf581Geolocation"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf582Geolocation"
           },
           "grantType": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf581GrantType"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf582GrantType"
           },
           "includesRefreshToken": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf581IncludesRefreshToken"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf582IncludesRefreshToken"
           },
           "ip": {
             "type": "string",
@@ -67940,33 +67959,14 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf582": {
+      "UserEventPayloadOneOf583": {
         "required": [
           "policy"
         ],
         "type": "object",
         "properties": {
           "policy": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf582Policy"
-          },
-          "appName": {
-            "type": "string"
-          }
-        },
-        "description": "The payload of the event, if requested."
-      },
-      "UserEventPayloadOneOf583": {
-        "required": [
-          "after",
-          "before"
-        ],
-        "type": "object",
-        "properties": {
-          "after": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf583After"
-          },
-          "before": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf583Before"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf583Policy"
           },
           "appName": {
             "type": "string"
@@ -67975,6 +67975,25 @@
         "description": "The payload of the event, if requested."
       },
       "UserEventPayloadOneOf584": {
+        "required": [
+          "after",
+          "before"
+        ],
+        "type": "object",
+        "properties": {
+          "after": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf584After"
+          },
+          "before": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf584Before"
+          },
+          "appName": {
+            "type": "string"
+          }
+        },
+        "description": "The payload of the event, if requested."
+      },
+      "UserEventPayloadOneOf585": {
         "required": [
           "origin",
           "scope",
@@ -67991,20 +68010,20 @@
             "description": "Unix epoch milliseconds. Absent when the token never expires."
           },
           "geolocation": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf584Geolocation"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf585Geolocation"
           },
           "hasAuthorizationDetails": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf584HasAuthorizationDetails"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf585HasAuthorizationDetails"
           },
           "ip": {
             "type": "string",
             "nullable": true
           },
           "organizationScope": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf584OrganizationScope"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf585OrganizationScope"
           },
           "origin": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf584Origin"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf585Origin"
           },
           "projectId": {
             "type": "string",
@@ -68015,7 +68034,7 @@
             "description": "Present when \u0060scope\u0060 is \u0060\u0027project\u0027\u0060."
           },
           "projectScope": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf584ProjectScope"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf585ProjectScope"
           },
           "reqId": {
             "type": "string"
@@ -68024,7 +68043,7 @@
             "type": "string"
           },
           "scope": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf584Scope"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf585Scope"
           },
           "source": {
             "$ref": "#/components/schemas/V0Source"
@@ -68058,7 +68077,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf585": {
+      "UserEventPayloadOneOf586": {
         "required": [
           "actorTokenId",
           "tokenId",
@@ -68075,23 +68094,23 @@
             "type": "string"
           },
           "expired": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf585Expired"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf586Expired"
           },
           "geolocation": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf585Geolocation"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf586Geolocation"
           },
           "ip": {
             "type": "string",
             "nullable": true
           },
           "leaked": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf585Leaked"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf586Leaked"
           },
           "logoutSource": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf585LogoutSource"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf586LogoutSource"
           },
           "origin": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf585Origin"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf586Origin"
           },
           "reason": {
             "$ref": "#/components/schemas/LogoutReason"
@@ -68103,10 +68122,10 @@
             "type": "string"
           },
           "revoked": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf585Revoked"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf586Revoked"
           },
           "scope": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf585Scope"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf586Scope"
           },
           "source": {
             "$ref": "#/components/schemas/V0Source"
@@ -68129,7 +68148,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf586": {
+      "UserEventPayloadOneOf587": {
         "required": [
           "actorTokenId",
           "deletedCount"
@@ -68144,7 +68163,7 @@
             "type": "number"
           },
           "geolocation": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf586Geolocation"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf587Geolocation"
           },
           "ip": {
             "type": "string",
@@ -69019,16 +69038,6 @@
           "planSlug"
         ]
       },
-      "UserEventPayloadOneOf542DestinationsEmailRecipientsItem": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf542DestinationsEmailRecipientsItemOneOf1"
-          },
-          {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf542DestinationsEmailRecipientsItemOneOf2"
-          }
-        ]
-      },
       "UserEventPayloadOneOf543DestinationsEmailRecipientsItem": {
         "oneOf": [
           {
@@ -69039,82 +69048,14 @@
           }
         ]
       },
-      "UserEventPayloadOneOf562Next": {
-        "discriminator": {
-          "propertyName": "access",
-          "mapping": {
-            "default": "#/components/schemas/UserEventPayloadOneOf562NextOneOf1Variant",
-            "none": "#/components/schemas/UserEventPayloadOneOf562NextOneOf1Variant",
-            "unlimited": "#/components/schemas/UserEventPayloadOneOf562NextOneOf1Variant",
-            "limited": "#/components/schemas/UserEventPayloadOneOf562NextOneOf2Variant"
+      "UserEventPayloadOneOf544DestinationsEmailRecipientsItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf544DestinationsEmailRecipientsItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf544DestinationsEmailRecipientsItemOneOf2"
           }
-        },
-        "x-client-original-tagged-union": {
-          "oneOf": [
-            {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf562NextOneOf1"
-            },
-            {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf562NextOneOf2"
-            }
-          ],
-          "discriminator": {
-            "propertyName": "access",
-            "mapping": {
-              "default": "#/components/schemas/UserEventPayloadOneOf562NextOneOf1",
-              "none": "#/components/schemas/UserEventPayloadOneOf562NextOneOf1",
-              "unlimited": "#/components/schemas/UserEventPayloadOneOf562NextOneOf1",
-              "limited": "#/components/schemas/UserEventPayloadOneOf562NextOneOf2"
-            }
-          }
-        },
-        "type": "object",
-        "properties": {
-          "access": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "access"
-        ]
-      },
-      "UserEventPayloadOneOf562Previous": {
-        "discriminator": {
-          "propertyName": "access",
-          "mapping": {
-            "default": "#/components/schemas/UserEventPayloadOneOf562PreviousOneOf1Variant",
-            "none": "#/components/schemas/UserEventPayloadOneOf562PreviousOneOf1Variant",
-            "unlimited": "#/components/schemas/UserEventPayloadOneOf562PreviousOneOf1Variant",
-            "limited": "#/components/schemas/UserEventPayloadOneOf562PreviousOneOf2Variant"
-          }
-        },
-        "x-client-original-tagged-union": {
-          "oneOf": [
-            {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf562PreviousOneOf1"
-            },
-            {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf562PreviousOneOf2"
-            }
-          ],
-          "discriminator": {
-            "propertyName": "access",
-            "mapping": {
-              "default": "#/components/schemas/UserEventPayloadOneOf562PreviousOneOf1",
-              "none": "#/components/schemas/UserEventPayloadOneOf562PreviousOneOf1",
-              "unlimited": "#/components/schemas/UserEventPayloadOneOf562PreviousOneOf1",
-              "limited": "#/components/schemas/UserEventPayloadOneOf562PreviousOneOf2"
-            }
-          }
-        },
-        "type": "object",
-        "properties": {
-          "access": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "access"
         ]
       },
       "UserEventPayloadOneOf563Next": {
@@ -69182,6 +69123,84 @@
               "none": "#/components/schemas/UserEventPayloadOneOf563PreviousOneOf1",
               "unlimited": "#/components/schemas/UserEventPayloadOneOf563PreviousOneOf1",
               "limited": "#/components/schemas/UserEventPayloadOneOf563PreviousOneOf2"
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "access": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "access"
+        ]
+      },
+      "UserEventPayloadOneOf564Next": {
+        "discriminator": {
+          "propertyName": "access",
+          "mapping": {
+            "default": "#/components/schemas/UserEventPayloadOneOf564NextOneOf1Variant",
+            "none": "#/components/schemas/UserEventPayloadOneOf564NextOneOf1Variant",
+            "unlimited": "#/components/schemas/UserEventPayloadOneOf564NextOneOf1Variant",
+            "limited": "#/components/schemas/UserEventPayloadOneOf564NextOneOf2Variant"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/UserEventPayloadOneOf564NextOneOf1"
+            },
+            {
+              "$ref": "#/components/schemas/UserEventPayloadOneOf564NextOneOf2"
+            }
+          ],
+          "discriminator": {
+            "propertyName": "access",
+            "mapping": {
+              "default": "#/components/schemas/UserEventPayloadOneOf564NextOneOf1",
+              "none": "#/components/schemas/UserEventPayloadOneOf564NextOneOf1",
+              "unlimited": "#/components/schemas/UserEventPayloadOneOf564NextOneOf1",
+              "limited": "#/components/schemas/UserEventPayloadOneOf564NextOneOf2"
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "access": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "access"
+        ]
+      },
+      "UserEventPayloadOneOf564Previous": {
+        "discriminator": {
+          "propertyName": "access",
+          "mapping": {
+            "default": "#/components/schemas/UserEventPayloadOneOf564PreviousOneOf1Variant",
+            "none": "#/components/schemas/UserEventPayloadOneOf564PreviousOneOf1Variant",
+            "unlimited": "#/components/schemas/UserEventPayloadOneOf564PreviousOneOf1Variant",
+            "limited": "#/components/schemas/UserEventPayloadOneOf564PreviousOneOf2Variant"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/UserEventPayloadOneOf564PreviousOneOf1"
+            },
+            {
+              "$ref": "#/components/schemas/UserEventPayloadOneOf564PreviousOneOf2"
+            }
+          ],
+          "discriminator": {
+            "propertyName": "access",
+            "mapping": {
+              "default": "#/components/schemas/UserEventPayloadOneOf564PreviousOneOf1",
+              "none": "#/components/schemas/UserEventPayloadOneOf564PreviousOneOf1",
+              "unlimited": "#/components/schemas/UserEventPayloadOneOf564PreviousOneOf1",
+              "limited": "#/components/schemas/UserEventPayloadOneOf564PreviousOneOf2"
             }
           }
         },
@@ -69622,34 +69641,6 @@
           }
         ]
       },
-      "UserEventPayloadOneOf542DestinationsEmailRecipientsItemOneOf1": {
-        "required": [
-          "userId"
-        ],
-        "type": "object",
-        "properties": {
-          "maskedEmail": {
-            "type": "string"
-          },
-          "userId": {
-            "type": "string"
-          }
-        }
-      },
-      "UserEventPayloadOneOf542DestinationsEmailRecipientsItemOneOf2": {
-        "required": [
-          "maskedEmail"
-        ],
-        "type": "object",
-        "properties": {
-          "maskedEmail": {
-            "type": "string"
-          },
-          "userId": {
-            "type": "string"
-          }
-        }
-      },
       "UserEventPayloadOneOf543DestinationsEmailRecipientsItemOneOf1": {
         "required": [
           "userId"
@@ -69665,6 +69656,34 @@
         }
       },
       "UserEventPayloadOneOf543DestinationsEmailRecipientsItemOneOf2": {
+        "required": [
+          "maskedEmail"
+        ],
+        "type": "object",
+        "properties": {
+          "maskedEmail": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        }
+      },
+      "UserEventPayloadOneOf544DestinationsEmailRecipientsItemOneOf1": {
+        "required": [
+          "userId"
+        ],
+        "type": "object",
+        "properties": {
+          "maskedEmail": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        }
+      },
+      "UserEventPayloadOneOf544DestinationsEmailRecipientsItemOneOf2": {
         "required": [
           "maskedEmail"
         ],
@@ -76068,7 +76087,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf541DetectionsItem": {
+      "UserEventPayloadOneOf542DetectionsItem": {
         "required": [
           "alertId",
           "startedAt",
@@ -76084,44 +76103,6 @@
           },
           "title": {
             "type": "string"
-          }
-        }
-      },
-      "UserEventPayloadOneOf542Destinations": {
-        "type": "object",
-        "properties": {
-          "email": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf542DestinationsEmail"
-          },
-          "emailRecipients": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf542DestinationsEmailRecipientsItem"
-            }
-          },
-          "inApp": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf542DestinationsInApp"
-          },
-          "push": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf542DestinationsPush"
-          },
-          "slack": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf542DestinationsSlackItem"
-            }
-          },
-          "unavailable": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf542DestinationsUnavailableItem"
-            }
-          },
-          "webhooks": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf542DestinationsWebhooksItem"
-            }
           }
         }
       },
@@ -76163,7 +76144,45 @@
           }
         }
       },
-      "UserEventPayloadOneOf559EventsItem": {
+      "UserEventPayloadOneOf544Destinations": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf544DestinationsEmail"
+          },
+          "emailRecipients": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserEventPayloadOneOf544DestinationsEmailRecipientsItem"
+            }
+          },
+          "inApp": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf544DestinationsInApp"
+          },
+          "push": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf544DestinationsPush"
+          },
+          "slack": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserEventPayloadOneOf544DestinationsSlackItem"
+            }
+          },
+          "unavailable": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserEventPayloadOneOf544DestinationsUnavailableItem"
+            }
+          },
+          "webhooks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserEventPayloadOneOf544DestinationsWebhooksItem"
+            }
+          }
+        }
+      },
+      "UserEventPayloadOneOf560EventsItem": {
         "required": [
           "cacheCreationInputTokens",
           "cacheReadInputTokens",
@@ -76202,53 +76221,6 @@
           }
         }
       },
-      "UserEventPayloadOneOf566CodeReviewSelection": {
-        "required": [
-          "initial",
-          "submitted"
-        ],
-        "type": "object",
-        "properties": {
-          "initial": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf566CodeReviewSelectionInitial"
-          },
-          "submitted": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf566CodeReviewSelectionSubmitted"
-          }
-        }
-      },
-      "UserEventPayloadOneOf566Next": {
-        "required": [
-          "enabled",
-          "maximumOverdraft"
-        ],
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf566NextEnabled"
-          },
-          "maximumOverdraft": {
-            "type": "string",
-            "nullable": true
-          }
-        }
-      },
-      "UserEventPayloadOneOf566Previous": {
-        "required": [
-          "enabled",
-          "maximumOverdraft"
-        ],
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf566PreviousEnabled"
-          },
-          "maximumOverdraft": {
-            "type": "string",
-            "nullable": true
-          }
-        }
-      },
       "UserEventPayloadOneOf567CodeReviewSelection": {
         "required": [
           "initial",
@@ -76267,32 +76239,51 @@
       "UserEventPayloadOneOf567Next": {
         "required": [
           "enabled",
-          "includeDrafts",
-          "scope"
+          "maximumOverdraft"
         ],
         "type": "object",
         "properties": {
           "enabled": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf567NextEnabled"
           },
-          "includeDrafts": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf567NextIncludeDrafts"
-          },
-          "scope": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf567NextScope"
-          },
-          "selectedRepos": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "GitHub repos to scope automatic reviews to. Format: \u0022owner/repo\u0022 (lowercase). Only used when scope=\u0027selected_repos\u0027.",
+          "maximumOverdraft": {
+            "type": "string",
             "nullable": true
           }
-        },
-        "description": "Automatic code review settings"
+        }
       },
       "UserEventPayloadOneOf567Previous": {
+        "required": [
+          "enabled",
+          "maximumOverdraft"
+        ],
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf567PreviousEnabled"
+          },
+          "maximumOverdraft": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "UserEventPayloadOneOf568CodeReviewSelection": {
+        "required": [
+          "initial",
+          "submitted"
+        ],
+        "type": "object",
+        "properties": {
+          "initial": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf568CodeReviewSelectionInitial"
+          },
+          "submitted": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf568CodeReviewSelectionSubmitted"
+          }
+        }
+      },
+      "UserEventPayloadOneOf568Next": {
         "required": [
           "enabled",
           "includeDrafts",
@@ -76301,13 +76292,13 @@
         "type": "object",
         "properties": {
           "enabled": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf567PreviousEnabled"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf568NextEnabled"
           },
           "includeDrafts": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf567PreviousIncludeDrafts"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf568NextIncludeDrafts"
           },
           "scope": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf567PreviousScope"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf568NextScope"
           },
           "selectedRepos": {
             "type": "array",
@@ -76320,71 +76311,51 @@
         },
         "description": "Automatic code review settings"
       },
-      "UserEventPayloadOneOf568Next": {
-        "type": "object",
-        "properties": {
-          "repositoryScope": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf568NextRepositoryScope"
-          }
-        },
-        "description": "Mirrors the \u0060code-review\u0060 setting value in \u0060@api/api-settings\u0060."
-      },
       "UserEventPayloadOneOf568Previous": {
-        "type": "object",
-        "properties": {
-          "repositoryScope": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf568PreviousRepositoryScope"
-          }
-        },
-        "description": "Mirrors the \u0060code-review\u0060 setting value in \u0060@api/api-settings\u0060."
-      },
-      "UserEventPayloadOneOf569Next": {
         "required": [
-          "enabled"
+          "enabled",
+          "includeDrafts",
+          "scope"
         ],
         "type": "object",
         "properties": {
           "enabled": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf569NextEnabled"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf568PreviousEnabled"
           },
-          "projectIds": {
+          "includeDrafts": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf568PreviousIncludeDrafts"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf568PreviousScope"
+          },
+          "selectedRepos": {
             "type": "array",
             "items": {
               "type": "string"
-            }
-          },
-          "projectScope": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf569NextProjectScope"
-          },
+            },
+            "description": "GitHub repos to scope automatic reviews to. Format: \u0022owner/repo\u0022 (lowercase). Only used when scope=\u0027selected_repos\u0027.",
+            "nullable": true
+          }
+        },
+        "description": "Automatic code review settings"
+      },
+      "UserEventPayloadOneOf569Next": {
+        "type": "object",
+        "properties": {
           "repositoryScope": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf569NextRepositoryScope"
           }
         },
-        "description": "Mirrors the \u0060security-review\u0060 setting value in \u0060@api/api-settings\u0060."
+        "description": "Mirrors the \u0060code-review\u0060 setting value in \u0060@api/api-settings\u0060."
       },
       "UserEventPayloadOneOf569Previous": {
-        "required": [
-          "enabled"
-        ],
         "type": "object",
         "properties": {
-          "enabled": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf569PreviousEnabled"
-          },
-          "projectIds": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "projectScope": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf569PreviousProjectScope"
-          },
           "repositoryScope": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf569PreviousRepositoryScope"
           }
         },
-        "description": "Mirrors the \u0060security-review\u0060 setting value in \u0060@api/api-settings\u0060."
+        "description": "Mirrors the \u0060code-review\u0060 setting value in \u0060@api/api-settings\u0060."
       },
       "UserEventPayloadOneOf570Next": {
         "required": [
@@ -76395,13 +76366,20 @@
           "enabled": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf570NextEnabled"
           },
+          "projectIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "projectScope": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf570NextProjectScope"
+          },
           "repositoryScope": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf570NextRepositoryScope"
-          },
-          "attachScreenshots": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf570NextAttachScreenshots"
           }
-        }
+        },
+        "description": "Mirrors the \u0060security-review\u0060 setting value in \u0060@api/api-settings\u0060."
       },
       "UserEventPayloadOneOf570Previous": {
         "required": [
@@ -76412,15 +76390,56 @@
           "enabled": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf570PreviousEnabled"
           },
+          "projectIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "projectScope": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf570PreviousProjectScope"
+          },
           "repositoryScope": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf570PreviousRepositoryScope"
+          }
+        },
+        "description": "Mirrors the \u0060security-review\u0060 setting value in \u0060@api/api-settings\u0060."
+      },
+      "UserEventPayloadOneOf571Next": {
+        "required": [
+          "enabled"
+        ],
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf571NextEnabled"
+          },
+          "repositoryScope": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf571NextRepositoryScope"
           },
           "attachScreenshots": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf570PreviousAttachScreenshots"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf571NextAttachScreenshots"
           }
         }
       },
-      "UserEventPayloadOneOf581App": {
+      "UserEventPayloadOneOf571Previous": {
+        "required": [
+          "enabled"
+        ],
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf571PreviousEnabled"
+          },
+          "repositoryScope": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf571PreviousRepositoryScope"
+          },
+          "attachScreenshots": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf571PreviousAttachScreenshots"
+          }
+        }
+      },
+      "UserEventPayloadOneOf582App": {
         "required": [
           "clientAuthenticationUsed",
           "clientId",
@@ -76429,7 +76448,7 @@
         "type": "object",
         "properties": {
           "clientAuthenticationUsed": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf581AppClientAuthenticationUsed"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf582AppClientAuthenticationUsed"
           },
           "clientId": {
             "type": "string"
@@ -76441,20 +76460,20 @@
         },
         "description": "optional since entries prior to 2025-10-13 do not contain app information"
       },
-      "UserEventPayloadOneOf581Geolocation": {
+      "UserEventPayloadOneOf582Geolocation": {
         "required": [
           "country"
         ],
         "type": "object",
         "properties": {
           "city": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf581GeolocationCity"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf582GeolocationCity"
           },
           "country": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf581GeolocationCountry"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf582GeolocationCountry"
           },
           "most_specific_subdivision": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf581GeolocationMostSpecificSubdivision"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf582GeolocationMostSpecificSubdivision"
           },
           "regionName": {
             "type": "string"
@@ -76463,7 +76482,7 @@
         "description": "optional since entries prior to 2026-04-23 do not contain this field",
         "nullable": true
       },
-      "UserEventPayloadOneOf582Policy": {
+      "UserEventPayloadOneOf583Policy": {
         "required": [
           "claims",
           "clientId",
@@ -76481,7 +76500,7 @@
           "claims": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf582PolicyClaimsItem"
+              "$ref": "#/components/schemas/UserEventPayloadOneOf583PolicyClaimsItem"
             },
             "description": "Claim matchers an OIDC token must satisfy to use the policy."
           },
@@ -76511,7 +76530,7 @@
             "type": "string"
           },
           "resources": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf582PolicyResources"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf583PolicyResources"
           },
           "teamId": {
             "type": "string"
@@ -76523,7 +76542,7 @@
         },
         "description": "A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints\u0027 public response shape."
       },
-      "UserEventPayloadOneOf583After": {
+      "UserEventPayloadOneOf584After": {
         "required": [
           "claims",
           "clientId",
@@ -76541,7 +76560,7 @@
           "claims": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf583AfterClaimsItem"
+              "$ref": "#/components/schemas/UserEventPayloadOneOf584AfterClaimsItem"
             },
             "description": "Claim matchers an OIDC token must satisfy to use the policy."
           },
@@ -76571,7 +76590,7 @@
             "type": "string"
           },
           "resources": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf583AfterResources"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf584AfterResources"
           },
           "teamId": {
             "type": "string"
@@ -76583,7 +76602,7 @@
         },
         "description": "A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints\u0027 public response shape."
       },
-      "UserEventPayloadOneOf583Before": {
+      "UserEventPayloadOneOf584Before": {
         "required": [
           "claims",
           "clientId",
@@ -76601,7 +76620,7 @@
           "claims": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf583BeforeClaimsItem"
+              "$ref": "#/components/schemas/UserEventPayloadOneOf584BeforeClaimsItem"
             },
             "description": "Claim matchers an OIDC token must satisfy to use the policy."
           },
@@ -76631,7 +76650,7 @@
             "type": "string"
           },
           "resources": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf583BeforeResources"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf584BeforeResources"
           },
           "teamId": {
             "type": "string"
@@ -76642,27 +76661,6 @@
           }
         },
         "description": "A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints\u0027 public response shape."
-      },
-      "UserEventPayloadOneOf584Geolocation": {
-        "required": [
-          "country"
-        ],
-        "type": "object",
-        "properties": {
-          "city": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf584GeolocationCity"
-          },
-          "country": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf584GeolocationCountry"
-          },
-          "most_specific_subdivision": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf584GeolocationMostSpecificSubdivision"
-          },
-          "regionName": {
-            "type": "string"
-          }
-        },
-        "nullable": true
       },
       "UserEventPayloadOneOf585Geolocation": {
         "required": [
@@ -76699,6 +76697,27 @@
           },
           "most_specific_subdivision": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf586GeolocationMostSpecificSubdivision"
+          },
+          "regionName": {
+            "type": "string"
+          }
+        },
+        "nullable": true
+      },
+      "UserEventPayloadOneOf587Geolocation": {
+        "required": [
+          "country"
+        ],
+        "type": "object",
+        "properties": {
+          "city": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf587GeolocationCity"
+          },
+          "country": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf587GeolocationCountry"
+          },
+          "most_specific_subdivision": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf587GeolocationMostSpecificSubdivision"
           },
           "regionName": {
             "type": "string"
@@ -79263,38 +79282,6 @@
         },
         "description": "Represents a budget for tracking and notifying teams on their spending."
       },
-      "UserEventPayloadOneOf542DestinationsSlackItem": {
-        "required": [
-          "channelId",
-          "slackWorkspaceId"
-        ],
-        "type": "object",
-        "properties": {
-          "channelId": {
-            "type": "string"
-          },
-          "configurationId": {
-            "type": "string"
-          },
-          "slackWorkspaceId": {
-            "type": "string"
-          }
-        }
-      },
-      "UserEventPayloadOneOf542DestinationsWebhooksItem": {
-        "required": [
-          "webhookId"
-        ],
-        "type": "object",
-        "properties": {
-          "integration": {
-            "type": "string"
-          },
-          "webhookId": {
-            "type": "string"
-          }
-        }
-      },
       "UserEventPayloadOneOf543DestinationsSlackItem": {
         "required": [
           "channelId",
@@ -79327,54 +79314,86 @@
           }
         }
       },
-      "UserEventPayloadOneOf581AppClientAuthenticationUsed": {
+      "UserEventPayloadOneOf544DestinationsSlackItem": {
+        "required": [
+          "channelId",
+          "slackWorkspaceId"
+        ],
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "string"
+          },
+          "configurationId": {
+            "type": "string"
+          },
+          "slackWorkspaceId": {
+            "type": "string"
+          }
+        }
+      },
+      "UserEventPayloadOneOf544DestinationsWebhooksItem": {
+        "required": [
+          "webhookId"
+        ],
+        "type": "object",
+        "properties": {
+          "integration": {
+            "type": "string"
+          },
+          "webhookId": {
+            "type": "string"
+          }
+        }
+      },
+      "UserEventPayloadOneOf582AppClientAuthenticationUsed": {
         "required": [
           "method"
         ],
         "type": "object",
         "properties": {
           "method": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf581AppClientAuthenticationUsedMethod"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf582AppClientAuthenticationUsedMethod"
           },
           "secretId": {
             "type": "string"
           }
         }
       },
-      "UserEventPayloadOneOf581GeolocationCity": {
+      "UserEventPayloadOneOf582GeolocationCity": {
         "required": [
           "names"
         ],
         "type": "object",
         "properties": {
           "names": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf581GeolocationCityNames"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf582GeolocationCityNames"
           }
         }
       },
-      "UserEventPayloadOneOf581GeolocationCountry": {
+      "UserEventPayloadOneOf582GeolocationCountry": {
         "required": [
           "names"
         ],
         "type": "object",
         "properties": {
           "names": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf581GeolocationCountryNames"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf582GeolocationCountryNames"
           }
         }
       },
-      "UserEventPayloadOneOf581GeolocationMostSpecificSubdivision": {
+      "UserEventPayloadOneOf582GeolocationMostSpecificSubdivision": {
         "required": [
           "names"
         ],
         "type": "object",
         "properties": {
           "names": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf581GeolocationMostSpecificSubdivisionNames"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf582GeolocationMostSpecificSubdivisionNames"
           }
         }
       },
-      "UserEventPayloadOneOf582PolicyClaimsItem": {
+      "UserEventPayloadOneOf583PolicyClaimsItem": {
         "required": [
           "name",
           "values"
@@ -79387,13 +79406,13 @@
           "values": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf582PolicyClaimsItemValuesItem"
+              "$ref": "#/components/schemas/UserEventPayloadOneOf583PolicyClaimsItemValuesItem"
             }
           }
         },
         "description": "Claim matchers an OIDC token must satisfy to use the policy."
       },
-      "UserEventPayloadOneOf582PolicyResources": {
+      "UserEventPayloadOneOf583PolicyResources": {
         "required": [
           "projectIds"
         ],
@@ -79409,7 +79428,7 @@
         "description": "Resource boundary, or \u0060null\u0060 when the policy has none.",
         "nullable": true
       },
-      "UserEventPayloadOneOf583AfterClaimsItem": {
+      "UserEventPayloadOneOf584AfterClaimsItem": {
         "required": [
           "name",
           "values"
@@ -79422,13 +79441,13 @@
           "values": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf583AfterClaimsItemValuesItem"
+              "$ref": "#/components/schemas/UserEventPayloadOneOf584AfterClaimsItemValuesItem"
             }
           }
         },
         "description": "Claim matchers an OIDC token must satisfy to use the policy."
       },
-      "UserEventPayloadOneOf583AfterResources": {
+      "UserEventPayloadOneOf584AfterResources": {
         "required": [
           "projectIds"
         ],
@@ -79444,7 +79463,7 @@
         "description": "Resource boundary, or \u0060null\u0060 when the policy has none.",
         "nullable": true
       },
-      "UserEventPayloadOneOf583BeforeClaimsItem": {
+      "UserEventPayloadOneOf584BeforeClaimsItem": {
         "required": [
           "name",
           "values"
@@ -79457,13 +79476,13 @@
           "values": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf583BeforeClaimsItemValuesItem"
+              "$ref": "#/components/schemas/UserEventPayloadOneOf584BeforeClaimsItemValuesItem"
             }
           }
         },
         "description": "Claim matchers an OIDC token must satisfy to use the policy."
       },
-      "UserEventPayloadOneOf583BeforeResources": {
+      "UserEventPayloadOneOf584BeforeResources": {
         "required": [
           "projectIds"
         ],
@@ -79478,39 +79497,6 @@
         },
         "description": "Resource boundary, or \u0060null\u0060 when the policy has none.",
         "nullable": true
-      },
-      "UserEventPayloadOneOf584GeolocationCity": {
-        "required": [
-          "names"
-        ],
-        "type": "object",
-        "properties": {
-          "names": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf584GeolocationCityNames"
-          }
-        }
-      },
-      "UserEventPayloadOneOf584GeolocationCountry": {
-        "required": [
-          "names"
-        ],
-        "type": "object",
-        "properties": {
-          "names": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf584GeolocationCountryNames"
-          }
-        }
-      },
-      "UserEventPayloadOneOf584GeolocationMostSpecificSubdivision": {
-        "required": [
-          "names"
-        ],
-        "type": "object",
-        "properties": {
-          "names": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf584GeolocationMostSpecificSubdivisionNames"
-          }
-        }
       },
       "UserEventPayloadOneOf585GeolocationCity": {
         "required": [
@@ -79575,6 +79561,39 @@
         "properties": {
           "names": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf586GeolocationMostSpecificSubdivisionNames"
+          }
+        }
+      },
+      "UserEventPayloadOneOf587GeolocationCity": {
+        "required": [
+          "names"
+        ],
+        "type": "object",
+        "properties": {
+          "names": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf587GeolocationCityNames"
+          }
+        }
+      },
+      "UserEventPayloadOneOf587GeolocationCountry": {
+        "required": [
+          "names"
+        ],
+        "type": "object",
+        "properties": {
+          "names": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf587GeolocationCountryNames"
+          }
+        }
+      },
+      "UserEventPayloadOneOf587GeolocationMostSpecificSubdivision": {
+        "required": [
+          "names"
+        ],
+        "type": "object",
+        "properties": {
+          "names": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf587GeolocationMostSpecificSubdivisionNames"
           }
         }
       },
@@ -80125,7 +80144,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf581GeolocationCityNames": {
+      "UserEventPayloadOneOf582GeolocationCityNames": {
         "required": [
           "en"
         ],
@@ -80136,7 +80155,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf581GeolocationCountryNames": {
+      "UserEventPayloadOneOf582GeolocationCountryNames": {
         "required": [
           "en"
         ],
@@ -80147,7 +80166,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf581GeolocationMostSpecificSubdivisionNames": {
+      "UserEventPayloadOneOf582GeolocationMostSpecificSubdivisionNames": {
         "required": [
           "en"
         ],
@@ -80158,7 +80177,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf582PolicyClaimsItemValuesItem": {
+      "UserEventPayloadOneOf583PolicyClaimsItemValuesItem": {
         "required": [
           "value",
           "wildcards"
@@ -80169,11 +80188,11 @@
             "type": "string"
           },
           "wildcards": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf582PolicyClaimsItemValuesItemWildcards"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf583PolicyClaimsItemValuesItemWildcards"
           }
         }
       },
-      "UserEventPayloadOneOf583AfterClaimsItemValuesItem": {
+      "UserEventPayloadOneOf584AfterClaimsItemValuesItem": {
         "required": [
           "value",
           "wildcards"
@@ -80184,11 +80203,11 @@
             "type": "string"
           },
           "wildcards": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf583AfterClaimsItemValuesItemWildcards"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf584AfterClaimsItemValuesItemWildcards"
           }
         }
       },
-      "UserEventPayloadOneOf583BeforeClaimsItemValuesItem": {
+      "UserEventPayloadOneOf584BeforeClaimsItemValuesItem": {
         "required": [
           "value",
           "wildcards"
@@ -80199,40 +80218,7 @@
             "type": "string"
           },
           "wildcards": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf583BeforeClaimsItemValuesItemWildcards"
-          }
-        }
-      },
-      "UserEventPayloadOneOf584GeolocationCityNames": {
-        "required": [
-          "en"
-        ],
-        "type": "object",
-        "properties": {
-          "en": {
-            "type": "string"
-          }
-        }
-      },
-      "UserEventPayloadOneOf584GeolocationCountryNames": {
-        "required": [
-          "en"
-        ],
-        "type": "object",
-        "properties": {
-          "en": {
-            "type": "string"
-          }
-        }
-      },
-      "UserEventPayloadOneOf584GeolocationMostSpecificSubdivisionNames": {
-        "required": [
-          "en"
-        ],
-        "type": "object",
-        "properties": {
-          "en": {
-            "type": "string"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf584BeforeClaimsItemValuesItemWildcards"
           }
         }
       },
@@ -80292,6 +80278,39 @@
         }
       },
       "UserEventPayloadOneOf586GeolocationMostSpecificSubdivisionNames": {
+        "required": [
+          "en"
+        ],
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string"
+          }
+        }
+      },
+      "UserEventPayloadOneOf587GeolocationCityNames": {
+        "required": [
+          "en"
+        ],
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string"
+          }
+        }
+      },
+      "UserEventPayloadOneOf587GeolocationCountryNames": {
+        "required": [
+          "en"
+        ],
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string"
+          }
+        }
+      },
+      "UserEventPayloadOneOf587GeolocationMostSpecificSubdivisionNames": {
         "required": [
           "en"
         ],
@@ -258757,6 +258776,7 @@
           "alert-group-unacknowledged",
           "alert-group-unmuted",
           "alert-investigation-project-allowlist-updated",
+          "alert-investigation-severity-scope-updated",
           "alert-resolved",
           "alert-rule-created",
           "alert-rule-deleted",
@@ -259996,6 +260016,10 @@
             {
               "value": "alert-investigation-project-allowlist-updated",
               "name": "AlertInvestigationProjectAllowlistUpdated"
+            },
+            {
+              "value": "alert-investigation-severity-scope-updated",
+              "name": "AlertInvestigationSeverityScopeUpdated"
             },
             {
               "value": "alert-resolved",
@@ -263341,6 +263365,7 @@
           "alert-group-unacknowledged",
           "alert-group-unmuted",
           "alert-investigation-project-allowlist-updated",
+          "alert-investigation-severity-scope-updated",
           "alert-resolved",
           "alert-rule-created",
           "alert-rule-deleted",
@@ -264580,6 +264605,10 @@
             {
               "value": "alert-investigation-project-allowlist-updated",
               "name": "AlertInvestigationProjectAllowlistUpdated"
+            },
+            {
+              "value": "alert-investigation-severity-scope-updated",
+              "name": "AlertInvestigationSeverityScopeUpdated"
             },
             {
               "value": "alert-resolved",
@@ -267789,6 +267818,7 @@
           "alert-group-unacknowledged",
           "alert-group-unmuted",
           "alert-investigation-project-allowlist-updated",
+          "alert-investigation-severity-scope-updated",
           "alert-resolved",
           "alert-rule-created",
           "alert-rule-deleted",
@@ -269027,6 +269057,10 @@
             {
               "value": "alert-investigation-project-allowlist-updated",
               "name": "AlertInvestigationProjectAllowlistUpdated"
+            },
+            {
+              "value": "alert-investigation-severity-scope-updated",
+              "name": "AlertInvestigationSeverityScopeUpdated"
             },
             {
               "value": "alert-resolved",
@@ -281433,14 +281467,21 @@
           ]
         }
       },
-      "UserEventPayloadOneOf549Processes": {
+      "UserEventPayloadOneOf539IsDefault": {
+        "enum": [
+          false,
+          true
+        ],
+        "type": "boolean"
+      },
+      "UserEventPayloadOneOf550Processes": {
         "enum": [
           "preserve",
           "stop"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf549Processes",
+          "name": "UserEventPayloadOneOf550Processes",
           "modelAsString": false,
           "values": [
             {
@@ -281454,21 +281495,21 @@
           ]
         }
       },
-      "UserEventPayloadOneOf557Public": {
+      "UserEventPayloadOneOf558Public": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf564Decision": {
+      "UserEventPayloadOneOf565Decision": {
         "enum": [
           "keep_on",
           "turn_off"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf564Decision",
+          "name": "UserEventPayloadOneOf565Decision",
           "modelAsString": false,
           "values": [
             {
@@ -281498,14 +281539,14 @@
           ]
         }
       },
-      "UserEventPayloadOneOf566Action": {
+      "UserEventPayloadOneOf567Action": {
         "enum": [
           "enable",
           "update"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf566Action",
+          "name": "UserEventPayloadOneOf567Action",
           "modelAsString": false,
           "values": [
             {
@@ -281519,7 +281560,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf566CodeReviewEnabled": {
+      "UserEventPayloadOneOf567CodeReviewEnabled": {
         "enum": [
           false,
           true
@@ -281542,14 +281583,14 @@
           ]
         }
       },
-      "UserEventPayloadOneOf566TopupCleanupCompleted": {
+      "UserEventPayloadOneOf567TopupCleanupCompleted": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf567Action": {
+      "UserEventPayloadOneOf568Action": {
         "enum": [
           "disable",
           "enable",
@@ -281557,7 +281598,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf567Action",
+          "name": "UserEventPayloadOneOf568Action",
           "modelAsString": false,
           "values": [
             {
@@ -281575,14 +281616,14 @@
           ]
         }
       },
-      "UserEventPayloadOneOf567Endpoint": {
+      "UserEventPayloadOneOf568Endpoint": {
         "enum": [
           "/v1/vade/code-review/configure",
           "/v1/vade/configure"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf567Endpoint",
+          "name": "UserEventPayloadOneOf568Endpoint",
           "modelAsString": false,
           "values": [
             {
@@ -281596,7 +281637,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf574Outcome": {
+      "UserEventPayloadOneOf575Outcome": {
         "enum": [
           "cancelled",
           "completed",
@@ -281604,7 +281645,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf574Outcome",
+          "name": "UserEventPayloadOneOf575Outcome",
           "modelAsString": false,
           "values": [
             {
@@ -281618,28 +281659,6 @@
             {
               "value": "failed",
               "name": "Failed"
-            }
-          ]
-        }
-      },
-      "UserEventPayloadOneOf575TargetKind": {
-        "enum": [
-          "project",
-          "repository"
-        ],
-        "type": "string",
-        "description": "A repository\u0027s findings are in code no project runs.",
-        "x-ms-enum": {
-          "name": "UserEventPayloadOneOf575TargetKind",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "project",
-              "name": "Project"
-            },
-            {
-              "value": "repository",
-              "name": "Repository"
             }
           ]
         }
@@ -281666,32 +281685,6 @@
           ]
         }
       },
-      "UserEventPayloadOneOf576CloseReason": {
-        "enum": [
-          "accepted-risk",
-          "false-positive",
-          "resolved"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "UserEventPayloadOneOf576CloseReason",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "accepted-risk",
-              "name": "AcceptedRisk"
-            },
-            {
-              "value": "false-positive",
-              "name": "FalsePositive"
-            },
-            {
-              "value": "resolved",
-              "name": "Resolved"
-            }
-          ]
-        }
-      },
       "UserEventPayloadOneOf577TargetKind": {
         "enum": [
           "project",
@@ -281714,14 +281707,62 @@
           ]
         }
       },
-      "UserEventPayloadOneOf577DismissalReason": {
+      "UserEventPayloadOneOf577CloseReason": {
+        "enum": [
+          "accepted-risk",
+          "false-positive",
+          "resolved"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UserEventPayloadOneOf577CloseReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "accepted-risk",
+              "name": "AcceptedRisk"
+            },
+            {
+              "value": "false-positive",
+              "name": "FalsePositive"
+            },
+            {
+              "value": "resolved",
+              "name": "Resolved"
+            }
+          ]
+        }
+      },
+      "UserEventPayloadOneOf578TargetKind": {
+        "enum": [
+          "project",
+          "repository"
+        ],
+        "type": "string",
+        "description": "A repository\u0027s findings are in code no project runs.",
+        "x-ms-enum": {
+          "name": "UserEventPayloadOneOf578TargetKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "project",
+              "name": "Project"
+            },
+            {
+              "value": "repository",
+              "name": "Repository"
+            }
+          ]
+        }
+      },
+      "UserEventPayloadOneOf578DismissalReason": {
         "enum": [
           "accepted-risk",
           "false-positive"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf577DismissalReason",
+          "name": "UserEventPayloadOneOf578DismissalReason",
           "modelAsString": false,
           "values": [
             {
@@ -281735,7 +281776,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf581AuthMethod": {
+      "UserEventPayloadOneOf582AuthMethod": {
         "enum": [
           "app",
           "apple",
@@ -281758,7 +281799,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf581AuthMethod",
+          "name": "UserEventPayloadOneOf582AuthMethod",
           "modelAsString": false,
           "values": [
             {
@@ -281836,7 +281877,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf581GrantType": {
+      "UserEventPayloadOneOf582GrantType": {
         "enum": [
           "authorization_code",
           "urn:ietf:params:oauth:grant-type:device_code",
@@ -281844,7 +281885,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf581GrantType",
+          "name": "UserEventPayloadOneOf582GrantType",
           "modelAsString": false,
           "values": [
             {
@@ -281862,7 +281903,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf581IncludesRefreshToken": {
+      "UserEventPayloadOneOf582IncludesRefreshToken": {
         "enum": [
           false,
           true
@@ -281904,7 +281945,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf584HasAuthorizationDetails": {
+      "UserEventPayloadOneOf585HasAuthorizationDetails": {
         "enum": [
           false,
           true
@@ -281912,7 +281953,7 @@
         "type": "boolean",
         "description": "Whether the token was issued with RFC 9396 authorization details."
       },
-      "UserEventPayloadOneOf584OrganizationScope": {
+      "UserEventPayloadOneOf585OrganizationScope": {
         "enum": [
           false,
           true
@@ -281920,7 +281961,7 @@
         "type": "boolean",
         "description": "Present when the token is also scoped to the Organization backing team, granting OrgAdmin access to child teams after the Organization enforces SSO."
       },
-      "UserEventPayloadOneOf584Origin": {
+      "UserEventPayloadOneOf585Origin": {
         "enum": [
           "app",
           "apple",
@@ -281944,7 +281985,7 @@
         "type": "string",
         "description": "How the token was issued. Always \u0060\u0027manual\u0027\u0060 for explicit PAT creation.",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf584Origin",
+          "name": "UserEventPayloadOneOf585Origin",
           "modelAsString": false,
           "values": [
             {
@@ -282022,7 +282063,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf584ProjectScope": {
+      "UserEventPayloadOneOf585ProjectScope": {
         "enum": [
           "account",
           "project-only"
@@ -282030,7 +282071,7 @@
         "type": "string",
         "description": "Present when \u0060scope\u0060 is \u0060\u0027project\u0027\u0060.",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf584ProjectScope",
+          "name": "UserEventPayloadOneOf585ProjectScope",
           "modelAsString": false,
           "values": [
             {
@@ -282044,7 +282085,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf584Scope": {
+      "UserEventPayloadOneOf585Scope": {
         "enum": [
           "project",
           "team",
@@ -282053,7 +282094,7 @@
         "type": "string",
         "description": "Scope of the token: - \u0060\u0027user\u0027\u0060: full-account token (not tied to any team). - \u0060\u0027team\u0027\u0060: scoped to a single team. - \u0060\u0027project\u0027\u0060: scoped to a single project within a team.",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf584Scope",
+          "name": "UserEventPayloadOneOf585Scope",
           "modelAsString": false,
           "values": [
             {
@@ -282104,28 +282145,28 @@
           ]
         }
       },
-      "UserEventPayloadOneOf585Expired": {
+      "UserEventPayloadOneOf586Expired": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf585Leaked": {
+      "UserEventPayloadOneOf586Leaked": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf585LogoutSource": {
+      "UserEventPayloadOneOf586LogoutSource": {
         "enum": [
           "v0",
           "vercel"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf585LogoutSource",
+          "name": "UserEventPayloadOneOf586LogoutSource",
           "modelAsString": false,
           "values": [
             {
@@ -282139,7 +282180,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf585Origin": {
+      "UserEventPayloadOneOf586Origin": {
         "enum": [
           "app",
           "apple",
@@ -282162,7 +282203,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf585Origin",
+          "name": "UserEventPayloadOneOf586Origin",
           "modelAsString": false,
           "values": [
             {
@@ -282256,14 +282297,14 @@
           ]
         }
       },
-      "UserEventPayloadOneOf585Revoked": {
+      "UserEventPayloadOneOf586Revoked": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf585Scope": {
+      "UserEventPayloadOneOf586Scope": {
         "enum": [
           "project",
           "team",
@@ -282271,7 +282312,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf585Scope",
+          "name": "UserEventPayloadOneOf586Scope",
           "modelAsString": false,
           "values": [
             {
@@ -285532,7 +285573,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf562NextOneOf1Access": {
+      "UserEventPayloadOneOf563NextOneOf1Access": {
         "enum": [
           "default",
           "none",
@@ -285540,7 +285581,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf562NextOneOf1Access",
+          "name": "UserEventPayloadOneOf563NextOneOf1Access",
           "modelAsString": false,
           "values": [
             {
@@ -285574,58 +285615,6 @@
           ]
         }
       },
-      "UserEventPayloadOneOf562PreviousOneOf1Access": {
-        "enum": [
-          "default",
-          "none",
-          "unlimited"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "UserEventPayloadOneOf562PreviousOneOf1Access",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "default",
-              "name": "DefaultValue"
-            },
-            {
-              "value": "none",
-              "name": "None"
-            },
-            {
-              "value": "unlimited",
-              "name": "Unlimited"
-            }
-          ]
-        }
-      },
-      "UserEventPayloadOneOf563NextOneOf1Access": {
-        "enum": [
-          "default",
-          "none",
-          "unlimited"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "UserEventPayloadOneOf563NextOneOf1Access",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "default",
-              "name": "DefaultValue"
-            },
-            {
-              "value": "none",
-              "name": "None"
-            },
-            {
-              "value": "unlimited",
-              "name": "Unlimited"
-            }
-          ]
-        }
-      },
       "UserEventPayloadOneOf563PreviousOneOf1Access": {
         "enum": [
           "default",
@@ -285635,6 +285624,58 @@
         "type": "string",
         "x-ms-enum": {
           "name": "UserEventPayloadOneOf563PreviousOneOf1Access",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "default",
+              "name": "DefaultValue"
+            },
+            {
+              "value": "none",
+              "name": "None"
+            },
+            {
+              "value": "unlimited",
+              "name": "Unlimited"
+            }
+          ]
+        }
+      },
+      "UserEventPayloadOneOf564NextOneOf1Access": {
+        "enum": [
+          "default",
+          "none",
+          "unlimited"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UserEventPayloadOneOf564NextOneOf1Access",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "default",
+              "name": "DefaultValue"
+            },
+            {
+              "value": "none",
+              "name": "None"
+            },
+            {
+              "value": "unlimited",
+              "name": "Unlimited"
+            }
+          ]
+        }
+      },
+      "UserEventPayloadOneOf564PreviousOneOf1Access": {
+        "enum": [
+          "default",
+          "none",
+          "unlimited"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UserEventPayloadOneOf564PreviousOneOf1Access",
           "modelAsString": false,
           "values": [
             {
@@ -290901,45 +290942,6 @@
           ]
         }
       },
-      "UserEventPayloadOneOf542DestinationsEmail": {
-        "enum": [
-          true
-        ],
-        "type": "boolean"
-      },
-      "UserEventPayloadOneOf542DestinationsInApp": {
-        "enum": [
-          true
-        ],
-        "type": "boolean"
-      },
-      "UserEventPayloadOneOf542DestinationsPush": {
-        "enum": [
-          true
-        ],
-        "type": "boolean"
-      },
-      "UserEventPayloadOneOf542DestinationsUnavailableItem": {
-        "enum": [
-          "slack",
-          "webhooks"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "UserEventPayloadOneOf542DestinationsUnavailableItem",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "slack",
-              "name": "Slack"
-            },
-            {
-              "value": "webhooks",
-              "name": "Webhooks"
-            }
-          ]
-        }
-      },
       "UserEventPayloadOneOf543DestinationsEmail": {
         "enum": [
           true
@@ -290979,33 +290981,44 @@
           ]
         }
       },
-      "UserEventPayloadOneOf566CodeReviewSelectionInitial": {
+      "UserEventPayloadOneOf544DestinationsEmail": {
         "enum": [
-          false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf566CodeReviewSelectionSubmitted": {
+      "UserEventPayloadOneOf544DestinationsInApp": {
         "enum": [
-          false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf566NextEnabled": {
+      "UserEventPayloadOneOf544DestinationsPush": {
         "enum": [
-          false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf566PreviousEnabled": {
+      "UserEventPayloadOneOf544DestinationsUnavailableItem": {
         "enum": [
-          false,
-          true
+          "slack",
+          "webhooks"
         ],
-        "type": "boolean"
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UserEventPayloadOneOf544DestinationsUnavailableItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "slack",
+              "name": "Slack"
+            },
+            {
+              "value": "webhooks",
+              "name": "Webhooks"
+            }
+          ]
+        }
       },
       "UserEventPayloadOneOf567CodeReviewSelectionInitial": {
         "enum": [
@@ -291026,58 +291039,38 @@
           false,
           true
         ],
-        "type": "boolean",
-        "description": "Whether automatic code reviews are enabled"
-      },
-      "UserEventPayloadOneOf567NextIncludeDrafts": {
-        "enum": [
-          false,
-          true
-        ],
-        "type": "boolean",
-        "description": "Whether to include draft pull requests in automatic reviews"
-      },
-      "UserEventPayloadOneOf567NextScope": {
-        "enum": [
-          "all",
-          "private",
-          "public",
-          "selected_repos"
-        ],
-        "type": "string",
-        "description": "Which repository visibilities get automatic reviews",
-        "x-ms-enum": {
-          "name": "UserEventPayloadOneOf567NextScope",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "all",
-              "name": "All"
-            },
-            {
-              "value": "private",
-              "name": "PrivateValue"
-            },
-            {
-              "value": "public",
-              "name": "PublicValue"
-            },
-            {
-              "value": "selected_repos",
-              "name": "SelectedRepos"
-            }
-          ]
-        }
+        "type": "boolean"
       },
       "UserEventPayloadOneOf567PreviousEnabled": {
         "enum": [
           false,
           true
         ],
+        "type": "boolean"
+      },
+      "UserEventPayloadOneOf568CodeReviewSelectionInitial": {
+        "enum": [
+          false,
+          true
+        ],
+        "type": "boolean"
+      },
+      "UserEventPayloadOneOf568CodeReviewSelectionSubmitted": {
+        "enum": [
+          false,
+          true
+        ],
+        "type": "boolean"
+      },
+      "UserEventPayloadOneOf568NextEnabled": {
+        "enum": [
+          false,
+          true
+        ],
         "type": "boolean",
         "description": "Whether automatic code reviews are enabled"
       },
-      "UserEventPayloadOneOf567PreviousIncludeDrafts": {
+      "UserEventPayloadOneOf568NextIncludeDrafts": {
         "enum": [
           false,
           true
@@ -291085,7 +291078,7 @@
         "type": "boolean",
         "description": "Whether to include draft pull requests in automatic reviews"
       },
-      "UserEventPayloadOneOf567PreviousScope": {
+      "UserEventPayloadOneOf568NextScope": {
         "enum": [
           "all",
           "private",
@@ -291095,7 +291088,7 @@
         "type": "string",
         "description": "Which repository visibilities get automatic reviews",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf567PreviousScope",
+          "name": "UserEventPayloadOneOf568NextScope",
           "modelAsString": false,
           "values": [
             {
@@ -291117,74 +291110,33 @@
           ]
         }
       },
-      "UserEventPayloadOneOf568NextRepositoryScope": {
-        "enum": [
-          "all",
-          "none",
-          "selected"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "UserEventPayloadOneOf568NextRepositoryScope",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "all",
-              "name": "All"
-            },
-            {
-              "value": "none",
-              "name": "None"
-            },
-            {
-              "value": "selected",
-              "name": "Selected"
-            }
-          ]
-        }
-      },
-      "UserEventPayloadOneOf568PreviousRepositoryScope": {
-        "enum": [
-          "all",
-          "none",
-          "selected"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "UserEventPayloadOneOf568PreviousRepositoryScope",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "all",
-              "name": "All"
-            },
-            {
-              "value": "none",
-              "name": "None"
-            },
-            {
-              "value": "selected",
-              "name": "Selected"
-            }
-          ]
-        }
-      },
-      "UserEventPayloadOneOf569NextEnabled": {
+      "UserEventPayloadOneOf568PreviousEnabled": {
         "enum": [
           false,
           true
         ],
-        "type": "boolean"
+        "type": "boolean",
+        "description": "Whether automatic code reviews are enabled"
       },
-      "UserEventPayloadOneOf569NextProjectScope": {
+      "UserEventPayloadOneOf568PreviousIncludeDrafts": {
+        "enum": [
+          false,
+          true
+        ],
+        "type": "boolean",
+        "description": "Whether to include draft pull requests in automatic reviews"
+      },
+      "UserEventPayloadOneOf568PreviousScope": {
         "enum": [
           "all",
-          "none",
-          "selected"
+          "private",
+          "public",
+          "selected_repos"
         ],
         "type": "string",
+        "description": "Which repository visibilities get automatic reviews",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf569NextProjectScope",
+          "name": "UserEventPayloadOneOf568PreviousScope",
           "modelAsString": false,
           "values": [
             {
@@ -291192,12 +291144,16 @@
               "name": "All"
             },
             {
-              "value": "none",
-              "name": "None"
+              "value": "private",
+              "name": "PrivateValue"
             },
             {
-              "value": "selected",
-              "name": "Selected"
+              "value": "public",
+              "name": "PublicValue"
+            },
+            {
+              "value": "selected_repos",
+              "name": "SelectedRepos"
             }
           ]
         }
@@ -291211,39 +291167,6 @@
         "type": "string",
         "x-ms-enum": {
           "name": "UserEventPayloadOneOf569NextRepositoryScope",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "all",
-              "name": "All"
-            },
-            {
-              "value": "none",
-              "name": "None"
-            },
-            {
-              "value": "selected",
-              "name": "Selected"
-            }
-          ]
-        }
-      },
-      "UserEventPayloadOneOf569PreviousEnabled": {
-        "enum": [
-          false,
-          true
-        ],
-        "type": "boolean"
-      },
-      "UserEventPayloadOneOf569PreviousProjectScope": {
-        "enum": [
-          "all",
-          "none",
-          "selected"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "UserEventPayloadOneOf569PreviousProjectScope",
           "modelAsString": false,
           "values": [
             {
@@ -291294,6 +291217,32 @@
         ],
         "type": "boolean"
       },
+      "UserEventPayloadOneOf570NextProjectScope": {
+        "enum": [
+          "all",
+          "none",
+          "selected"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UserEventPayloadOneOf570NextProjectScope",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "all",
+              "name": "All"
+            },
+            {
+              "value": "none",
+              "name": "None"
+            },
+            {
+              "value": "selected",
+              "name": "Selected"
+            }
+          ]
+        }
+      },
       "UserEventPayloadOneOf570NextRepositoryScope": {
         "enum": [
           "all",
@@ -291320,19 +291269,38 @@
           ]
         }
       },
-      "UserEventPayloadOneOf570NextAttachScreenshots": {
-        "enum": [
-          false,
-          true
-        ],
-        "type": "boolean"
-      },
       "UserEventPayloadOneOf570PreviousEnabled": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
+      },
+      "UserEventPayloadOneOf570PreviousProjectScope": {
+        "enum": [
+          "all",
+          "none",
+          "selected"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UserEventPayloadOneOf570PreviousProjectScope",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "all",
+              "name": "All"
+            },
+            {
+              "value": "none",
+              "name": "None"
+            },
+            {
+              "value": "selected",
+              "name": "Selected"
+            }
+          ]
+        }
       },
       "UserEventPayloadOneOf570PreviousRepositoryScope": {
         "enum": [
@@ -291360,7 +291328,80 @@
           ]
         }
       },
-      "UserEventPayloadOneOf570PreviousAttachScreenshots": {
+      "UserEventPayloadOneOf571NextEnabled": {
+        "enum": [
+          false,
+          true
+        ],
+        "type": "boolean"
+      },
+      "UserEventPayloadOneOf571NextRepositoryScope": {
+        "enum": [
+          "all",
+          "none",
+          "selected"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UserEventPayloadOneOf571NextRepositoryScope",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "all",
+              "name": "All"
+            },
+            {
+              "value": "none",
+              "name": "None"
+            },
+            {
+              "value": "selected",
+              "name": "Selected"
+            }
+          ]
+        }
+      },
+      "UserEventPayloadOneOf571NextAttachScreenshots": {
+        "enum": [
+          false,
+          true
+        ],
+        "type": "boolean"
+      },
+      "UserEventPayloadOneOf571PreviousEnabled": {
+        "enum": [
+          false,
+          true
+        ],
+        "type": "boolean"
+      },
+      "UserEventPayloadOneOf571PreviousRepositoryScope": {
+        "enum": [
+          "all",
+          "none",
+          "selected"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UserEventPayloadOneOf571PreviousRepositoryScope",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "all",
+              "name": "All"
+            },
+            {
+              "value": "none",
+              "name": "None"
+            },
+            {
+              "value": "selected",
+              "name": "Selected"
+            }
+          ]
+        }
+      },
+      "UserEventPayloadOneOf571PreviousAttachScreenshots": {
         "enum": [
           false,
           true
@@ -292835,7 +292876,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf581AppClientAuthenticationUsedMethod": {
+      "UserEventPayloadOneOf582AppClientAuthenticationUsedMethod": {
         "enum": [
           "client_secret_basic",
           "client_secret_jwt",
@@ -292846,7 +292887,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf581AppClientAuthenticationUsedMethod",
+          "name": "UserEventPayloadOneOf582AppClientAuthenticationUsedMethod",
           "modelAsString": false,
           "values": [
             {
@@ -293502,21 +293543,21 @@
           ]
         }
       },
-      "UserEventPayloadOneOf582PolicyClaimsItemValuesItemWildcards": {
+      "UserEventPayloadOneOf583PolicyClaimsItemValuesItemWildcards": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf583AfterClaimsItemValuesItemWildcards": {
+      "UserEventPayloadOneOf584AfterClaimsItemValuesItemWildcards": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf583BeforeClaimsItemValuesItemWildcards": {
+      "UserEventPayloadOneOf584BeforeClaimsItemValuesItemWildcards": {
         "enum": [
           false,
           true
@@ -412489,86 +412530,6 @@
           }
         ]
       },
-      "UserEventPayloadOneOf562NextOneOf1Variant": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf562Next"
-          },
-          {
-            "required": [
-              "access"
-            ],
-            "type": "object",
-            "properties": {
-              "access": {
-                "$ref": "#/components/schemas/UserEventPayloadOneOf562NextOneOf1Access"
-              }
-            }
-          }
-        ]
-      },
-      "UserEventPayloadOneOf562NextOneOf2Variant": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf562Next"
-          },
-          {
-            "required": [
-              "access",
-              "limit"
-            ],
-            "type": "object",
-            "properties": {
-              "access": {
-                "$ref": "#/components/schemas/LimitedAccess"
-              },
-              "limit": {
-                "type": "string"
-              }
-            }
-          }
-        ]
-      },
-      "UserEventPayloadOneOf562PreviousOneOf1Variant": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf562Previous"
-          },
-          {
-            "required": [
-              "access"
-            ],
-            "type": "object",
-            "properties": {
-              "access": {
-                "$ref": "#/components/schemas/UserEventPayloadOneOf562PreviousOneOf1Access"
-              }
-            }
-          }
-        ]
-      },
-      "UserEventPayloadOneOf562PreviousOneOf2Variant": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf562Previous"
-          },
-          {
-            "required": [
-              "access",
-              "limit"
-            ],
-            "type": "object",
-            "properties": {
-              "access": {
-                "$ref": "#/components/schemas/LimitedAccess"
-              },
-              "limit": {
-                "type": "string"
-              }
-            }
-          }
-        ]
-      },
       "UserEventPayloadOneOf563NextOneOf1Variant": {
         "allOf": [
           {
@@ -412631,6 +412592,86 @@
         "allOf": [
           {
             "$ref": "#/components/schemas/UserEventPayloadOneOf563Previous"
+          },
+          {
+            "required": [
+              "access",
+              "limit"
+            ],
+            "type": "object",
+            "properties": {
+              "access": {
+                "$ref": "#/components/schemas/LimitedAccess"
+              },
+              "limit": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "UserEventPayloadOneOf564NextOneOf1Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf564Next"
+          },
+          {
+            "required": [
+              "access"
+            ],
+            "type": "object",
+            "properties": {
+              "access": {
+                "$ref": "#/components/schemas/UserEventPayloadOneOf564NextOneOf1Access"
+              }
+            }
+          }
+        ]
+      },
+      "UserEventPayloadOneOf564NextOneOf2Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf564Next"
+          },
+          {
+            "required": [
+              "access",
+              "limit"
+            ],
+            "type": "object",
+            "properties": {
+              "access": {
+                "$ref": "#/components/schemas/LimitedAccess"
+              },
+              "limit": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "UserEventPayloadOneOf564PreviousOneOf1Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf564Previous"
+          },
+          {
+            "required": [
+              "access"
+            ],
+            "type": "object",
+            "properties": {
+              "access": {
+                "$ref": "#/components/schemas/UserEventPayloadOneOf564PreviousOneOf1Access"
+              }
+            }
+          }
+        ]
+      },
+      "UserEventPayloadOneOf564PreviousOneOf2Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf564Previous"
           },
           {
             "required": [
@@ -444881,58 +444922,6 @@
         }
       }
     },
-    "UserEventPayloadOneOf562NextOneOf1": {
-      "required": [
-        "access"
-      ],
-      "type": "object",
-      "properties": {
-        "access": {
-          "$ref": "#/components/schemas/UserEventPayloadOneOf562NextOneOf1Access"
-        }
-      }
-    },
-    "UserEventPayloadOneOf562NextOneOf2": {
-      "required": [
-        "access",
-        "limit"
-      ],
-      "type": "object",
-      "properties": {
-        "access": {
-          "$ref": "#/components/schemas/LimitedAccess"
-        },
-        "limit": {
-          "type": "string"
-        }
-      }
-    },
-    "UserEventPayloadOneOf562PreviousOneOf1": {
-      "required": [
-        "access"
-      ],
-      "type": "object",
-      "properties": {
-        "access": {
-          "$ref": "#/components/schemas/UserEventPayloadOneOf562PreviousOneOf1Access"
-        }
-      }
-    },
-    "UserEventPayloadOneOf562PreviousOneOf2": {
-      "required": [
-        "access",
-        "limit"
-      ],
-      "type": "object",
-      "properties": {
-        "access": {
-          "$ref": "#/components/schemas/LimitedAccess"
-        },
-        "limit": {
-          "type": "string"
-        }
-      }
-    },
     "UserEventPayloadOneOf563NextOneOf1": {
       "required": [
         "access"
@@ -444971,6 +444960,58 @@
       }
     },
     "UserEventPayloadOneOf563PreviousOneOf2": {
+      "required": [
+        "access",
+        "limit"
+      ],
+      "type": "object",
+      "properties": {
+        "access": {
+          "$ref": "#/components/schemas/LimitedAccess"
+        },
+        "limit": {
+          "type": "string"
+        }
+      }
+    },
+    "UserEventPayloadOneOf564NextOneOf1": {
+      "required": [
+        "access"
+      ],
+      "type": "object",
+      "properties": {
+        "access": {
+          "$ref": "#/components/schemas/UserEventPayloadOneOf564NextOneOf1Access"
+        }
+      }
+    },
+    "UserEventPayloadOneOf564NextOneOf2": {
+      "required": [
+        "access",
+        "limit"
+      ],
+      "type": "object",
+      "properties": {
+        "access": {
+          "$ref": "#/components/schemas/LimitedAccess"
+        },
+        "limit": {
+          "type": "string"
+        }
+      }
+    },
+    "UserEventPayloadOneOf564PreviousOneOf1": {
+      "required": [
+        "access"
+      ],
+      "type": "object",
+      "properties": {
+        "access": {
+          "$ref": "#/components/schemas/UserEventPayloadOneOf564PreviousOneOf1Access"
+        }
+      }
+    },
+    "UserEventPayloadOneOf564PreviousOneOf2": {
       "required": [
         "access",
         "limit"
