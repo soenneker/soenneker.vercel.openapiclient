@@ -7,225 +7,39 @@ using System.IO;
 using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
-    /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf1"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf10"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf11"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf12"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf13"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf14"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf15"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf16"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf17"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf18"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf19"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf2"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf20"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf21"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf22"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf23"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf24"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf25"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf26"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf3"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf4"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf5"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf6"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf7"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf8"/>, <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf9"/>
-    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class UpdateFirewallConfigRequest : IComposedTypeWrapper, IParsable
-    , global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder {
-        // Preserve ambiguous union payloads without inventing a discriminator.
-        /// <summary>The complete payload when no unique typed union branch can be selected.</summary>
-        public global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode UnrecognizedValue { get; set; } = null!;
-        public global::System.Collections.Generic.IDictionary<string, object> AdditionalData { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
+    #pragma warning disable CS1591
+    public partial class UpdateFirewallConfigRequest : IAdditionalDataHolder, IParsable
+    #pragma warning restore CS1591
+    , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
+        // Track explicitly assigned nulls separately from absent properties.
+        private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
 
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf1"/></summary>
+        public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
+        {
+            if (parseNode.GetChildNode("action") is null) { _explicitNullValueAction = default!; _explicitNullProperties?.Remove("action"); }
+            else if (parseNode.GetChildNode("action") is { } nullNodeAction && nullNodeAction.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Action = null;
+        }
+
+        /// <summary>The action property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf1? UpdateFirewallConfigRequestOneOf1 { get; set; }
+        public string? Action { get => _explicitNullValueAction; set { _explicitNullValueAction = value; AdditionalData?.Remove("action"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("action"); else _explicitNullProperties?.Remove("action"); } }
+        private string? _explicitNullValueAction = default!;
 #nullable restore
 #else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf1 UpdateFirewallConfigRequestOneOf1 { get; set; }
+        public string Action { get => _explicitNullValueAction; set { _explicitNullValueAction = value; AdditionalData?.Remove("action"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("action"); else _explicitNullProperties?.Remove("action"); } }
+        private string _explicitNullValueAction = default!;
 #endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf10"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf10? UpdateFirewallConfigRequestOneOf10 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf10 UpdateFirewallConfigRequestOneOf10 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf11"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf11? UpdateFirewallConfigRequestOneOf11 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf11 UpdateFirewallConfigRequestOneOf11 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf12"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf12? UpdateFirewallConfigRequestOneOf12 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf12 UpdateFirewallConfigRequestOneOf12 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf13"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf13? UpdateFirewallConfigRequestOneOf13 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf13 UpdateFirewallConfigRequestOneOf13 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf14"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf14? UpdateFirewallConfigRequestOneOf14 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf14 UpdateFirewallConfigRequestOneOf14 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf15"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf15? UpdateFirewallConfigRequestOneOf15 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf15 UpdateFirewallConfigRequestOneOf15 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf16"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf16? UpdateFirewallConfigRequestOneOf16 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf16 UpdateFirewallConfigRequestOneOf16 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf17"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf17? UpdateFirewallConfigRequestOneOf17 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf17 UpdateFirewallConfigRequestOneOf17 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf18"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf18? UpdateFirewallConfigRequestOneOf18 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf18 UpdateFirewallConfigRequestOneOf18 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf19"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf19? UpdateFirewallConfigRequestOneOf19 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf19 UpdateFirewallConfigRequestOneOf19 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf2"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf2? UpdateFirewallConfigRequestOneOf2 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf2 UpdateFirewallConfigRequestOneOf2 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf20"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf20? UpdateFirewallConfigRequestOneOf20 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf20 UpdateFirewallConfigRequestOneOf20 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf21"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf21? UpdateFirewallConfigRequestOneOf21 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf21 UpdateFirewallConfigRequestOneOf21 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf22"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf22? UpdateFirewallConfigRequestOneOf22 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf22 UpdateFirewallConfigRequestOneOf22 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf23"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf23? UpdateFirewallConfigRequestOneOf23 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf23 UpdateFirewallConfigRequestOneOf23 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf24"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf24? UpdateFirewallConfigRequestOneOf24 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf24 UpdateFirewallConfigRequestOneOf24 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf25"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf25? UpdateFirewallConfigRequestOneOf25 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf25 UpdateFirewallConfigRequestOneOf25 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf26"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf26? UpdateFirewallConfigRequestOneOf26 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf26 UpdateFirewallConfigRequestOneOf26 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf3"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf3? UpdateFirewallConfigRequestOneOf3 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf3 UpdateFirewallConfigRequestOneOf3 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf4"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf4? UpdateFirewallConfigRequestOneOf4 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf4 UpdateFirewallConfigRequestOneOf4 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf5"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf5? UpdateFirewallConfigRequestOneOf5 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf5 UpdateFirewallConfigRequestOneOf5 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf6"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf6? UpdateFirewallConfigRequestOneOf6 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf6 UpdateFirewallConfigRequestOneOf6 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf7"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf7? UpdateFirewallConfigRequestOneOf7 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf7 UpdateFirewallConfigRequestOneOf7 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf8"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf8? UpdateFirewallConfigRequestOneOf8 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf8 UpdateFirewallConfigRequestOneOf8 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf9"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf9? UpdateFirewallConfigRequestOneOf9 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf9 UpdateFirewallConfigRequestOneOf9 { get; set; }
-#endif
+        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
+        public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>
+        /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequest"/> and sets the default values.
+        /// </summary>
+        public UpdateFirewallConfigRequest()
+        {
+            AdditionalData = new Dictionary<string, object>();
+        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -234,197 +48,27 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public static global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequest CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
-            var result = new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequest();
-            if("UpdateFirewallConfigRequestOneOf1".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            var mappingValue = parseNode.GetChildNode("action")?.GetStringValue();
+            return mappingValue switch
             {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf10".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf11".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf12".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf13".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf14".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf15".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf16".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf17".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf18".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf19".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf2".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf20".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf21".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf22".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf23".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf24".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf25".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf26".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf3".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf4".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf5".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf6".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf7".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf8".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("UpdateFirewallConfigRequestOneOf9".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            
-            var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema70503(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema70923(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema71117(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema71122(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema71127(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema71205(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema71283(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema71288(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema71302(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema70508(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema70513(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema70638(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema70758(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema70763(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema70768(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema70794(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema70799(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema70816(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema70833(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema70928(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema70950(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema70974(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema70979(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema70998(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema71017(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema71022(unionPayload) } : null;
-            bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
-            bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
-            bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
-            bool? matchesUnionBranch3 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![3] : (bool?)false;
-            bool? matchesUnionBranch4 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![4] : (bool?)false;
-            bool? matchesUnionBranch5 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![5] : (bool?)false;
-            bool? matchesUnionBranch6 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![6] : (bool?)false;
-            bool? matchesUnionBranch7 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![7] : (bool?)false;
-            bool? matchesUnionBranch8 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![8] : (bool?)false;
-            bool? matchesUnionBranch9 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![9] : (bool?)false;
-            bool? matchesUnionBranch10 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![10] : (bool?)false;
-            bool? matchesUnionBranch11 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![11] : (bool?)false;
-            bool? matchesUnionBranch12 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![12] : (bool?)false;
-            bool? matchesUnionBranch13 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![13] : (bool?)false;
-            bool? matchesUnionBranch14 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![14] : (bool?)false;
-            bool? matchesUnionBranch15 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![15] : (bool?)false;
-            bool? matchesUnionBranch16 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![16] : (bool?)false;
-            bool? matchesUnionBranch17 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![17] : (bool?)false;
-            bool? matchesUnionBranch18 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![18] : (bool?)false;
-            bool? matchesUnionBranch19 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![19] : (bool?)false;
-            bool? matchesUnionBranch20 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![20] : (bool?)false;
-            bool? matchesUnionBranch21 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![21] : (bool?)false;
-            bool? matchesUnionBranch22 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![22] : (bool?)false;
-            bool? matchesUnionBranch23 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![23] : (bool?)false;
-            bool? matchesUnionBranch24 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![24] : (bool?)false;
-            bool? matchesUnionBranch25 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![25] : (bool?)false;
-            int matchingUnionBranches = 0;
-            if (matchesUnionBranch0 != false) matchingUnionBranches++;
-            if (matchesUnionBranch1 != false) matchingUnionBranches++;
-            if (matchesUnionBranch2 != false) matchingUnionBranches++;
-            if (matchesUnionBranch3 != false) matchingUnionBranches++;
-            if (matchesUnionBranch4 != false) matchingUnionBranches++;
-            if (matchesUnionBranch5 != false) matchingUnionBranches++;
-            if (matchesUnionBranch6 != false) matchingUnionBranches++;
-            if (matchesUnionBranch7 != false) matchingUnionBranches++;
-            if (matchesUnionBranch8 != false) matchingUnionBranches++;
-            if (matchesUnionBranch9 != false) matchingUnionBranches++;
-            if (matchesUnionBranch10 != false) matchingUnionBranches++;
-            if (matchesUnionBranch11 != false) matchingUnionBranches++;
-            if (matchesUnionBranch12 != false) matchingUnionBranches++;
-            if (matchesUnionBranch13 != false) matchingUnionBranches++;
-            if (matchesUnionBranch14 != false) matchingUnionBranches++;
-            if (matchesUnionBranch15 != false) matchingUnionBranches++;
-            if (matchesUnionBranch16 != false) matchingUnionBranches++;
-            if (matchesUnionBranch17 != false) matchingUnionBranches++;
-            if (matchesUnionBranch18 != false) matchingUnionBranches++;
-            if (matchesUnionBranch19 != false) matchingUnionBranches++;
-            if (matchesUnionBranch20 != false) matchingUnionBranches++;
-            if (matchesUnionBranch21 != false) matchingUnionBranches++;
-            if (matchesUnionBranch22 != false) matchingUnionBranches++;
-            if (matchesUnionBranch23 != false) matchingUnionBranches++;
-            if (matchesUnionBranch24 != false) matchingUnionBranches++;
-            if (matchesUnionBranch25 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.UpdateFirewallConfigRequestOneOf1 == null && result.UpdateFirewallConfigRequestOneOf10 == null && result.UpdateFirewallConfigRequestOneOf11 == null && result.UpdateFirewallConfigRequestOneOf12 == null && result.UpdateFirewallConfigRequestOneOf13 == null && result.UpdateFirewallConfigRequestOneOf14 == null && result.UpdateFirewallConfigRequestOneOf15 == null && result.UpdateFirewallConfigRequestOneOf16 == null && result.UpdateFirewallConfigRequestOneOf17 == null && result.UpdateFirewallConfigRequestOneOf18 == null && result.UpdateFirewallConfigRequestOneOf19 == null && result.UpdateFirewallConfigRequestOneOf2 == null && result.UpdateFirewallConfigRequestOneOf20 == null && result.UpdateFirewallConfigRequestOneOf21 == null && result.UpdateFirewallConfigRequestOneOf22 == null && result.UpdateFirewallConfigRequestOneOf23 == null && result.UpdateFirewallConfigRequestOneOf24 == null && result.UpdateFirewallConfigRequestOneOf25 == null && result.UpdateFirewallConfigRequestOneOf26 == null && result.UpdateFirewallConfigRequestOneOf3 == null && result.UpdateFirewallConfigRequestOneOf4 == null && result.UpdateFirewallConfigRequestOneOf5 == null && result.UpdateFirewallConfigRequestOneOf6 == null && result.UpdateFirewallConfigRequestOneOf7 == null && result.UpdateFirewallConfigRequestOneOf8 == null && result.UpdateFirewallConfigRequestOneOf9 == null;
-            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf1 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf1(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf2 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf2(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf3 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf3(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch3 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf4 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf4(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch4 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf5 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf5(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch5 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf6 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf6(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch6 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf7 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf7(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch7 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf8 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf8(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch8 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf9 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf9(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch9 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf10 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf10(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch10 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf11 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf11(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch11 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf12 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf12(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch12 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf13 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf13(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch13 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf14 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf14(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch14 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf15 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf15(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch15 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf16 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf16(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch16 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf17 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf17(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch17 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf18 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf18(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch18 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf19 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf19(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch19 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf20 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf20(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch20 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf21 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf21(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch21 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf22 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf22(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch22 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf23 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf23(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch23 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf24 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf24(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch24 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf25 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf25(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch25 == true && matchingUnionBranches == 1) result.UpdateFirewallConfigRequestOneOf26 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf26(), parseNode);
-            if (result.UpdateFirewallConfigRequestOneOf1 == null && result.UpdateFirewallConfigRequestOneOf10 == null && result.UpdateFirewallConfigRequestOneOf11 == null && result.UpdateFirewallConfigRequestOneOf12 == null && result.UpdateFirewallConfigRequestOneOf13 == null && result.UpdateFirewallConfigRequestOneOf14 == null && result.UpdateFirewallConfigRequestOneOf15 == null && result.UpdateFirewallConfigRequestOneOf16 == null && result.UpdateFirewallConfigRequestOneOf17 == null && result.UpdateFirewallConfigRequestOneOf18 == null && result.UpdateFirewallConfigRequestOneOf19 == null && result.UpdateFirewallConfigRequestOneOf2 == null && result.UpdateFirewallConfigRequestOneOf20 == null && result.UpdateFirewallConfigRequestOneOf21 == null && result.UpdateFirewallConfigRequestOneOf22 == null && result.UpdateFirewallConfigRequestOneOf23 == null && result.UpdateFirewallConfigRequestOneOf24 == null && result.UpdateFirewallConfigRequestOneOf25 == null && result.UpdateFirewallConfigRequestOneOf26 == null && result.UpdateFirewallConfigRequestOneOf3 == null && result.UpdateFirewallConfigRequestOneOf4 == null && result.UpdateFirewallConfigRequestOneOf5 == null && result.UpdateFirewallConfigRequestOneOf6 == null && result.UpdateFirewallConfigRequestOneOf7 == null && result.UpdateFirewallConfigRequestOneOf8 == null && result.UpdateFirewallConfigRequestOneOf9 == null) result.UnrecognizedValue = unionPayload;
-return result;
+                "botId.toggle" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf15Variant(),
+                "crs.disable" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf9Variant(),
+                "crs.update" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf8Variant(),
+                "firewallEnabled" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf3Variant(),
+                "ip.insert" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf10Variant(),
+                "ip.remove" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf12Variant(),
+                "ip.update" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf11Variant(),
+                "logHeaders.update" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf16Variant(),
+                "managedRuleGroup.update" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf14Variant(),
+                "managedRules.update" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf13Variant(),
+                "rules.insert" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf4Variant(),
+                "rules.priority" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf7Variant(),
+                "rules.remove" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf6Variant(),
+                "rules.update" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf5Variant(),
+                "rulesetAction.remove" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf2Variant(),
+                "rulesetAction.update" => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf1Variant(),
+                _ => new global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequest(),
+            };
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -432,113 +76,10 @@ return result;
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawFields) { var fields = new global::System.Collections.Generic.Dictionary<string, global::System.Action<IParseNode>>(); foreach (var entry in rawFields.GetValue()) fields[entry.Key] = _ => { }; return fields; }
-
-            if(UpdateFirewallConfigRequestOneOf1 != null)
+            return new Dictionary<string, Action<IParseNode>>
             {
-                return UpdateFirewallConfigRequestOneOf1.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf10 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf10.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf11 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf11.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf12 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf12.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf13 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf13.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf14 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf14.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf15 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf15.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf16 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf16.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf17 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf17.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf18 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf18.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf19 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf19.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf2 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf2.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf20 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf20.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf21 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf21.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf22 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf22.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf23 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf23.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf24 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf24.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf25 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf25.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf26 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf26.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf3 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf3.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf4 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf4.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf5 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf5.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf6 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf6.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf7 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf7.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf8 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf8.GetFieldDeserializers();
-            }
-            else if(UpdateFirewallConfigRequestOneOf9 != null)
-            {
-                return UpdateFirewallConfigRequestOneOf9.GetFieldDeserializers();
-            }
-            return new Dictionary<string, Action<IParseNode>>();
+                { "action", n => { Action = n.GetStringValue(); } },
+            };
         }
         /// <summary>
         /// Serializes information the current object
@@ -546,193 +87,10 @@ return result;
         /// <param name="writer">Serialization writer to use to serialize this model</param>
         public virtual void Serialize(ISerializationWriter writer)
         {
-            if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (UpdateFirewallConfigRequestOneOf1 == null && UpdateFirewallConfigRequestOneOf10 == null && UpdateFirewallConfigRequestOneOf11 == null && UpdateFirewallConfigRequestOneOf12 == null && UpdateFirewallConfigRequestOneOf13 == null && UpdateFirewallConfigRequestOneOf14 == null && UpdateFirewallConfigRequestOneOf15 == null && UpdateFirewallConfigRequestOneOf16 == null && UpdateFirewallConfigRequestOneOf17 == null && UpdateFirewallConfigRequestOneOf18 == null && UpdateFirewallConfigRequestOneOf19 == null && UpdateFirewallConfigRequestOneOf2 == null && UpdateFirewallConfigRequestOneOf20 == null && UpdateFirewallConfigRequestOneOf21 == null && UpdateFirewallConfigRequestOneOf22 == null && UpdateFirewallConfigRequestOneOf23 == null && UpdateFirewallConfigRequestOneOf24 == null && UpdateFirewallConfigRequestOneOf25 == null && UpdateFirewallConfigRequestOneOf26 == null && UpdateFirewallConfigRequestOneOf3 == null && UpdateFirewallConfigRequestOneOf4 == null && UpdateFirewallConfigRequestOneOf5 == null && UpdateFirewallConfigRequestOneOf6 == null && UpdateFirewallConfigRequestOneOf7 == null && UpdateFirewallConfigRequestOneOf8 == null && UpdateFirewallConfigRequestOneOf9 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
-            int selectedUnionBranches = 0;
-            if (UpdateFirewallConfigRequestOneOf1 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf10 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf11 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf12 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf13 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf14 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf15 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf16 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf17 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf18 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf19 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf2 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf20 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf21 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf22 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf23 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf24 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf25 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf26 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf3 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf4 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf5 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf6 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf7 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf8 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf9 != null) selectedUnionBranches++;
-            if (UpdateFirewallConfigRequestOneOf1 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf1); return; }
-            if (UpdateFirewallConfigRequestOneOf10 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf10 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf10); return; }
-            if (UpdateFirewallConfigRequestOneOf11 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf11 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf11); return; }
-            if (UpdateFirewallConfigRequestOneOf12 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf12 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf12); return; }
-            if (UpdateFirewallConfigRequestOneOf13 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf13 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf13); return; }
-            if (UpdateFirewallConfigRequestOneOf14 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf14 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf14); return; }
-            if (UpdateFirewallConfigRequestOneOf15 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf15 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf15); return; }
-            if (UpdateFirewallConfigRequestOneOf16 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf16 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf16); return; }
-            if (UpdateFirewallConfigRequestOneOf17 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf17 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf17); return; }
-            if (UpdateFirewallConfigRequestOneOf18 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf18 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf18); return; }
-            if (UpdateFirewallConfigRequestOneOf19 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf19 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf19); return; }
-            if (UpdateFirewallConfigRequestOneOf2 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf2 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf2); return; }
-            if (UpdateFirewallConfigRequestOneOf20 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf20 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf20); return; }
-            if (UpdateFirewallConfigRequestOneOf21 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf21 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf21); return; }
-            if (UpdateFirewallConfigRequestOneOf22 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf22 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf22); return; }
-            if (UpdateFirewallConfigRequestOneOf23 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf23 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf23); return; }
-            if (UpdateFirewallConfigRequestOneOf24 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf24 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf24); return; }
-            if (UpdateFirewallConfigRequestOneOf25 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf25 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf25); return; }
-            if (UpdateFirewallConfigRequestOneOf26 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf26 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf26); return; }
-            if (UpdateFirewallConfigRequestOneOf3 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf3 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf3); return; }
-            if (UpdateFirewallConfigRequestOneOf4 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf4 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf4); return; }
-            if (UpdateFirewallConfigRequestOneOf5 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf5 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf5); return; }
-            if (UpdateFirewallConfigRequestOneOf6 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf6 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf6); return; }
-            if (UpdateFirewallConfigRequestOneOf7 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf7 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf7); return; }
-            if (UpdateFirewallConfigRequestOneOf8 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf8 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf8); return; }
-            if (UpdateFirewallConfigRequestOneOf9 != null && selectedUnionBranches == 1) { if (UpdateFirewallConfigRequestOneOf9 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateFirewallConfigRequestOneOf9); return; }
-
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            if(UpdateFirewallConfigRequestOneOf1 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf1>(null, UpdateFirewallConfigRequestOneOf1);
-            }
-            else if(UpdateFirewallConfigRequestOneOf10 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf10 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf10>(null, UpdateFirewallConfigRequestOneOf10);
-            }
-            else if(UpdateFirewallConfigRequestOneOf11 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf11 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf11>(null, UpdateFirewallConfigRequestOneOf11);
-            }
-            else if(UpdateFirewallConfigRequestOneOf12 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf12 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf12>(null, UpdateFirewallConfigRequestOneOf12);
-            }
-            else if(UpdateFirewallConfigRequestOneOf13 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf13 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf13>(null, UpdateFirewallConfigRequestOneOf13);
-            }
-            else if(UpdateFirewallConfigRequestOneOf14 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf14 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf14>(null, UpdateFirewallConfigRequestOneOf14);
-            }
-            else if(UpdateFirewallConfigRequestOneOf15 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf15 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf15>(null, UpdateFirewallConfigRequestOneOf15);
-            }
-            else if(UpdateFirewallConfigRequestOneOf16 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf16 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf16>(null, UpdateFirewallConfigRequestOneOf16);
-            }
-            else if(UpdateFirewallConfigRequestOneOf17 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf17 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf17>(null, UpdateFirewallConfigRequestOneOf17);
-            }
-            else if(UpdateFirewallConfigRequestOneOf18 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf18 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf18>(null, UpdateFirewallConfigRequestOneOf18);
-            }
-            else if(UpdateFirewallConfigRequestOneOf19 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf19 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf19>(null, UpdateFirewallConfigRequestOneOf19);
-            }
-            else if(UpdateFirewallConfigRequestOneOf2 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf2 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf2>(null, UpdateFirewallConfigRequestOneOf2);
-            }
-            else if(UpdateFirewallConfigRequestOneOf20 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf20 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf20>(null, UpdateFirewallConfigRequestOneOf20);
-            }
-            else if(UpdateFirewallConfigRequestOneOf21 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf21 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf21>(null, UpdateFirewallConfigRequestOneOf21);
-            }
-            else if(UpdateFirewallConfigRequestOneOf22 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf22 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf22>(null, UpdateFirewallConfigRequestOneOf22);
-            }
-            else if(UpdateFirewallConfigRequestOneOf23 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf23 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf23>(null, UpdateFirewallConfigRequestOneOf23);
-            }
-            else if(UpdateFirewallConfigRequestOneOf24 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf24 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf24>(null, UpdateFirewallConfigRequestOneOf24);
-            }
-            else if(UpdateFirewallConfigRequestOneOf25 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf25 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf25>(null, UpdateFirewallConfigRequestOneOf25);
-            }
-            else if(UpdateFirewallConfigRequestOneOf26 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf26 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf26>(null, UpdateFirewallConfigRequestOneOf26);
-            }
-            else if(UpdateFirewallConfigRequestOneOf3 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf3 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf3>(null, UpdateFirewallConfigRequestOneOf3);
-            }
-            else if(UpdateFirewallConfigRequestOneOf4 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf4 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf4>(null, UpdateFirewallConfigRequestOneOf4);
-            }
-            else if(UpdateFirewallConfigRequestOneOf5 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf5 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf5>(null, UpdateFirewallConfigRequestOneOf5);
-            }
-            else if(UpdateFirewallConfigRequestOneOf6 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf6 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf6>(null, UpdateFirewallConfigRequestOneOf6);
-            }
-            else if(UpdateFirewallConfigRequestOneOf7 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf7 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf7>(null, UpdateFirewallConfigRequestOneOf7);
-            }
-            else if(UpdateFirewallConfigRequestOneOf8 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf8 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf8>(null, UpdateFirewallConfigRequestOneOf8);
-            }
-            else if(UpdateFirewallConfigRequestOneOf9 != null)
-            {
-                if (UpdateFirewallConfigRequestOneOf9 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateFirewallConfigRequestOneOf9>(null, UpdateFirewallConfigRequestOneOf9);
-            }
+            writer.WriteStringValue("action", Action);
+            if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteAdditionalData(AdditionalData);
         }
     }
 }

@@ -51,12 +51,12 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>The value property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfigRequestRulesItemConditionGroupItemConditionsItemValue? Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfigRequestRulesItemConditionGroupItemConditionsItemValue? _explicitNullValueValue = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.ModifyTeamFirewallConfigDraftRequestOneOf10ValueConditionGroupItemConditionsItemValue? Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.ModifyTeamFirewallConfigDraftRequestOneOf10ValueConditionGroupItemConditionsItemValue? _explicitNullValueValue = default!;
 #nullable restore
 #else
-        public global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfigRequestRulesItemConditionGroupItemConditionsItemValue Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfigRequestRulesItemConditionGroupItemConditionsItemValue _explicitNullValueValue = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.ModifyTeamFirewallConfigDraftRequestOneOf10ValueConditionGroupItemConditionsItemValue Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.ModifyTeamFirewallConfigDraftRequestOneOf10ValueConditionGroupItemConditionsItemValue _explicitNullValueValue = default!;
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -80,7 +80,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "neg", n => { Neg = n.GetBoolValue(); } },
                 { "op", n => { Op = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfigRequestRulesItemConditionGroupItemConditionsItemOp>(); } },
                 { "type", n => { Type = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfigRequestRulesItemConditionGroupItemConditionsItemType>(); } },
-                { "value", n => { Value = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfigRequestRulesItemConditionGroupItemConditionsItemValue>(global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfigRequestRulesItemConditionGroupItemConditionsItemValue.CreateFromDiscriminatorValue); } },
+                { "value", n => { Value = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ModifyTeamFirewallConfigDraftRequestOneOf10ValueConditionGroupItemConditionsItemValue>(global::Soenneker.Vercel.OpenApiClient.Models.ModifyTeamFirewallConfigDraftRequestOneOf10ValueConditionGroupItemConditionsItemValue.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -94,7 +94,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteBoolValue("neg", Neg);
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfigRequestRulesItemConditionGroupItemConditionsItemOp>("op", Op);
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfigRequestRulesItemConditionGroupItemConditionsItemType>("type", Type);
-            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfigRequestRulesItemConditionGroupItemConditionsItemValue>("value", Value);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ModifyTeamFirewallConfigDraftRequestOneOf10ValueConditionGroupItemConditionsItemValue>("value", Value);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

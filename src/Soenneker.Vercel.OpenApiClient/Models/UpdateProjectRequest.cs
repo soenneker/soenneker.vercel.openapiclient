@@ -207,7 +207,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>Opt-in to production toolbar on the project level</summary>
         public bool? EnableProductionFeedback { get => _explicitNullValueEnableProductionFeedback; set { _explicitNullValueEnableProductionFeedback = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enableProductionFeedback"); else _explicitNullProperties?.Remove("enableProductionFeedback"); } }
         private bool? _explicitNullValueEnableProductionFeedback = default!;
-        /// <summary>The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the \&quot;Other\&quot; preset and Vercel does not detect the framework.</summary>
+        /// <summary>The framework for this project. If you do not send this field, the project keeps its current framework. If you send `null`, the project uses the &quot;Other&quot; preset and Vercel does not detect the framework.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Vercel.OpenApiClient.Models.UpdateProjectRequestFramework? Framework { get => _explicitNullValueFramework; set { _explicitNullValueFramework = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("framework"); else _explicitNullProperties?.Remove("framework"); } }
@@ -389,10 +389,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public List<string> SkewProtectionAllowedDomains { get => _explicitNullValueSkewProtectionAllowedDomains; set { _explicitNullValueSkewProtectionAllowedDomains = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skewProtectionAllowedDomains"); else _explicitNullProperties?.Remove("skewProtectionAllowedDomains"); } }
         private List<string> _explicitNullValueSkewProtectionAllowedDomains = default!;
 #endif
-        /// <summary>Deployments created before this absolute datetime have Skew Protection disabled. Value is in milliseconds since epoch to match \&quot;createdAt\&quot; fields.</summary>
+        /// <summary>Deployments created before this absolute datetime have Skew Protection disabled. Value is in milliseconds since epoch to match &quot;createdAt&quot; fields.</summary>
         public int? SkewProtectionBoundaryAt { get => _explicitNullValueSkewProtectionBoundaryAt; set { _explicitNullValueSkewProtectionBoundaryAt = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skewProtectionBoundaryAt"); else _explicitNullProperties?.Remove("skewProtectionBoundaryAt"); } }
         private int? _explicitNullValueSkewProtectionBoundaryAt = default!;
-        /// <summary>Deployments created before this rolling window have Skew Protection disabled. Value is in seconds to match \&quot;revalidate\&quot; fields.</summary>
+        /// <summary>Deployments created before this rolling window have Skew Protection disabled. Value is in seconds to match &quot;revalidate&quot; fields.</summary>
         public int? SkewProtectionMaxAge { get => _explicitNullValueSkewProtectionMaxAge; set { _explicitNullValueSkewProtectionMaxAge = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skewProtectionMaxAge"); else _explicitNullProperties?.Remove("skewProtectionMaxAge"); } }
         private int? _explicitNullValueSkewProtectionMaxAge = default!;
         /// <summary>Opts-out of the message prompting a CLI user to connect a Git repository in `vercel link`.</summary>

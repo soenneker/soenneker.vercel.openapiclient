@@ -39,6 +39,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("project") is { } nullNodeProject && nullNodeProject.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Project = null;
             if (parseNode.GetChildNode("project_id") is null) { _explicitNullValueProjectId = default!; _explicitNullProperties?.Remove("project_id"); }
             else if (parseNode.GetChildNode("project_id") is { } nullNodeProjectId && nullNodeProjectId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectId = null;
+            if (parseNode.GetChildNode("project_tier") is null) { _explicitNullValueProjectTier = default!; _explicitNullProperties?.Remove("project_tier"); }
+            else if (parseNode.GetChildNode("project_tier") is { } nullNodeProjectTier && nullNodeProjectTier.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectTier = null;
             if (parseNode.GetChildNode("scope") is null) { _explicitNullValueScope = default!; _explicitNullProperties?.Remove("scope"); }
             else if (parseNode.GetChildNode("scope") is { } nullNodeScope && nullNodeScope.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Scope = null;
             if (parseNode.GetChildNode("sub") is null) { _explicitNullValueSub = default!; _explicitNullProperties?.Remove("sub"); }
@@ -157,6 +159,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public string ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("project_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_id"); else _explicitNullProperties?.Remove("project_id"); } }
         private string _explicitNullValueProjectId = default!;
 #endif
+        /// <summary>The project_tier property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ProjectTier { get => _explicitNullValueProjectTier; set { _explicitNullValueProjectTier = value; AdditionalData?.Remove("project_tier"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_tier"); else _explicitNullProperties?.Remove("project_tier"); } }
+        private string? _explicitNullValueProjectTier = default!;
+#nullable restore
+#else
+        public string ProjectTier { get => _explicitNullValueProjectTier; set { _explicitNullValueProjectTier = value; AdditionalData?.Remove("project_tier"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project_tier"); else _explicitNullProperties?.Remove("project_tier"); } }
+        private string _explicitNullValueProjectTier = default!;
+#endif
         /// <summary>The scope property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -200,7 +212,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "aud", n => { Aud = n.GetStringValue(); } },
                 { "custom_environment_id", n => { CustomEnvironmentId = n.GetStringValue(); } },
@@ -213,6 +225,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "plan", n => { Plan = n.GetStringValue(); } },
                 { "project", n => { Project = n.GetStringValue(); } },
                 { "project_id", n => { ProjectId = n.GetStringValue(); } },
+                { "project_tier", n => { ProjectTier = n.GetStringValue(); } },
                 { "scope", n => { Scope = n.GetStringValue(); } },
                 { "sub", n => { Sub = n.GetStringValue(); } },
             };
@@ -235,6 +248,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteStringValue("plan", Plan);
             writer.WriteStringValue("project", Project);
             writer.WriteStringValue("project_id", ProjectId);
+            writer.WriteStringValue("project_tier", ProjectTier);
             writer.WriteStringValue("scope", Scope);
             writer.WriteStringValue("sub", Sub);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

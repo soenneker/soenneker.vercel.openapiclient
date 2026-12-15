@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
+    /// <summary>Rolling releases v2 owns the project</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum V2Version
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "v2")]
         #pragma warning disable CS1591

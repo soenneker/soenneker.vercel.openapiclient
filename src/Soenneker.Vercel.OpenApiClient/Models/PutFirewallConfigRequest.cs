@@ -35,7 +35,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("rulesets") is { } nullNodeRulesets && nullNodeRulesets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Rulesets = null;
         }
 
-        /// <summary>The botIdEnabled property</summary>
+        /// <summary>Enable BotID Deep Analysis on Pro or Enterprise. When omitted, the existing setting is preserved. This field is ignored on Hobby, where Basic BotID is available.</summary>
         public bool? BotIdEnabled { get => _explicitNullValueBotIdEnabled; set { _explicitNullValueBotIdEnabled = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("botIdEnabled"); else _explicitNullProperties?.Remove("botIdEnabled"); } }
         private bool? _explicitNullValueBotIdEnabled = default!;
         /// <summary>Custom Ruleset</summary>

@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Vercel.OpenApiClient.V2.Projects.Item.Checks;
 using Soenneker.Vercel.OpenApiClient.V2.Projects.Item.FeatureFlags;
+using Soenneker.Vercel.OpenApiClient.V2.Projects.Item.RollingRelease;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -25,6 +26,11 @@ namespace Soenneker.Vercel.OpenApiClient.V2.Projects.Item
         public global::Soenneker.Vercel.OpenApiClient.V2.Projects.Item.FeatureFlags.FeatureFlagsRequestBuilder FeatureFlags
         {
             get => new global::Soenneker.Vercel.OpenApiClient.V2.Projects.Item.FeatureFlags.FeatureFlagsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The rollingRelease property</summary>
+        public global::Soenneker.Vercel.OpenApiClient.V2.Projects.Item.RollingRelease.RollingReleaseRequestBuilder RollingRelease
+        {
+            get => new global::Soenneker.Vercel.OpenApiClient.V2.Projects.Item.RollingRelease.RollingReleaseRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.V2.Projects.Item.WithProjectIdOrNameItemRequestBuilder"/> and sets the default values.

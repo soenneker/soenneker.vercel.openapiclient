@@ -12,17 +12,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         Deny,
         #pragma warning restore CS1591
-        [EnumMember(Value = "challenge")]
-        #pragma warning disable CS1591
-        Challenge,
-        #pragma warning restore CS1591
         [EnumMember(Value = "log")]
         #pragma warning disable CS1591
         Log,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "allow")]
-        #pragma warning disable CS1591
-        Allow,
         #pragma warning restore CS1591
     }
 }

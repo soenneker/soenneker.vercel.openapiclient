@@ -121,7 +121,7 @@ namespace Soenneker.Vercel.OpenApiClient.V2.VercelCi.Invocations
             public string AuthorGitHubId { get; set; }
             #pragma warning restore CS1591
 #endif
-            /// <summary>Branch name (e.g., \&quot;main\&quot;).</summary>
+            /// <summary>Branch name (e.g., &quot;main&quot;).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("branchName")]
@@ -165,10 +165,10 @@ namespace Soenneker.Vercel.OpenApiClient.V2.VercelCi.Invocations
             /// <summary>Number of results per page (default: 20, max: 100).</summary>
             [QueryParameter("limit")]
             public double? Limit { get; set; }
-            /// <summary>Repository provider (e.g., \&quot;github\&quot;).</summary>
+            /// <summary>Repository provider (e.g., &quot;github&quot;).</summary>
             [QueryParameter("provider")]
             public global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationsProviderParameter? Provider { get; set; }
-            /// <summary>Repository slug (e.g., \&quot;vercel/next.js\&quot;).</summary>
+            /// <summary>Repository slug (e.g., &quot;vercel/next.js&quot;).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("repository")]

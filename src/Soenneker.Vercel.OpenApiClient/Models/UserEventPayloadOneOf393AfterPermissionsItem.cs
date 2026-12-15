@@ -36,6 +36,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         ReadWriteColonAiGatewayGuardrails,
         #pragma warning restore CS1591
+        [EnumMember(Value = "read-write:ai-gateway-own-budget")]
+        #pragma warning disable CS1591
+        ReadWriteColonAiGatewayOwnBudget,
+        #pragma warning restore CS1591
         [EnumMember(Value = "read-write:ai-gateway-private-models")]
         #pragma warning disable CS1591
         ReadWriteColonAiGatewayPrivateModels,

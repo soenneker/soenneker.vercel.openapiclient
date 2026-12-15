@@ -6,6 +6,7 @@ using Soenneker.Vercel.OpenApiClient.V1.Security.Firewall.AttackStatus;
 using Soenneker.Vercel.OpenApiClient.V1.Security.Firewall.Bypass;
 using Soenneker.Vercel.OpenApiClient.V1.Security.Firewall.Config;
 using Soenneker.Vercel.OpenApiClient.V1.Security.Firewall.Events;
+using Soenneker.Vercel.OpenApiClient.V1.Security.Firewall.TeamConfig;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -37,6 +38,11 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Security.Firewall
         public global::Soenneker.Vercel.OpenApiClient.V1.Security.Firewall.Events.EventsRequestBuilder Events
         {
             get => new global::Soenneker.Vercel.OpenApiClient.V1.Security.Firewall.Events.EventsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The teamConfig property</summary>
+        public global::Soenneker.Vercel.OpenApiClient.V1.Security.Firewall.TeamConfig.TeamConfigRequestBuilder TeamConfig
+        {
+            get => new global::Soenneker.Vercel.OpenApiClient.V1.Security.Firewall.TeamConfig.TeamConfigRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.V1.Security.Firewall.FirewallRequestBuilder"/> and sets the default values.

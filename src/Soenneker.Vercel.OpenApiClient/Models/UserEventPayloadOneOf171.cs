@@ -51,12 +51,12 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>The requireVerifiedCommits property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback? RequireVerifiedCommits { get => _explicitNullValueRequireVerifiedCommits; set { _explicitNullValueRequireVerifiedCommits = value; AdditionalData?.Remove("requireVerifiedCommits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requireVerifiedCommits"); else _explicitNullProperties?.Remove("requireVerifiedCommits"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback? _explicitNullValueRequireVerifiedCommits = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem? RequireVerifiedCommits { get => _explicitNullValueRequireVerifiedCommits; set { _explicitNullValueRequireVerifiedCommits = value; AdditionalData?.Remove("requireVerifiedCommits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requireVerifiedCommits"); else _explicitNullProperties?.Remove("requireVerifiedCommits"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem? _explicitNullValueRequireVerifiedCommits = default!;
 #nullable restore
 #else
-        public global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback RequireVerifiedCommits { get => _explicitNullValueRequireVerifiedCommits; set { _explicitNullValueRequireVerifiedCommits = value; AdditionalData?.Remove("requireVerifiedCommits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requireVerifiedCommits"); else _explicitNullProperties?.Remove("requireVerifiedCommits"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback _explicitNullValueRequireVerifiedCommits = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem RequireVerifiedCommits { get => _explicitNullValueRequireVerifiedCommits; set { _explicitNullValueRequireVerifiedCommits = value; AdditionalData?.Remove("requireVerifiedCommits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requireVerifiedCommits"); else _explicitNullProperties?.Remove("requireVerifiedCommits"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem _explicitNullValueRequireVerifiedCommits = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf171"/> and sets the default values.
@@ -85,7 +85,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             {
                 { "projectId", n => { ProjectId = n.GetStringValue(); } },
                 { "projectName", n => { ProjectName = n.GetStringValue(); } },
-                { "requireVerifiedCommits", n => { RequireVerifiedCommits = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback>(global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback.CreateFromDiscriminatorValue); } },
+                { "requireVerifiedCommits", n => { RequireVerifiedCommits = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem>(global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -97,7 +97,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("projectId", ProjectId);
             writer.WriteStringValue("projectName", ProjectName);
-            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback>("requireVerifiedCommits", RequireVerifiedCommits);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem>("requireVerifiedCommits", RequireVerifiedCommits);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

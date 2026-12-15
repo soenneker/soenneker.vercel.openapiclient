@@ -49,12 +49,12 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>The bypassSystem property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback? BypassSystem { get => _explicitNullValueBypassSystem; set { _explicitNullValueBypassSystem = value; AdditionalData?.Remove("bypassSystem"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bypassSystem"); else _explicitNullProperties?.Remove("bypassSystem"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback? _explicitNullValueBypassSystem = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem? BypassSystem { get => _explicitNullValueBypassSystem; set { _explicitNullValueBypassSystem = value; AdditionalData?.Remove("bypassSystem"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bypassSystem"); else _explicitNullProperties?.Remove("bypassSystem"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem? _explicitNullValueBypassSystem = default!;
 #nullable restore
 #else
-        public global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback BypassSystem { get => _explicitNullValueBypassSystem; set { _explicitNullValueBypassSystem = value; AdditionalData?.Remove("bypassSystem"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bypassSystem"); else _explicitNullProperties?.Remove("bypassSystem"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback _explicitNullValueBypassSystem = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem BypassSystem { get => _explicitNullValueBypassSystem; set { _explicitNullValueBypassSystem = value; AdditionalData?.Remove("bypassSystem"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bypassSystem"); else _explicitNullProperties?.Remove("bypassSystem"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem _explicitNullValueBypassSystem = default!;
 #endif
         /// <summary>The logHeaders property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -113,7 +113,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             {
                 { "action", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfig200ResponseActiveRulesItemOneOf2ActionMitigateAction>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAction = default; _explicitNullProperties?.Remove("action"); AdditionalData["action"] = unknown; } else { Action = parsed; AdditionalData.Remove("action"); } } },
                 { "actionDuration", n => { ActionDuration = n.GetStringValue(); } },
-                { "bypassSystem", n => { BypassSystem = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback>(global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback.CreateFromDiscriminatorValue); } },
+                { "bypassSystem", n => { BypassSystem = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem>(global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem.CreateFromDiscriminatorValue); } },
                 { "logHeaders", n => { LogHeaders = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfig200ResponseActiveRulesItemOneOf2ActionMitigateLogHeaders>(global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfig200ResponseActiveRulesItemOneOf2ActionMitigateLogHeaders.CreateFromDiscriminatorValue); } },
                 { "rateLimit", n => { RateLimit = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfig200ResponseActiveRulesItemOneOf2ActionMitigateRateLimit>(global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfig200ResponseActiveRulesItemOneOf2ActionMitigateRateLimit.CreateFromDiscriminatorValue); } },
                 { "redirect", n => { Redirect = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfig200ResponseActiveRulesItemOneOf2ActionMitigateRedirect>(global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfig200ResponseActiveRulesItemOneOf2ActionMitigateRedirect.CreateFromDiscriminatorValue); } },
@@ -128,7 +128,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfig200ResponseActiveRulesItemOneOf2ActionMitigateAction>("action", Action);
             writer.WriteStringValue("actionDuration", ActionDuration);
-            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback>("bypassSystem", BypassSystem);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem>("bypassSystem", BypassSystem);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfig200ResponseActiveRulesItemOneOf2ActionMitigateLogHeaders>("logHeaders", LogHeaders);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfig200ResponseActiveRulesItemOneOf2ActionMitigateRateLimit>("rateLimit", RateLimit);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.PutFirewallConfig200ResponseActiveRulesItemOneOf2ActionMitigateRedirect>("redirect", Redirect);

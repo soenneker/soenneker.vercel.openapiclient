@@ -3379,6 +3379,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         VcrImageDeleted,
         #pragma warning restore CS1591
+        [EnumMember(Value = "vcr-image-pulled")]
+        #pragma warning disable CS1591
+        VcrImagePulled,
+        #pragma warning restore CS1591
         [EnumMember(Value = "vcr-image-pushed")]
         #pragma warning disable CS1591
         VcrImagePushed,

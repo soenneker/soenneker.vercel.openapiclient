@@ -126,7 +126,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public global::Soenneker.Vercel.OpenApiClient.Models.CreateProjectRequestExpiration Expiration { get => _explicitNullValueExpiration; set { _explicitNullValueExpiration = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expiration"); else _explicitNullProperties?.Remove("expiration"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.CreateProjectRequestExpiration _explicitNullValueExpiration = default!;
 #endif
-        /// <summary>The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the \&quot;Other\&quot; preset and Vercel does not detect the framework.</summary>
+        /// <summary>The framework for this project. If you do not send this field, Vercel detects the framework on the first deployment. If you send `null`, the project uses the &quot;Other&quot; preset and Vercel does not detect the framework.</summary>
         public global::Soenneker.Vercel.OpenApiClient.Models.CreateProjectRequestFramework? Framework { get => _explicitNullValueFramework; set { _explicitNullValueFramework = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("framework"); else _explicitNullProperties?.Remove("framework"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.CreateProjectRequestFramework? _explicitNullValueFramework = default!;
         /// <summary>The Git Repository that will be connected to the project. When this is defined, any pushes to the specified connected Git Repository will be automatically deployed</summary>
@@ -243,7 +243,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [Obsolete("")]
         public bool? SkipGitConnectDuringLink { get => _explicitNullValueSkipGitConnectDuringLink; set { _explicitNullValueSkipGitConnectDuringLink = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skipGitConnectDuringLink"); else _explicitNullProperties?.Remove("skipGitConnectDuringLink"); } }
         private bool? _explicitNullValueSkipGitConnectDuringLink = default!;
-        /// <summary>The Vercel Auth setting for the project (historically named \&quot;SSO Protection\&quot;)</summary>
+        /// <summary>The Vercel Auth setting for the project (historically named &quot;SSO Protection&quot;)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Vercel.OpenApiClient.Models.CreateProjectRequestSsoProtection? SsoProtection { get => _explicitNullValueSsoProtection; set { _explicitNullValueSsoProtection = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ssoProtection"); else _explicitNullProperties?.Remove("ssoProtection"); } }

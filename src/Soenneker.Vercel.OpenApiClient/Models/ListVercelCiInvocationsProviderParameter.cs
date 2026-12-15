@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
-    /// <summary>Repository provider (e.g., \&quot;github\&quot;).</summary>
+    /// <summary>Repository provider (e.g., &quot;github&quot;).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ListVercelCiInvocationsProviderParameter
     {

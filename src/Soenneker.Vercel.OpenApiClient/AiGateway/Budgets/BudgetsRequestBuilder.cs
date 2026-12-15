@@ -139,7 +139,7 @@ namespace Soenneker.Vercel.OpenApiClient.AiGateway.Budgets
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BudgetsRequestBuilderDeleteQueryParameters 
         {
-            /// <summary>Required when scopeType is \&quot;app\&quot;. The id of a Vercel App (`cl_…`).</summary>
+            /// <summary>Required when scopeType is &quot;app&quot;. The id of a Vercel App (`cl_…`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("appId")]
@@ -159,7 +159,7 @@ namespace Soenneker.Vercel.OpenApiClient.AiGateway.Budgets
             [QueryParameter("justification")]
             public string Justification { get; set; }
 #endif
-            /// <summary>Required when scopeType is \&quot;project\&quot;.</summary>
+            /// <summary>Required when scopeType is &quot;project&quot;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("projectId")]
@@ -192,7 +192,7 @@ namespace Soenneker.Vercel.OpenApiClient.AiGateway.Budgets
             [QueryParameter("teamId")]
             public string TeamId { get; set; }
 #endif
-            /// <summary>Required when scopeType is \&quot;user\&quot;.</summary>
+            /// <summary>Required when scopeType is &quot;user&quot;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("userId")]

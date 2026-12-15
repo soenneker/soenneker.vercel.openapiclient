@@ -26,12 +26,12 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>The functionZeroConfigFailover property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback? FunctionZeroConfigFailover { get => _explicitNullValueFunctionZeroConfigFailover; set { _explicitNullValueFunctionZeroConfigFailover = value; AdditionalData?.Remove("functionZeroConfigFailover"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("functionZeroConfigFailover"); else _explicitNullProperties?.Remove("functionZeroConfigFailover"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback? _explicitNullValueFunctionZeroConfigFailover = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem? FunctionZeroConfigFailover { get => _explicitNullValueFunctionZeroConfigFailover; set { _explicitNullValueFunctionZeroConfigFailover = value; AdditionalData?.Remove("functionZeroConfigFailover"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("functionZeroConfigFailover"); else _explicitNullProperties?.Remove("functionZeroConfigFailover"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem? _explicitNullValueFunctionZeroConfigFailover = default!;
 #nullable restore
 #else
-        public global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback FunctionZeroConfigFailover { get => _explicitNullValueFunctionZeroConfigFailover; set { _explicitNullValueFunctionZeroConfigFailover = value; AdditionalData?.Remove("functionZeroConfigFailover"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("functionZeroConfigFailover"); else _explicitNullProperties?.Remove("functionZeroConfigFailover"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback _explicitNullValueFunctionZeroConfigFailover = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem FunctionZeroConfigFailover { get => _explicitNullValueFunctionZeroConfigFailover; set { _explicitNullValueFunctionZeroConfigFailover = value; AdditionalData?.Remove("functionZeroConfigFailover"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("functionZeroConfigFailover"); else _explicitNullProperties?.Remove("functionZeroConfigFailover"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem _explicitNullValueFunctionZeroConfigFailover = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf162Previous"/> and sets the default values.
@@ -58,7 +58,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "functionZeroConfigFailover", n => { FunctionZeroConfigFailover = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback>(global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback.CreateFromDiscriminatorValue); } },
+                { "functionZeroConfigFailover", n => { FunctionZeroConfigFailover = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem>(global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -68,7 +68,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseEnablePreviewFeedback>("functionZeroConfigFailover", FunctionZeroConfigFailover);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ActivateTeamFirewallConfig200ResponseRulesItemOneOf1ActionMitigateBypassSystem>("functionZeroConfigFailover", FunctionZeroConfigFailover);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

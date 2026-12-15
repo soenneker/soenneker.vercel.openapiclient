@@ -141,7 +141,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations.Item.Attempts.I
             [QueryParameter("slug")]
             public string Slug { get; set; }
 #endif
-            /// <summary>Only return tasks with one of these names (e.g., \&quot;web#test\&quot;).</summary>
+            /// <summary>Only return tasks with one of these names (e.g., &quot;web#test&quot;).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("task")]

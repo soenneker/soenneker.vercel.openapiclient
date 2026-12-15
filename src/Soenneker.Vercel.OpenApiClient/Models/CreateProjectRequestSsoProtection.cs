@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
     /// <summary>
-    /// The Vercel Auth setting for the project (historically named \&quot;SSO Protection\&quot;)
+    /// The Vercel Auth setting for the project (historically named &quot;SSO Protection&quot;)
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CreateProjectRequestSsoProtection : IAdditionalDataHolder, IParsable

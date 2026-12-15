@@ -49,7 +49,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public List<double?> AlertThresholds { get => _explicitNullValueAlertThresholds; set { _explicitNullValueAlertThresholds = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("alertThresholds"); else _explicitNullProperties?.Remove("alertThresholds"); } }
         private List<double?> _explicitNullValueAlertThresholds = default!;
 #endif
-        /// <summary>Required when scopeType is \&quot;app\&quot;. The id of a Vercel App (`cl_…`).</summary>
+        /// <summary>Required when scopeType is &quot;app&quot;. The id of a Vercel App (`cl_…`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AppId { get => _explicitNullValueAppId; set { _explicitNullValueAppId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("appId"); else _explicitNullProperties?.Remove("appId"); } }
@@ -78,7 +78,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>Budget limit in dollars. Provide this or `increaseBy`, not both.</summary>
         public double? LimitAmount { get => _explicitNullValueLimitAmount; set { _explicitNullValueLimitAmount = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("limitAmount"); else _explicitNullProperties?.Remove("limitAmount"); } }
         private double? _explicitNullValueLimitAmount = default!;
-        /// <summary>Required when scopeType is \&quot;project\&quot;.</summary>
+        /// <summary>Required when scopeType is &quot;project&quot;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectId"); else _explicitNullProperties?.Remove("projectId"); } }
@@ -94,7 +94,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>The scopeType property</summary>
         public global::Soenneker.Vercel.OpenApiClient.Models.UpsertAiGatewayBudgetRequestScopeType? ScopeType { get => _explicitNullValueScopeType; set { _explicitNullValueScopeType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scopeType"); else _explicitNullProperties?.Remove("scopeType"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.UpsertAiGatewayBudgetRequestScopeType? _explicitNullValueScopeType = default!;
-        /// <summary>Required when scopeType is \&quot;user\&quot;.</summary>
+        /// <summary>Required when scopeType is &quot;user&quot;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? UserId { get => _explicitNullValueUserId; set { _explicitNullValueUserId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("userId"); else _explicitNullProperties?.Remove("userId"); } }

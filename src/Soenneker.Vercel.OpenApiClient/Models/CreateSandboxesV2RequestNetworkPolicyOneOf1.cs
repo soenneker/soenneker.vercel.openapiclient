@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
     /// <summary>
-    /// Network access policy for the sandbox.\n    Controls which external hosts the sandbox can communicate with.\n    Use \&quot;allow-all\&quot; mode to allow all traffic, \&quot;deny-all\&quot; to block all traffic or \&quot;custom\&quot; to provide specific rules.
+    /// Network access policy for the sandbox.    Controls which external hosts the sandbox can communicate with.    Use &quot;allow-all&quot; mode to allow all traffic, &quot;deny-all&quot; to block all traffic or &quot;custom&quot; to provide specific rules.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CreateSandboxesV2RequestNetworkPolicyOneOf1 : IParsable
@@ -40,7 +40,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public List<string> AllowedCIDRs { get => _explicitNullValueAllowedCIDRs; set { _explicitNullValueAllowedCIDRs = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowedCIDRs"); else _explicitNullProperties?.Remove("allowedCIDRs"); } }
         private List<string> _explicitNullValueAllowedCIDRs = default!;
 #endif
-        /// <summary>List of domain names the sandbox is allowed to connect to. Only applies when mode is \&quot;custom\&quot;. Supports wildcard patterns (e.g., \&quot;*.example.com\&quot; matches all subdomains).</summary>
+        /// <summary>List of domain names the sandbox is allowed to connect to. Only applies when mode is &quot;custom&quot;. Supports wildcard patterns (e.g., &quot;*.example.com&quot; matches all subdomains).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? AllowedDomains { get => _explicitNullValueAllowedDomains; set { _explicitNullValueAllowedDomains = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("allowedDomains"); else _explicitNullProperties?.Remove("allowedDomains"); } }
@@ -70,7 +70,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public List<global::Soenneker.Vercel.OpenApiClient.Models.CreateSandboxesV2RequestNetworkPolicyOneOf1InjectionRulesItem> InjectionRules { get => _explicitNullValueInjectionRules; set { _explicitNullValueInjectionRules = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("injectionRules"); else _explicitNullProperties?.Remove("injectionRules"); } }
         private List<global::Soenneker.Vercel.OpenApiClient.Models.CreateSandboxesV2RequestNetworkPolicyOneOf1InjectionRulesItem> _explicitNullValueInjectionRules = default!;
 #endif
-        /// <summary>The network access policy mode. Use \&quot;allow-all\&quot; to permit all outbound traffic. Use \&quot;deny-all\&quot; to block all outbound traffic. Use \&quot;custom\&quot; to specify explicit allow/deny rules.</summary>
+        /// <summary>The network access policy mode. Use &quot;allow-all&quot; to permit all outbound traffic. Use &quot;deny-all&quot; to block all outbound traffic. Use &quot;custom&quot; to specify explicit allow/deny rules.</summary>
         public global::Soenneker.Vercel.OpenApiClient.Models.CreateSandboxesV2RequestNetworkPolicyOneOf1Mode? Mode { get => _explicitNullValueMode; set { _explicitNullValueMode = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mode"); else _explicitNullProperties?.Remove("mode"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.CreateSandboxesV2RequestNetworkPolicyOneOf1Mode? _explicitNullValueMode = default!;
         /// <summary>

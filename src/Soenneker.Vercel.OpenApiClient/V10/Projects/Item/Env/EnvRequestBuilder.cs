@@ -147,7 +147,7 @@ namespace Soenneker.Vercel.OpenApiClient.V10.Projects.Item.Env
             [QueryParameter("customEnvironmentSlug")]
             public string CustomEnvironmentSlug { get; set; }
 #endif
-            /// <summary>If true, the environment variable value will be decrypted</summary>
+            /// <summary>Deprecated. Use `GET /v1/projects/{idOrName}/env/{id}` to read the decrypted value of one `encrypted` variable. API v9 and later ignore `decrypt`: values of `encrypted` variables stay encrypted, and the `decrypted` field is `false`.</summary>
             [QueryParameter("decrypt")]
             public global::Soenneker.Vercel.OpenApiClient.Models.FilterProjectEnvsDecryptParameter? Decrypt { get; set; }
             /// <summary>If defined, the git branch of the environment variable to filter the results (must have target=preview)</summary>

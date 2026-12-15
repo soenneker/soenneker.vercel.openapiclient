@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Vercel.OpenApiClient.V1.Security.AttackMode;
 using Soenneker.Vercel.OpenApiClient.V1.Security.Firewall;
+using Soenneker.Vercel.OpenApiClient.V1.Security.PageIntegrity;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -25,6 +26,11 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Security
         public global::Soenneker.Vercel.OpenApiClient.V1.Security.Firewall.FirewallRequestBuilder Firewall
         {
             get => new global::Soenneker.Vercel.OpenApiClient.V1.Security.Firewall.FirewallRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The pageIntegrity property</summary>
+        public global::Soenneker.Vercel.OpenApiClient.V1.Security.PageIntegrity.PageIntegrityRequestBuilder PageIntegrity
+        {
+            get => new global::Soenneker.Vercel.OpenApiClient.V1.Security.PageIntegrity.PageIntegrityRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.V1.Security.SecurityRequestBuilder"/> and sets the default values.

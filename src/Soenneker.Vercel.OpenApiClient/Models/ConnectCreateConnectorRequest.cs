@@ -170,7 +170,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public string Service { get => _explicitNullValueService; set { _explicitNullValueService = value; AdditionalData?.Remove("service"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("service"); else _explicitNullProperties?.Remove("service"); } }
         private string _explicitNullValueService = default!;
 #endif
-        /// <summary>Which of the service&apos;s targets this connector is for. Requires \&quot;connectionMethod\&quot; and must be one that method serves. Optional.</summary>
+        /// <summary>Which of the service&apos;s targets this connector is for. Requires &quot;connectionMethod&quot; and must be one that method serves. Optional.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Target { get => _explicitNullValueTarget; set { _explicitNullValueTarget = value; AdditionalData?.Remove("target"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target"); else _explicitNullProperties?.Remove("target"); } }
