@@ -18,33 +18,26 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("endpointOrigin") is null) { _explicitNullValueEndpointOrigin = default!; _explicitNullProperties?.Remove("endpointOrigin"); }
-            else if (parseNode.GetChildNode("endpointOrigin") is { } nullNodeEndpointOrigin && nullNodeEndpointOrigin.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EndpointOrigin = null;
-            if (parseNode.GetChildNode("host") is null) { _explicitNullValueHost = default!; _explicitNullProperties?.Remove("host"); }
-            else if (parseNode.GetChildNode("host") is { } nullNodeHost && nullNodeHost.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Host = null;
+            if (parseNode.GetChildNode("kind") is null) { _explicitNullValueKind = default!; _explicitNullProperties?.Remove("kind"); }
+            else if (parseNode.GetChildNode("kind") is { } nullNodeKind && nullNodeKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Kind = null;
+            if (parseNode.GetChildNode("previousKind") is null) { _explicitNullValuePreviousKind = default!; _explicitNullProperties?.Remove("previousKind"); }
+            else if (parseNode.GetChildNode("previousKind") is { } nullNodePreviousKind && nullNodePreviousKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousKind = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The endpointOrigin property</summary>
+        /// <summary>The kind property</summary>
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf326Kind? Kind { get => _explicitNullValueKind; set { _explicitNullValueKind = value; AdditionalData?.Remove("kind"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kind"); else _explicitNullProperties?.Remove("kind"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf326Kind? _explicitNullValueKind = default!;
+        /// <summary>`null` when there was no config before: a set-up, not a switch.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? EndpointOrigin { get => _explicitNullValueEndpointOrigin; set { _explicitNullValueEndpointOrigin = value; AdditionalData?.Remove("endpointOrigin"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("endpointOrigin"); else _explicitNullProperties?.Remove("endpointOrigin"); } }
-        private string? _explicitNullValueEndpointOrigin = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf326PreviousKind? PreviousKind { get => _explicitNullValuePreviousKind; set { _explicitNullValuePreviousKind = value; AdditionalData?.Remove("previousKind"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previousKind"); else _explicitNullProperties?.Remove("previousKind"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf326PreviousKind? _explicitNullValuePreviousKind = default!;
 #nullable restore
 #else
-        public string EndpointOrigin { get => _explicitNullValueEndpointOrigin; set { _explicitNullValueEndpointOrigin = value; AdditionalData?.Remove("endpointOrigin"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("endpointOrigin"); else _explicitNullProperties?.Remove("endpointOrigin"); } }
-        private string _explicitNullValueEndpointOrigin = default!;
-#endif
-        /// <summary>The host property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Host { get => _explicitNullValueHost; set { _explicitNullValueHost = value; AdditionalData?.Remove("host"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("host"); else _explicitNullProperties?.Remove("host"); } }
-        private string? _explicitNullValueHost = default!;
-#nullable restore
-#else
-        public string Host { get => _explicitNullValueHost; set { _explicitNullValueHost = value; AdditionalData?.Remove("host"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("host"); else _explicitNullProperties?.Remove("host"); } }
-        private string _explicitNullValueHost = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf326PreviousKind PreviousKind { get => _explicitNullValuePreviousKind; set { _explicitNullValuePreviousKind = value; AdditionalData?.Remove("previousKind"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previousKind"); else _explicitNullProperties?.Remove("previousKind"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf326PreviousKind _explicitNullValuePreviousKind = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf326"/> and sets the default values.
@@ -71,8 +64,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "endpointOrigin", n => { EndpointOrigin = n.GetStringValue(); } },
-                { "host", n => { Host = n.GetStringValue(); } },
+                { "kind", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf326Kind>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueKind = default; _explicitNullProperties?.Remove("kind"); AdditionalData["kind"] = unknown; } else { Kind = parsed; AdditionalData.Remove("kind"); } } },
+                { "previousKind", n => { PreviousKind = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf326PreviousKind>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf326PreviousKind.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -82,8 +75,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("endpointOrigin", EndpointOrigin);
-            writer.WriteStringValue("host", Host);
+            writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf326Kind>("kind", Kind);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf326PreviousKind>("previousKind", PreviousKind);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

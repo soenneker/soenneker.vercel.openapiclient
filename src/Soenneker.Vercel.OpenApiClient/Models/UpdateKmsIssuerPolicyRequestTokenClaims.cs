@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
     /// <summary>
-    /// The claims that KMS should include in signed JWTs for this policy. Pass null to remove them.
+    /// The claims that KMS should include in signed JWTs for this policy, at most 16 KiB as JSON. Pass null to remove them.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class UpdateKmsIssuerPolicyRequestTokenClaims : IAdditionalDataHolder, IParsable

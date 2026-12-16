@@ -33,7 +33,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public List<string> Environments { get => _explicitNullValueEnvironments; set { _explicitNullValueEnvironments = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("environments"); else _explicitNullProperties?.Remove("environments"); } }
         private List<string> _explicitNullValueEnvironments = default!;
 #endif
-        /// <summary>The claims that KMS should include in signed JWTs for this policy. Pass null to remove them.</summary>
+        /// <summary>The claims that KMS should include in signed JWTs for this policy, at most 16 KiB as JSON. Pass null to remove them.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Vercel.OpenApiClient.Models.UpdateKmsIssuerPolicyRequestTokenClaims? TokenClaims { get => _explicitNullValueTokenClaims; set { _explicitNullValueTokenClaims = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tokenClaims"); else _explicitNullProperties?.Remove("tokenClaims"); } }

@@ -51,12 +51,13 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             var mappingValue = parseNode.GetChildNode("code")?.GetStringValue();
             return mappingValue switch
             {
-                "claims-required" => new global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1AnyOf5Variant(),
-                "domain-mismatch" => new global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1AnyOf6Variant(),
+                "claims-required" => new global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1AnyOf6Variant(),
+                "domain-mismatch" => new global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1AnyOf7Variant(),
                 "payment-failed" => new global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1AnyOf1Variant(),
-                "price-mismatch" => new global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1AnyOf3Variant(),
-                "tld-outage" => new global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1AnyOf2Variant(),
-                "unexpected-error" => new global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1AnyOf4Variant(),
+                "price-mismatch" => new global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1AnyOf4Variant(),
+                "retry-later" => new global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1AnyOf2Variant(),
+                "tld-outage" => new global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1AnyOf3Variant(),
+                "unexpected-error" => new global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1AnyOf5Variant(),
                 _ => new global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1(),
             };
         }

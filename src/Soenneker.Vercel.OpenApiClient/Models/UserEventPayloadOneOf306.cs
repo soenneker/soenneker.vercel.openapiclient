@@ -18,69 +18,33 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("accessPolicy") is null) { _explicitNullValueAccessPolicy = default!; _explicitNullProperties?.Remove("accessPolicy"); }
-            else if (parseNode.GetChildNode("accessPolicy") is { } nullNodeAccessPolicy && nullNodeAccessPolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AccessPolicy = null;
-            if (parseNode.GetChildNode("changes") is null) { _explicitNullValueChanges = default!; _explicitNullProperties?.Remove("changes"); }
-            else if (parseNode.GetChildNode("changes") is { } nullNodeChanges && nullNodeChanges.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Changes = null;
-            if (parseNode.GetChildNode("parentAccessPolicy") is null) { _explicitNullValueParentAccessPolicy = default!; _explicitNullProperties?.Remove("parentAccessPolicy"); }
-            else if (parseNode.GetChildNode("parentAccessPolicy") is { } nullNodeParentAccessPolicy && nullNodeParentAccessPolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ParentAccessPolicy = null;
-            if (parseNode.GetChildNode("previousName") is null) { _explicitNullValuePreviousName = default!; _explicitNullProperties?.Remove("previousName"); }
-            else if (parseNode.GetChildNode("previousName") is { } nullNodePreviousName && nullNodePreviousName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousName = null;
-            if (parseNode.GetChildNode("previousParentAccessPolicy") is null) { _explicitNullValuePreviousParentAccessPolicy = default!; _explicitNullProperties?.Remove("previousParentAccessPolicy"); }
-            else if (parseNode.GetChildNode("previousParentAccessPolicy") is { } nullNodePreviousParentAccessPolicy && nullNodePreviousParentAccessPolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousParentAccessPolicy = null;
+            if (parseNode.GetChildNode("operationId") is null) { _explicitNullValueOperationId = default!; _explicitNullProperties?.Remove("operationId"); }
+            else if (parseNode.GetChildNode("operationId") is { } nullNodeOperationId && nullNodeOperationId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OperationId = null;
+            if (parseNode.GetChildNode("schemaId") is null) { _explicitNullValueSchemaId = default!; _explicitNullProperties?.Remove("schemaId"); }
+            else if (parseNode.GetChildNode("schemaId") is { } nullNodeSchemaId && nullNodeSchemaId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SchemaId = null;
         }
 
-        /// <summary>The accessPolicy property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306AccessPolicy? AccessPolicy { get => _explicitNullValueAccessPolicy; set { _explicitNullValueAccessPolicy = value; AdditionalData?.Remove("accessPolicy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accessPolicy"); else _explicitNullProperties?.Remove("accessPolicy"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306AccessPolicy? _explicitNullValueAccessPolicy = default!;
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306AccessPolicy AccessPolicy { get => _explicitNullValueAccessPolicy; set { _explicitNullValueAccessPolicy = value; AdditionalData?.Remove("accessPolicy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accessPolicy"); else _explicitNullProperties?.Remove("accessPolicy"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306AccessPolicy _explicitNullValueAccessPolicy = default!;
-#endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The changes property</summary>
+        /// <summary>The operationId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306Changes? Changes { get => _explicitNullValueChanges; set { _explicitNullValueChanges = value; AdditionalData?.Remove("changes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("changes"); else _explicitNullProperties?.Remove("changes"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306Changes? _explicitNullValueChanges = default!;
+        public string? OperationId { get => _explicitNullValueOperationId; set { _explicitNullValueOperationId = value; AdditionalData?.Remove("operationId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("operationId"); else _explicitNullProperties?.Remove("operationId"); } }
+        private string? _explicitNullValueOperationId = default!;
 #nullable restore
 #else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306Changes Changes { get => _explicitNullValueChanges; set { _explicitNullValueChanges = value; AdditionalData?.Remove("changes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("changes"); else _explicitNullProperties?.Remove("changes"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306Changes _explicitNullValueChanges = default!;
+        public string OperationId { get => _explicitNullValueOperationId; set { _explicitNullValueOperationId = value; AdditionalData?.Remove("operationId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("operationId"); else _explicitNullProperties?.Remove("operationId"); } }
+        private string _explicitNullValueOperationId = default!;
 #endif
-        /// <summary>The parentAccessPolicy property</summary>
+        /// <summary>The schemaId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306ParentAccessPolicy? ParentAccessPolicy { get => _explicitNullValueParentAccessPolicy; set { _explicitNullValueParentAccessPolicy = value; AdditionalData?.Remove("parentAccessPolicy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parentAccessPolicy"); else _explicitNullProperties?.Remove("parentAccessPolicy"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306ParentAccessPolicy? _explicitNullValueParentAccessPolicy = default!;
+        public string? SchemaId { get => _explicitNullValueSchemaId; set { _explicitNullValueSchemaId = value; AdditionalData?.Remove("schemaId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schemaId"); else _explicitNullProperties?.Remove("schemaId"); } }
+        private string? _explicitNullValueSchemaId = default!;
 #nullable restore
 #else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306ParentAccessPolicy ParentAccessPolicy { get => _explicitNullValueParentAccessPolicy; set { _explicitNullValueParentAccessPolicy = value; AdditionalData?.Remove("parentAccessPolicy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parentAccessPolicy"); else _explicitNullProperties?.Remove("parentAccessPolicy"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306ParentAccessPolicy _explicitNullValueParentAccessPolicy = default!;
-#endif
-        /// <summary>The previousName property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PreviousName { get => _explicitNullValuePreviousName; set { _explicitNullValuePreviousName = value; AdditionalData?.Remove("previousName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previousName"); else _explicitNullProperties?.Remove("previousName"); } }
-        private string? _explicitNullValuePreviousName = default!;
-#nullable restore
-#else
-        public string PreviousName { get => _explicitNullValuePreviousName; set { _explicitNullValuePreviousName = value; AdditionalData?.Remove("previousName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previousName"); else _explicitNullProperties?.Remove("previousName"); } }
-        private string _explicitNullValuePreviousName = default!;
-#endif
-        /// <summary>The previousParentAccessPolicy property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306PreviousParentAccessPolicy? PreviousParentAccessPolicy { get => _explicitNullValuePreviousParentAccessPolicy; set { _explicitNullValuePreviousParentAccessPolicy = value; AdditionalData?.Remove("previousParentAccessPolicy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previousParentAccessPolicy"); else _explicitNullProperties?.Remove("previousParentAccessPolicy"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306PreviousParentAccessPolicy? _explicitNullValuePreviousParentAccessPolicy = default!;
-#nullable restore
-#else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306PreviousParentAccessPolicy PreviousParentAccessPolicy { get => _explicitNullValuePreviousParentAccessPolicy; set { _explicitNullValuePreviousParentAccessPolicy = value; AdditionalData?.Remove("previousParentAccessPolicy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previousParentAccessPolicy"); else _explicitNullProperties?.Remove("previousParentAccessPolicy"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306PreviousParentAccessPolicy _explicitNullValuePreviousParentAccessPolicy = default!;
+        public string SchemaId { get => _explicitNullValueSchemaId; set { _explicitNullValueSchemaId = value; AdditionalData?.Remove("schemaId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schemaId"); else _explicitNullProperties?.Remove("schemaId"); } }
+        private string _explicitNullValueSchemaId = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306"/> and sets the default values.
@@ -105,13 +69,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>
             {
-                { "accessPolicy", n => { AccessPolicy = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306AccessPolicy>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306AccessPolicy.CreateFromDiscriminatorValue); } },
-                { "changes", n => { Changes = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306Changes>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306Changes.CreateFromDiscriminatorValue); } },
-                { "parentAccessPolicy", n => { ParentAccessPolicy = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306ParentAccessPolicy>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306ParentAccessPolicy.CreateFromDiscriminatorValue); } },
-                { "previousName", n => { PreviousName = n.GetStringValue(); } },
-                { "previousParentAccessPolicy", n => { PreviousParentAccessPolicy = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306PreviousParentAccessPolicy>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306PreviousParentAccessPolicy.CreateFromDiscriminatorValue); } },
+                { "operationId", n => { OperationId = n.GetStringValue(); } },
+                { "schemaId", n => { SchemaId = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -121,11 +82,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306AccessPolicy>("accessPolicy", AccessPolicy);
-            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306Changes>("changes", Changes);
-            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306ParentAccessPolicy>("parentAccessPolicy", ParentAccessPolicy);
-            writer.WriteStringValue("previousName", PreviousName);
-            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf306PreviousParentAccessPolicy>("previousParentAccessPolicy", PreviousParentAccessPolicy);
+            writer.WriteStringValue("operationId", OperationId);
+            writer.WriteStringValue("schemaId", SchemaId);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

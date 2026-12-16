@@ -8,17 +8,17 @@ namespace Soenneker.Vercel.OpenApiClient.Models
     public enum RemoveProjectEnv200ResponseOneOf2TargetOneOf2
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "production")]
+        [EnumMember(Value = "development")]
         #pragma warning disable CS1591
-        Production,
+        Development,
         #pragma warning restore CS1591
         [EnumMember(Value = "preview")]
         #pragma warning disable CS1591
         Preview,
         #pragma warning restore CS1591
-        [EnumMember(Value = "development")]
+        [EnumMember(Value = "production")]
         #pragma warning disable CS1591
-        Development,
+        Production,
         #pragma warning restore CS1591
     }
 }

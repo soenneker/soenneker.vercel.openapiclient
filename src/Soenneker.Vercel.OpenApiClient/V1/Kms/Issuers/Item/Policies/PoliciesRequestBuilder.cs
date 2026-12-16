@@ -47,7 +47,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Kms.Issuers.Item.Policies
         {
         }
         /// <summary>
-        /// Attach a policy to a KMS issuer that grants a project&apos;s deployments permission to sign with it.
+        /// Attach a policy to a KMS issuer. A project grant lets a project&apos;s deployments sign with the issuer using their Vercel OIDC token; an OIDC grant lets workloads holding a token from an external OIDC issuer sign with it when the token&apos;s claims match.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Vercel.OpenApiClient.Models.CreateKmsIssuerPolicy201Response"/></returns>
         /// <param name="body">The request body</param>
@@ -67,7 +67,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Kms.Issuers.Item.Policies
             return await RequestAdapter.SendAsync<global::Soenneker.Vercel.OpenApiClient.Models.CreateKmsIssuerPolicy201Response>(requestInfo, global::Soenneker.Vercel.OpenApiClient.Models.CreateKmsIssuerPolicy201Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Attach a policy to a KMS issuer that grants a project&apos;s deployments permission to sign with it.
+        /// Attach a policy to a KMS issuer. A project grant lets a project&apos;s deployments sign with the issuer using their Vercel OIDC token; an OIDC grant lets workloads holding a token from an external OIDC issuer sign with it when the token&apos;s claims match.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -98,7 +98,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Kms.Issuers.Item.Policies
             return new global::Soenneker.Vercel.OpenApiClient.V1.Kms.Issuers.Item.Policies.PoliciesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Attach a policy to a KMS issuer that grants a project&apos;s deployments permission to sign with it.
+        /// Attach a policy to a KMS issuer. A project grant lets a project&apos;s deployments sign with the issuer using their Vercel OIDC token; an OIDC grant lets workloads holding a token from an external OIDC issuer sign with it when the token&apos;s claims match.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PoliciesRequestBuilderPostQueryParameters 

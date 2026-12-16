@@ -17,18 +17,20 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("actualPrice") is null) { _explicitNullValueActualPrice = default!; _explicitNullProperties?.Remove("actualPrice"); }
-            else if (parseNode.GetChildNode("actualPrice") is { } nullNodeActualPrice && nullNodeActualPrice.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ActualPrice = null;
-            if (parseNode.GetChildNode("expectedPrice") is null) { _explicitNullValueExpectedPrice = default!; _explicitNullProperties?.Remove("expectedPrice"); }
-            else if (parseNode.GetChildNode("expectedPrice") is { } nullNodeExpectedPrice && nullNodeExpectedPrice.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpectedPrice = null;
+            if (parseNode.GetChildNode("tlds") is null) { _explicitNullValueTlds = default!; _explicitNullProperties?.Remove("tlds"); }
+            else if (parseNode.GetChildNode("tlds") is { } nullNodeTlds && nullNodeTlds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tlds = null;
         }
 
-        /// <summary>The actualPrice property</summary>
-        public double? ActualPrice { get => _explicitNullValueActualPrice; set { _explicitNullValueActualPrice = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("actualPrice"); else _explicitNullProperties?.Remove("actualPrice"); } }
-        private double? _explicitNullValueActualPrice = default!;
-        /// <summary>The expectedPrice property</summary>
-        public double? ExpectedPrice { get => _explicitNullValueExpectedPrice; set { _explicitNullValueExpectedPrice = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expectedPrice"); else _explicitNullProperties?.Remove("expectedPrice"); } }
-        private double? _explicitNullValueExpectedPrice = default!;
+        /// <summary>The tlds property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1AnyOf3DetailsTldsItem>? Tlds { get => _explicitNullValueTlds; set { _explicitNullValueTlds = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tlds"); else _explicitNullProperties?.Remove("tlds"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1AnyOf3DetailsTldsItem>? _explicitNullValueTlds = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1AnyOf3DetailsTldsItem> Tlds { get => _explicitNullValueTlds; set { _explicitNullValueTlds = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tlds"); else _explicitNullProperties?.Remove("tlds"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1AnyOf3DetailsTldsItem> _explicitNullValueTlds = default!;
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -47,8 +49,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "actualPrice", n => { ActualPrice = n.GetDoubleValue(); } },
-                { "expectedPrice", n => { ExpectedPrice = n.GetDoubleValue(); } },
+                { "tlds", n => { Tlds = n.GetCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1AnyOf3DetailsTldsItem>(global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1AnyOf3DetailsTldsItem.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -58,8 +59,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteDoubleValue("actualPrice", ActualPrice);
-            writer.WriteDoubleValue("expectedPrice", ExpectedPrice);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.GetOrder200ResponseErrorAnyOf1AnyOf3DetailsTldsItem>("tlds", Tlds);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

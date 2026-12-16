@@ -407,6 +407,18 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         ProjectRemoved,
         #pragma warning restore CS1591
+        [EnumMember(Value = "project.connection.created")]
+        #pragma warning disable CS1591
+        ProjectConnectionCreated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "project.connection.deleted")]
+        #pragma warning disable CS1591
+        ProjectConnectionDeleted,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "project.connection.updated")]
+        #pragma warning disable CS1591
+        ProjectConnectionUpdated,
+        #pragma warning restore CS1591
         [EnumMember(Value = "project.created")]
         #pragma warning disable CS1591
         ProjectCreated1,

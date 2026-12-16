@@ -50,7 +50,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public string ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectId"); else _explicitNullProperties?.Remove("projectId"); } }
         private string _explicitNullValueProjectId = default!;
 #endif
-        /// <summary>The claims that KMS should include in signed JWTs for this policy.</summary>
+        /// <summary>The claims that KMS should include in signed JWTs for this policy. At most 16 KiB as JSON.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Vercel.OpenApiClient.Models.CreateKmsIssuerPolicyRequestTokenClaims? TokenClaims { get => _explicitNullValueTokenClaims; set { _explicitNullValueTokenClaims = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tokenClaims"); else _explicitNullProperties?.Remove("tokenClaims"); } }

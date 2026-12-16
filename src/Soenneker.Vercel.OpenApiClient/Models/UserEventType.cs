@@ -1579,6 +1579,14 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         LoginConnectionUnlinked,
         #pragma warning restore CS1591
+        [EnumMember(Value = "managed-project-config-updated")]
+        #pragma warning disable CS1591
+        ManagedProjectConfigUpdated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "managed-project-request-token-created")]
+        #pragma warning disable CS1591
+        ManagedProjectRequestTokenCreated,
+        #pragma warning restore CS1591
         [EnumMember(Value = "manual-deployment-promotion-created")]
         #pragma warning disable CS1591
         ManualDeploymentPromotionCreated,
@@ -2754,6 +2762,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "schedule-invoked")]
         #pragma warning disable CS1591
         ScheduleInvoked,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "schedule-payload-read")]
+        #pragma warning disable CS1591
+        SchedulePayloadRead,
         #pragma warning restore CS1591
         [EnumMember(Value = "schedule-updated")]
         #pragma warning disable CS1591
