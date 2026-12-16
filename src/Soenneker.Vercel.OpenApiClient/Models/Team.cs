@@ -427,7 +427,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>Whether the team is a platform team.</summary>
         public bool? Platform { get => _explicitNullValuePlatform; set { _explicitNullValuePlatform = value; AdditionalData?.Remove("platform"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("platform"); else _explicitNullProperties?.Remove("platform"); } }
         private bool? _explicitNullValuePlatform = default!;
-        /// <summary>The hostname that is current set as preview deployment suffix.</summary>
+        /// <summary>The hostname that is currently set as the Custom Domain Suffix (formerly Preview Deployment Suffix).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PreviewDeploymentSuffix { get => _explicitNullValuePreviewDeploymentSuffix; set { _explicitNullValuePreviewDeploymentSuffix = value; AdditionalData?.Remove("previewDeploymentSuffix"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previewDeploymentSuffix"); else _explicitNullProperties?.Remove("previewDeploymentSuffix"); } }

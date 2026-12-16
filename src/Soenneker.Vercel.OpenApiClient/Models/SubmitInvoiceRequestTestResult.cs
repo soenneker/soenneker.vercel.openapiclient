@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
+    /// <summary>Optional simulated payment outcome webhook to emit after `marketplace.invoice.created` (delivering `marketplace.invoice.overdue` requires overdue webhooks to be enabled for the integration).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum SubmitInvoiceRequestTestResult
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "paid")]
         #pragma warning disable CS1591

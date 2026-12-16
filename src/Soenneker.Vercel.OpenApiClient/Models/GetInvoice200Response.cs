@@ -239,7 +239,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>Whether the invoice is in the testmode (no real transaction created).</summary>
         public bool? Test { get => _explicitNullValueTest; set { _explicitNullValueTest = value; AdditionalData?.Remove("test"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("test"); else _explicitNullProperties?.Remove("test"); } }
         private bool? _explicitNullValueTest = default!;
-        /// <summary>Invoice total amount. A dollar-based decimal string.</summary>
+        /// <summary>Vercel&apos;s computed pre-tax USD invoice total (sum of cent-rounded items minus sum of cent-rounded discounts), formatted to two decimal places.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Total { get => _explicitNullValueTotal; set { _explicitNullValueTotal = value; AdditionalData?.Remove("total"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("total"); else _explicitNullProperties?.Remove("total"); } }

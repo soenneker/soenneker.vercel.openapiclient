@@ -28,6 +28,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("headers") is { } nullNodeHeaders && nullNodeHeaders.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Headers = null;
             if (parseNode.GetChildNode("secret") is null) { _explicitNullValueSecret = default!; _explicitNullProperties?.Remove("secret"); }
             else if (parseNode.GetChildNode("secret") is { } nullNodeSecret && nullNodeSecret.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Secret = null;
+            if (parseNode.GetChildNode("staticIp") is null) { _explicitNullValueStaticIp = default!; _explicitNullProperties?.Remove("staticIp"); }
+            else if (parseNode.GetChildNode("staticIp") is { } nullNodeStaticIp && nullNodeStaticIp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StaticIp = null;
         }
 
         /// <summary>The auth property</summary>
@@ -73,6 +75,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf2Secret Secret { get => _explicitNullValueSecret; set { _explicitNullValueSecret = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("secret"); else _explicitNullProperties?.Remove("secret"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf2Secret _explicitNullValueSecret = default!;
 #endif
+        /// <summary>See {@link DrainDeliveryHttp.staticIp}.</summary>
+        public bool? StaticIp { get => _explicitNullValueStaticIp; set { _explicitNullValueStaticIp = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("staticIp"); else _explicitNullProperties?.Remove("staticIp"); } }
+        private bool? _explicitNullValueStaticIp = default!;
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -96,6 +101,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "endpoint", n => { Endpoint = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf2Endpoint>(global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf2Endpoint.CreateFromDiscriminatorValue); } },
                 { "headers", n => { Headers = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf2Headers>(global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf2Headers.CreateFromDiscriminatorValue); } },
                 { "secret", n => { Secret = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf2Secret>(global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf2Secret.CreateFromDiscriminatorValue); } },
+                { "staticIp", n => { StaticIp = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -110,7 +116,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf2Encoding>("encoding", Encoding);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf2Endpoint>("endpoint", Endpoint);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf2Headers>("headers", Headers);
-            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf2Secret>("secret", Secret);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateDrain200ResponseOneOf1DeliveryOneOf2Secret>("secret", Secret);
+            writer.WriteBoolValue("staticIp", StaticIp);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

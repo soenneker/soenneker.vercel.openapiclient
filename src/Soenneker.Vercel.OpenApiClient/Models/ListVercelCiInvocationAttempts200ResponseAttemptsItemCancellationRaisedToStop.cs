@@ -29,7 +29,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>The raisedAt property</summary>
         public double? RaisedAt { get => _explicitNullValueRaisedAt; set { _explicitNullValueRaisedAt = value; AdditionalData?.Remove("raisedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("raisedAt"); else _explicitNullProperties?.Remove("raisedAt"); } }
         private double? _explicitNullValueRaisedAt = default!;
-        /// <summary>The raisedBy property</summary>
+        /// <summary>The team user who asked, or `{ &quot;staff&quot;: true }` when Vercel staff asked.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemCancellationRaisedToStopRaisedBy? RaisedBy { get => _explicitNullValueRaisedBy; set { _explicitNullValueRaisedBy = value; AdditionalData?.Remove("raisedBy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("raisedBy"); else _explicitNullProperties?.Remove("raisedBy"); } }

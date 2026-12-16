@@ -35,7 +35,7 @@ namespace Soenneker.Vercel.OpenApiClient.Storage.Stores.Blob
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public BlobRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/storage/stores/blob", pathParameters)
+        public BlobRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/storage/stores/blob{?slug*,teamId*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace Soenneker.Vercel.OpenApiClient.Storage.Stores.Blob
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public BlobRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/storage/stores/blob", rawUrl)
+        public BlobRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/storage/stores/blob{?slug*,teamId*}", rawUrl)
         {
         }
         /// <summary>
@@ -55,11 +55,11 @@ namespace Soenneker.Vercel.OpenApiClient.Storage.Stores.Blob
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200Response?> PostAsync(global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlobRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200Response?> PostAsync(global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlobRequest body, Action<RequestConfiguration<global::Soenneker.Vercel.OpenApiClient.Storage.Stores.Blob.BlobRequestBuilder.BlobRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200Response> PostAsync(global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlobRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200Response> PostAsync(global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlobRequest body, Action<RequestConfiguration<global::Soenneker.Vercel.OpenApiClient.Storage.Stores.Blob.BlobRequestBuilder.BlobRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -71,11 +71,11 @@ namespace Soenneker.Vercel.OpenApiClient.Storage.Stores.Blob
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlobRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlobRequest body, Action<RequestConfiguration<global::Soenneker.Vercel.OpenApiClient.Storage.Stores.Blob.BlobRequestBuilder.BlobRequestBuilderPostQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlobRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlobRequest body, Action<RequestConfiguration<global::Soenneker.Vercel.OpenApiClient.Storage.Stores.Blob.BlobRequestBuilder.BlobRequestBuilderPostQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -93,6 +93,33 @@ namespace Soenneker.Vercel.OpenApiClient.Storage.Stores.Blob
         public global::Soenneker.Vercel.OpenApiClient.Storage.Stores.Blob.BlobRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Vercel.OpenApiClient.Storage.Stores.Blob.BlobRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Create a Blob store
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class BlobRequestBuilderPostQueryParameters 
+        {
+            /// <summary>The Team slug to perform the request on behalf of.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("slug")]
+            public string? Slug { get; set; }
+#nullable restore
+#else
+            [QueryParameter("slug")]
+            public string Slug { get; set; }
+#endif
+            /// <summary>The Team identifier to perform the request on behalf of.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("teamId")]
+            public string? TeamId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("teamId")]
+            public string TeamId { get; set; }
+#endif
         }
     }
 }

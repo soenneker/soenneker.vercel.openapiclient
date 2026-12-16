@@ -35,7 +35,7 @@ namespace Soenneker.Vercel.OpenApiClient.V10.Projects
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ProjectsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v10/projects{?buildMachineTypes*,buildQueueConfiguration*,deprecated*,edgeConfigId*,edgeConfigTokenId*,elasticConcurrencyEnabled*,excludeRepos*,from*,gitForkProtection*,limit*,repo*,repoId*,repoUrl*,search*,since*,slug*,staticIpsEnabled*,teamId*,until*}", pathParameters)
+        public ProjectsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v10/projects{?buildMachineTypes*,buildQueueConfiguration*,deprecated*,edgeConfigId*,edgeConfigTokenId*,elasticConcurrencyEnabled*,excludeRepos*,from*,gitForkProtection*,ids*,limit*,repo*,repoId*,repoUrl*,search*,since*,slug*,staticIpsEnabled*,teamId*,until*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace Soenneker.Vercel.OpenApiClient.V10.Projects
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ProjectsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v10/projects{?buildMachineTypes*,buildQueueConfiguration*,deprecated*,edgeConfigId*,edgeConfigTokenId*,elasticConcurrencyEnabled*,excludeRepos*,from*,gitForkProtection*,limit*,repo*,repoId*,repoUrl*,search*,since*,slug*,staticIpsEnabled*,teamId*,until*}", rawUrl)
+        public ProjectsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v10/projects{?buildMachineTypes*,buildQueueConfiguration*,deprecated*,edgeConfigId*,edgeConfigTokenId*,elasticConcurrencyEnabled*,excludeRepos*,from*,gitForkProtection*,ids*,limit*,repo*,repoId*,repoUrl*,search*,since*,slug*,staticIpsEnabled*,teamId*,until*}", rawUrl)
         {
         }
         /// <summary>
@@ -161,6 +161,16 @@ namespace Soenneker.Vercel.OpenApiClient.V10.Projects
             /// <summary>Specifies whether PRs from Git forks should require a team member&apos;s authorization before it can be deployed</summary>
             [QueryParameter("gitForkProtection")]
             public global::Soenneker.Vercel.OpenApiClient.Models.GetProjectsGitForkProtectionParameter? GitForkProtection { get; set; }
+            /// <summary>Filter results by project IDs. Accepts up to 100 comma-separated IDs. Without `limit`, returns every requested project.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("ids")]
+            public string? Ids { get; set; }
+#nullable restore
+#else
+            [QueryParameter("ids")]
+            public string Ids { get; set; }
+#endif
             /// <summary>Limit the number of projects returned</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

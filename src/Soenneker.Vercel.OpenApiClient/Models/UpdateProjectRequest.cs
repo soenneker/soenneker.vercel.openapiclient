@@ -319,7 +319,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>Specifies whether preview deployments are disabled for this project.</summary>
         public bool? PreviewDeploymentsDisabled { get => _explicitNullValuePreviewDeploymentsDisabled; set { _explicitNullValuePreviewDeploymentsDisabled = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previewDeploymentsDisabled"); else _explicitNullProperties?.Remove("previewDeploymentsDisabled"); } }
         private bool? _explicitNullValuePreviewDeploymentsDisabled = default!;
-        /// <summary>Custom domain suffix for preview deployments. Takes precedence over team-level suffix. Must be a domain owned by the team.</summary>
+        /// <summary>Custom Domain Suffix (formerly Preview Deployment Suffix) for preview deployments of this project. Takes precedence over the team-level suffix. Must be a domain owned by the team.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PreviewDeploymentSuffix { get => _explicitNullValuePreviewDeploymentSuffix; set { _explicitNullValuePreviewDeploymentSuffix = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previewDeploymentSuffix"); else _explicitNullProperties?.Remove("previewDeploymentSuffix"); } }

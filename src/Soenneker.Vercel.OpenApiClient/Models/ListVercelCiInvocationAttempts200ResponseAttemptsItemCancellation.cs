@@ -53,7 +53,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>The requestedAt property</summary>
         public double? RequestedAt { get => _explicitNullValueRequestedAt; set { _explicitNullValueRequestedAt = value; AdditionalData?.Remove("requestedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requestedAt"); else _explicitNullProperties?.Remove("requestedAt"); } }
         private double? _explicitNullValueRequestedAt = default!;
-        /// <summary>The requestedBy property</summary>
+        /// <summary>The team user who asked, or `{ &quot;staff&quot;: true }` when Vercel staff asked.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Vercel.OpenApiClient.Models.ListVercelCiInvocationAttempts200ResponseAttemptsItemCancellationRequestedBy? RequestedBy { get => _explicitNullValueRequestedBy; set { _explicitNullValueRequestedBy = value; AdditionalData?.Remove("requestedBy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requestedBy"); else _explicitNullProperties?.Remove("requestedBy"); } }

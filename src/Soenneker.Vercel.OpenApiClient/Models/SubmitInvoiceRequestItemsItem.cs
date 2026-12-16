@@ -72,7 +72,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>Currency amount as a decimal string.</summary>
+        /// <summary>Non-negative unit price in USD as a decimal string. Fractional cents are accepted; Vercel computes the billed line amount from unrounded `price * quantity` and then rounds that line total to integer cents (`Math.round(price * quantity * 100)`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Price { get => _explicitNullValuePrice; set { _explicitNullValuePrice = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("price"); else _explicitNullProperties?.Remove("price"); } }
@@ -98,7 +98,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>Start and end are only needed if different from the period&apos;s start/end.</summary>
         public DateTimeOffset? Start { get => _explicitNullValueStart; set { _explicitNullValueStart = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("start"); else _explicitNullProperties?.Remove("start"); } }
         private DateTimeOffset? _explicitNullValueStart = default!;
-        /// <summary>Currency amount as a decimal string.</summary>
+        /// <summary>Expected line item total in USD as a decimal string. Must match `price * quantity` within $0.01 (`|price * quantity - total| &lt;= 0.01`). Billed line totals are computed from `price * quantity` rounded to integer cents, not from this field.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Total { get => _explicitNullValueTotal; set { _explicitNullValueTotal = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("total"); else _explicitNullProperties?.Remove("total"); } }

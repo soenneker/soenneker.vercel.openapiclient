@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Vercel API",
-    "description": "Vercel combines the best developer experience with an obsessive focus on end-user performance. Our platform enables frontend teams to do their best work.",
+    "description": "The Vercel REST API provides programmatic access to build, deploy, observe, and manage applications and resources on Vercel.",
     "contact": {
       "email": "support@vercel.com",
       "name": "Vercel Support",
@@ -108,6 +108,7 @@
                   },
                   "authorizedWorkloads": {
                     "type": "array",
+                    "maxItems": 120,
                     "items": {
                       "type": "object",
                       "additionalProperties": false,
@@ -175,6 +176,7 @@
                               "networks": {
                                 "type": "array",
                                 "minItems": 1,
+                                "maxItems": 20,
                                 "items": {
                                   "type": "object",
                                   "additionalProperties": false,
@@ -267,6 +269,7 @@
                                     "networks": {
                                       "type": "array",
                                       "minItems": 1,
+                                      "maxItems": 20,
                                       "items": {
                                         "type": "object",
                                         "additionalProperties": false,
@@ -827,6 +830,7 @@
                   "authorizedWorkloads": {
                     "description": "An empty array authorizes no workloads.",
                     "type": "array",
+                    "maxItems": 120,
                     "items": {
                       "type": "object",
                       "additionalProperties": false,
@@ -894,6 +898,7 @@
                               "networks": {
                                 "type": "array",
                                 "minItems": 1,
+                                "maxItems": 20,
                                 "items": {
                                   "type": "object",
                                   "additionalProperties": false,
@@ -986,6 +991,7 @@
                                     "networks": {
                                       "type": "array",
                                       "minItems": 1,
+                                      "maxItems": 20,
                                       "items": {
                                         "type": "object",
                                         "additionalProperties": false,
@@ -59151,6 +59157,14 @@
                                               }
                                             ]
                                           },
+                                          "staticIp": {
+                                            "type": "boolean",
+                                            "enum": [
+                                              false,
+                                              true
+                                            ],
+                                            "description": "Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`."
+                                          },
                                           "type": {
                                             "type": "string",
                                             "enum": [
@@ -59283,6 +59297,14 @@
                                                 "type": "object"
                                               }
                                             ]
+                                          },
+                                          "staticIp": {
+                                            "type": "boolean",
+                                            "enum": [
+                                              false,
+                                              true
+                                            ],
+                                            "description": "See {@link DrainDeliveryHttp.staticIp}."
                                           },
                                           "type": {
                                             "type": "string",
@@ -59899,6 +59921,14 @@
                                               }
                                             ]
                                           },
+                                          "staticIp": {
+                                            "type": "boolean",
+                                            "enum": [
+                                              false,
+                                              true
+                                            ],
+                                            "description": "Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`."
+                                          },
                                           "type": {
                                             "type": "string",
                                             "enum": [
@@ -60031,6 +60061,14 @@
                                                 "type": "object"
                                               }
                                             ]
+                                          },
+                                          "staticIp": {
+                                            "type": "boolean",
+                                            "enum": [
+                                              false,
+                                              true
+                                            ],
+                                            "description": "See {@link DrainDeliveryHttp.staticIp}."
                                           },
                                           "type": {
                                             "type": "string",
@@ -60966,6 +61004,14 @@
                                     }
                                   ]
                                 },
+                                "staticIp": {
+                                  "type": "boolean",
+                                  "enum": [
+                                    false,
+                                    true
+                                  ],
+                                  "description": "Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`."
+                                },
                                 "type": {
                                   "type": "string",
                                   "enum": [
@@ -61098,6 +61144,14 @@
                                       "type": "object"
                                     }
                                   ]
+                                },
+                                "staticIp": {
+                                  "type": "boolean",
+                                  "enum": [
+                                    false,
+                                    true
+                                  ],
+                                  "description": "See {@link DrainDeliveryHttp.staticIp}."
                                 },
                                 "type": {
                                   "type": "string",
@@ -61711,6 +61765,14 @@
                                     }
                                   ]
                                 },
+                                "staticIp": {
+                                  "type": "boolean",
+                                  "enum": [
+                                    false,
+                                    true
+                                  ],
+                                  "description": "Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`."
+                                },
                                 "type": {
                                   "type": "string",
                                   "enum": [
@@ -61843,6 +61905,14 @@
                                       "type": "object"
                                     }
                                   ]
+                                },
+                                "staticIp": {
+                                  "type": "boolean",
+                                  "enum": [
+                                    false,
+                                    true
+                                  ],
+                                  "description": "See {@link DrainDeliveryHttp.staticIp}."
                                 },
                                 "type": {
                                   "type": "string",
@@ -63138,6 +63208,14 @@
                                           }
                                         ]
                                       },
+                                      "staticIp": {
+                                        "type": "boolean",
+                                        "enum": [
+                                          false,
+                                          true
+                                        ],
+                                        "description": "Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`."
+                                      },
                                       "type": {
                                         "type": "string",
                                         "enum": [
@@ -63270,6 +63348,14 @@
                                             "type": "object"
                                           }
                                         ]
+                                      },
+                                      "staticIp": {
+                                        "type": "boolean",
+                                        "enum": [
+                                          false,
+                                          true
+                                        ],
+                                        "description": "See {@link DrainDeliveryHttp.staticIp}."
                                       },
                                       "type": {
                                         "type": "string",
@@ -63886,6 +63972,14 @@
                                           }
                                         ]
                                       },
+                                      "staticIp": {
+                                        "type": "boolean",
+                                        "enum": [
+                                          false,
+                                          true
+                                        ],
+                                        "description": "Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`."
+                                      },
                                       "type": {
                                         "type": "string",
                                         "enum": [
@@ -64018,6 +64112,14 @@
                                             "type": "object"
                                           }
                                         ]
+                                      },
+                                      "staticIp": {
+                                        "type": "boolean",
+                                        "enum": [
+                                          false,
+                                          true
+                                        ],
+                                        "description": "See {@link DrainDeliveryHttp.staticIp}."
                                       },
                                       "type": {
                                         "type": "string",
@@ -64853,6 +64955,14 @@
                                 }
                               ]
                             },
+                            "staticIp": {
+                              "type": "boolean",
+                              "enum": [
+                                false,
+                                true
+                              ],
+                              "description": "Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`."
+                            },
                             "type": {
                               "type": "string",
                               "enum": [
@@ -64985,6 +65095,14 @@
                                   "type": "object"
                                 }
                               ]
+                            },
+                            "staticIp": {
+                              "type": "boolean",
+                              "enum": [
+                                false,
+                                true
+                              ],
+                              "description": "See {@link DrainDeliveryHttp.staticIp}."
                             },
                             "type": {
                               "type": "string",
@@ -65688,6 +65806,14 @@
                                     }
                                   ]
                                 },
+                                "staticIp": {
+                                  "type": "boolean",
+                                  "enum": [
+                                    false,
+                                    true
+                                  ],
+                                  "description": "Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`."
+                                },
                                 "type": {
                                   "type": "string",
                                   "enum": [
@@ -65820,6 +65946,14 @@
                                       "type": "object"
                                     }
                                   ]
+                                },
+                                "staticIp": {
+                                  "type": "boolean",
+                                  "enum": [
+                                    false,
+                                    true
+                                  ],
+                                  "description": "See {@link DrainDeliveryHttp.staticIp}."
                                 },
                                 "type": {
                                   "type": "string",
@@ -66433,6 +66567,14 @@
                                     }
                                   ]
                                 },
+                                "staticIp": {
+                                  "type": "boolean",
+                                  "enum": [
+                                    false,
+                                    true
+                                  ],
+                                  "description": "Whether the drain's deliveries egress from Vercel's static IPs for the drain's region instead of shared egress, so the destination can allowlist them. The static IPs are shared across Vercel customers, so the destination must still verify the drain's signature or OIDC token. Only `http` and `otlphttp` deliveries support it. Defaults to `false`."
+                                },
                                 "type": {
                                   "type": "string",
                                   "enum": [
@@ -66565,6 +66707,14 @@
                                       "type": "object"
                                     }
                                   ]
+                                },
+                                "staticIp": {
+                                  "type": "boolean",
+                                  "enum": [
+                                    false,
+                                    true
+                                  ],
+                                  "description": "See {@link DrainDeliveryHttp.staticIp}."
                                 },
                                 "type": {
                                   "type": "string",
@@ -87811,7 +87961,7 @@
                         "price": {
                           "type": "string",
                           "pattern": "^[0-9]+(\\.[0-9]+)?$",
-                          "description": "Currency amount as a decimal string."
+                          "description": "Non-negative unit price in USD as a decimal string. Fractional cents are accepted; Vercel computes the billed line amount from unrounded `price * quantity` and then rounds that line total to integer cents (`Math.round(price * quantity * 100)`)."
                         },
                         "quantity": {
                           "type": "number"
@@ -87822,7 +87972,7 @@
                         "total": {
                           "type": "string",
                           "pattern": "^[0-9]+(\\.[0-9]+)?$",
-                          "description": "Currency amount as a decimal string."
+                          "description": "Expected line item total in USD as a decimal string. Must match `price * quantity` within $0.01 (`|price * quantity - total| <= 0.01`). Billed line totals are computed from `price * quantity` rounded to integer cents, not from this field."
                         }
                       },
                       "required": [
@@ -87838,6 +87988,7 @@
                   },
                   "discounts": {
                     "type": "array",
+                    "description": "Invoice discounts. Each discount amount is rounded independently to integer cents and applied as a separate negative line item. The sum of rounded discounts may not exceed the sum of rounded line items.",
                     "items": {
                       "type": "object",
                       "properties": {
@@ -87868,7 +88019,7 @@
                         "amount": {
                           "type": "string",
                           "pattern": "^[0-9]+(\\.[0-9]+)?$",
-                          "description": "Currency amount as a decimal string."
+                          "description": "Non-negative discount amount in USD as a decimal string. Rounded independently to integer cents (`Math.round(amount * 100)`) and subtracted from the sum of rounded items. Whole cents are recommended."
                         }
                       },
                       "required": [
@@ -87885,10 +88036,11 @@
                   },
                   "test": {
                     "type": "object",
-                    "description": "Test mode",
+                    "description": "Test mode. Creates a `test_mi_...` invoice record without creating a payment-processor invoice or charging the customer. The computed total can be read from the `total` field on Get Invoice (`GET /v1/installations/{integrationConfigurationId}/billing/invoices/{invoiceId}`) and is emitted as `invoiceTotal` in `marketplace.invoice.created` (identified by the `test_` prefix on `invoiceId`). Note: `externalId` uniqueness is still enforced in the same namespace as live invoices for the installation.",
                     "properties": {
                       "validate": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "description": "When `true` (default), validation errors return HTTP 400 without creating a test invoice. When `false`, business-rule validation still runs and returns `validationErrors` in the HTTP 200 response while creating the test invoice; request schema errors, invalid `final: true`, and duplicate `externalId` values still return HTTP 400 without creating a record."
                       },
                       "result": {
                         "type": "string",
@@ -87896,7 +88048,8 @@
                           "paid",
                           "notpaid",
                           "overdue"
-                        ]
+                        ],
+                        "description": "Optional simulated payment outcome webhook to emit after `marketplace.invoice.created` (delivering `marketplace.invoice.overdue` requires overdue webhooks to be enabled for the integration)."
                       }
                     },
                     "additionalProperties": false
@@ -87989,7 +88142,7 @@
                         "properties": {
                           "amount": {
                             "type": "string",
-                            "description": "Discount amount. A dollar-based decimal string."
+                            "description": "Discount amount as submitted by the partner (unrounded). A dollar-based decimal string."
                           },
                           "billingPlanId": {
                             "type": "string",
@@ -88064,7 +88217,7 @@
                           },
                           "price": {
                             "type": "string",
-                            "description": "Item price. A dollar-based decimal string."
+                            "description": "Item price as submitted by the partner (unrounded). A dollar-based decimal string."
                           },
                           "quantity": {
                             "type": "number",
@@ -88080,7 +88233,7 @@
                           },
                           "total": {
                             "type": "string",
-                            "description": "Item total. A dollar-based decimal string."
+                            "description": "Item total as submitted by the partner (unrounded). Use the top-level \"total\" field for Vercel's computed cent-rounded invoice total. A dollar-based decimal string."
                           },
                           "units": {
                             "type": "string",
@@ -88178,7 +88331,7 @@
                     },
                     "total": {
                       "type": "string",
-                      "description": "Invoice total amount. A dollar-based decimal string."
+                      "description": "Vercel's computed pre-tax USD invoice total (sum of cent-rounded items minus sum of cent-rounded discounts), formatted to two decimal places."
                     },
                     "updated": {
                       "type": "string",
@@ -133844,6 +133997,16 @@
             }
           },
           {
+            "name": "ids",
+            "description": "Filter results by project IDs. Accepts up to 100 comma-separated IDs. Without `limit`, returns every requested project.",
+            "in": "query",
+            "schema": {
+              "description": "Filter results by project IDs. Accepts up to 100 comma-separated IDs. Without `limit`, returns every requested project.",
+              "type": "string",
+              "example": "prj_12HKQaOmR5t5Uy6vdcQsNIiZgHGB,prj_9MhD2FaSaLwCGbSVJvdSjPGcIOsV"
+            }
+          },
+          {
             "name": "repo",
             "description": "Filter results by repo. Also used for project count",
             "in": "query",
@@ -142726,7 +142889,7 @@
                     "nullable": true
                   },
                   "previewDeploymentSuffix": {
-                    "description": "Custom domain suffix for preview deployments. Takes precedence over team-level suffix. Must be a domain owned by the team.",
+                    "description": "Custom Domain Suffix (formerly Preview Deployment Suffix) for preview deployments of this project. Takes precedence over the team-level suffix. Must be a domain owned by the team.",
                     "type": "string",
                     "maxLength": 253,
                     "nullable": true
@@ -160499,7 +160662,7 @@
                     "nullable": true
                   },
                   "previewDeploymentSuffix": {
-                    "description": "Custom domain suffix for preview deployments. Takes precedence over team-level suffix. Must be a domain owned by the team.",
+                    "description": "Custom Domain Suffix (formerly Preview Deployment Suffix) for preview deployments of this project. Takes precedence over the team-level suffix. Must be a domain owned by the team.",
                     "type": "string",
                     "maxLength": 253,
                     "nullable": true
@@ -201658,7 +201821,7 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "The project is no longer paused. The response has no body."
           },
           "400": {
             "description": "One of the provided values in the request query is invalid."
@@ -202557,7 +202720,7 @@
                     }
                   },
                   "projectId": {
-                    "description": "The target project slug or ID in which the sandbox will be assigned to.",
+                    "description": "The target project slug or ID in which the sandbox will be assigned to. Required unless using a Vercel OIDC token scoped to a project.",
                     "example": "prj_abc123",
                     "type": "string"
                   },
@@ -208561,7 +208724,7 @@
                     }
                   },
                   "projectId": {
-                    "description": "The target project slug or ID in which the sandbox will be assigned to.",
+                    "description": "The target project slug or ID in which the sandbox will be assigned to. Required unless using a Vercel OIDC token scoped to a project.",
                     "example": "prj_abc123",
                     "type": "string"
                   },
@@ -210343,7 +210506,7 @@
                     }
                   },
                   "projectId": {
-                    "description": "The target project slug or ID in which the sandbox will be assigned to.",
+                    "description": "The target project slug or ID in which the sandbox will be assigned to. Required unless using a Vercel OIDC token scoped to a project.",
                     "example": "prj_abc123",
                     "type": "string"
                   },
@@ -250982,7 +251145,11 @@
       "get": {
         "description": "",
         "operationId": "getStorageStoresById",
-        "security": [],
+        "security": [
+          {
+            "bearerToken": []
+          }
+        ],
         "summary": "Get a store",
         "tags": [
           "storage"
@@ -251299,6 +251466,24 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "description": "The Team identifier to perform the request on behalf of.",
+            "in": "query",
+            "name": "teamId",
+            "schema": {
+              "type": "string",
+              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            }
+          },
+          {
+            "description": "The Team slug to perform the request on behalf of.",
+            "in": "query",
+            "name": "slug",
+            "schema": {
+              "type": "string",
+              "example": "my-team-url-slug"
+            }
           }
         ]
       }
@@ -251307,7 +251492,11 @@
       "post": {
         "description": "",
         "operationId": "createStorageStoresBlob",
-        "security": [],
+        "security": [
+          {
+            "bearerToken": []
+          }
+        ],
         "summary": "Create a Blob store",
         "tags": [
           "storage"
@@ -251671,7 +251860,26 @@
             "description": ""
           }
         },
-        "parameters": [],
+        "parameters": [
+          {
+            "description": "The Team identifier to perform the request on behalf of.",
+            "in": "query",
+            "name": "teamId",
+            "schema": {
+              "type": "string",
+              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            }
+          },
+          {
+            "description": "The Team slug to perform the request on behalf of.",
+            "in": "query",
+            "name": "slug",
+            "schema": {
+              "type": "string",
+              "example": "my-team-url-slug"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -251734,7 +251942,11 @@
       "delete": {
         "description": "",
         "operationId": "deleteStorageStoresBlobById",
-        "security": [],
+        "security": [
+          {
+            "bearerToken": []
+          }
+        ],
         "summary": "Delete a Blob store",
         "tags": [
           "storage"
@@ -251784,6 +251996,24 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "The Team identifier to perform the request on behalf of.",
+            "in": "query",
+            "name": "teamId",
+            "schema": {
+              "type": "string",
+              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            }
+          },
+          {
+            "description": "The Team slug to perform the request on behalf of.",
+            "in": "query",
+            "name": "slug",
+            "schema": {
+              "type": "string",
+              "example": "my-team-url-slug"
             }
           }
         ]
@@ -257584,7 +257814,7 @@
     },
     "/v1/teams/{teamId}/members/{uid}": {
       "patch": {
-        "description": "Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. For members managed by team or organization Directory Sync, team roles and direct team permissions are read-only. Changes return `directory_sync_enabled` or `organization_directory_managed`, respectively. You can still update eligible project roles and local access groups, including groups that grant v0 access. The authenticated user must be an `OWNER` of the Team. An update that would leave the Team's organization without an organization admin is refused.",
+        "description": "Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. For members managed by team or organization Directory Sync, team roles and direct team permissions are read-only. Changes return `directory_sync_enabled` or `organization_directory_managed`, respectively. You can still update eligible project roles and local access groups, including groups that grant v0 access. The authenticated user must be an `OWNER` of the Team. An update that would leave the Team's organization without an organization admin is refused. Once an organization no longer reads organization roles from its billing Team, a change to `OrgAdmin` or `OrgViewer` there is refused with `organization_permissions_moved`. Organization admins are managed through `/v1/organizations/:id/admin` instead.",
         "operationId": "updateTeamMember",
         "security": [
           {
@@ -258046,7 +258276,7 @@
                     "type": "string",
                     "format": "hostname",
                     "example": "example.dev",
-                    "description": "Suffix that will be used for all preview deployments.",
+                    "description": "Custom Domain Suffix (formerly Preview Deployment Suffix) that will be used for all preview deployments.",
                     "nullable": true
                   },
                   "regenerateInviteCode": {
@@ -263749,14 +263979,31 @@
                                 "type": "number"
                               },
                               "requestedBy": {
-                                "type": "object",
-                                "properties": {
-                                  "userId": {
-                                    "type": "string"
+                                "description": "The team user who asked, or `{ \"staff\": true }` when Vercel staff asked.",
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "userId": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "userId"
+                                    ]
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "staff": {
+                                        "const": true,
+                                        "type": "boolean"
+                                      }
+                                    },
+                                    "required": [
+                                      "staff"
+                                    ]
                                   }
-                                },
-                                "required": [
-                                  "userId"
                                 ]
                               },
                               "raisedToStop": {
@@ -263767,14 +264014,31 @@
                                     "type": "number"
                                   },
                                   "raisedBy": {
-                                    "type": "object",
-                                    "properties": {
-                                      "userId": {
-                                        "type": "string"
+                                    "description": "The team user who asked, or `{ \"staff\": true }` when Vercel staff asked.",
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "userId": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "userId"
+                                        ]
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "staff": {
+                                            "const": true,
+                                            "type": "boolean"
+                                          }
+                                        },
+                                        "required": [
+                                          "staff"
+                                        ]
                                       }
-                                    },
-                                    "required": [
-                                      "userId"
                                     ]
                                   }
                                 },
@@ -265731,14 +265995,31 @@
                                 "type": "number"
                               },
                               "requestedBy": {
-                                "type": "object",
-                                "properties": {
-                                  "userId": {
-                                    "type": "string"
+                                "description": "The team user who asked, or `{ \"staff\": true }` when Vercel staff asked.",
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "userId": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "userId"
+                                    ]
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "staff": {
+                                        "const": true,
+                                        "type": "boolean"
+                                      }
+                                    },
+                                    "required": [
+                                      "staff"
+                                    ]
                                   }
-                                },
-                                "required": [
-                                  "userId"
                                 ]
                               },
                               "raisedToStop": {
@@ -265749,14 +266030,31 @@
                                     "type": "number"
                                   },
                                   "raisedBy": {
-                                    "type": "object",
-                                    "properties": {
-                                      "userId": {
-                                        "type": "string"
+                                    "description": "The team user who asked, or `{ \"staff\": true }` when Vercel staff asked.",
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "userId": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "userId"
+                                        ]
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "staff": {
+                                            "const": true,
+                                            "type": "boolean"
+                                          }
+                                        },
+                                        "required": [
+                                          "staff"
+                                        ]
                                       }
-                                    },
-                                    "required": [
-                                      "userId"
                                     ]
                                   }
                                 },
@@ -266359,14 +266657,31 @@
                               "type": "number"
                             },
                             "requestedBy": {
-                              "type": "object",
-                              "properties": {
-                                "userId": {
-                                  "type": "string"
+                              "description": "The team user who asked, or `{ \"staff\": true }` when Vercel staff asked.",
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "userId": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "userId"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "staff": {
+                                      "const": true,
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "staff"
+                                  ]
                                 }
-                              },
-                              "required": [
-                                "userId"
                               ]
                             },
                             "raisedToStop": {
@@ -266377,14 +266692,31 @@
                                   "type": "number"
                                 },
                                 "raisedBy": {
-                                  "type": "object",
-                                  "properties": {
-                                    "userId": {
-                                      "type": "string"
+                                  "description": "The team user who asked, or `{ \"staff\": true }` when Vercel staff asked.",
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "userId": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "userId"
+                                      ]
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "staff": {
+                                          "const": true,
+                                          "type": "boolean"
+                                        }
+                                      },
+                                      "required": [
+                                        "staff"
+                                      ]
                                     }
-                                  },
-                                  "required": [
-                                    "userId"
                                   ]
                                 }
                               },
@@ -267412,14 +267744,31 @@
                               "type": "number"
                             },
                             "requestedBy": {
-                              "type": "object",
-                              "properties": {
-                                "userId": {
-                                  "type": "string"
+                              "description": "The team user who asked, or `{ \"staff\": true }` when Vercel staff asked.",
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "userId": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "userId"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "staff": {
+                                      "const": true,
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "required": [
+                                    "staff"
+                                  ]
                                 }
-                              },
-                              "required": [
-                                "userId"
                               ]
                             },
                             "raisedToStop": {
@@ -267430,14 +267779,31 @@
                                   "type": "number"
                                 },
                                 "raisedBy": {
-                                  "type": "object",
-                                  "properties": {
-                                    "userId": {
-                                      "type": "string"
+                                  "description": "The team user who asked, or `{ \"staff\": true }` when Vercel staff asked.",
+                                  "anyOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "userId": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "userId"
+                                      ]
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "staff": {
+                                          "const": true,
+                                          "type": "boolean"
+                                        }
+                                      },
+                                      "required": [
+                                        "staff"
+                                      ]
                                     }
-                                  },
-                                  "required": [
-                                    "userId"
                                   ]
                                 }
                               },
@@ -286567,6 +286933,129 @@
               },
               {
                 "properties": {
+                  "actAsReferences": {
+                    "items": {
+                      "oneOf": [
+                        {
+                          "properties": {
+                            "issuer": {
+                              "type": "string",
+                              "enum": [
+                                "github"
+                              ]
+                            },
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "id"
+                              ]
+                            },
+                            "value": {
+                              "type": "string"
+                            },
+                            "githubUserId": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "githubUserId",
+                            "issuer",
+                            "kind",
+                            "value"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "issuer": {
+                              "type": "string",
+                              "enum": [
+                                "github"
+                              ]
+                            },
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "username"
+                              ]
+                            },
+                            "value": {
+                              "type": "string"
+                            },
+                            "githubUserId": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "githubUserId",
+                            "issuer",
+                            "kind",
+                            "value"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "issuer": {
+                              "type": "string",
+                              "enum": [
+                                "vercel"
+                              ]
+                            },
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "id"
+                              ]
+                            },
+                            "value": {
+                              "type": "string"
+                            },
+                            "githubUserId": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "githubUserId",
+                            "issuer",
+                            "kind",
+                            "value"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "issuer": {
+                              "type": "string",
+                              "enum": [
+                                "vercel"
+                              ]
+                            },
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "username"
+                              ]
+                            },
+                            "value": {
+                              "type": "string"
+                            },
+                            "githubUserId": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "githubUserId",
+                            "issuer",
+                            "kind",
+                            "value"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    "type": "array"
+                  },
                   "policyId": {
                     "type": "string"
                   },
@@ -300189,6 +300678,34 @@
               },
               {
                 "properties": {
+                  "claimed": {
+                    "type": "boolean",
+                    "enum": [
+                      false,
+                      true
+                    ]
+                  },
+                  "externalId": {
+                    "type": "string"
+                  },
+                  "namespaceId": {
+                    "type": "string"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "claimed",
+                  "externalId",
+                  "namespaceId",
+                  "projectId"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "enabled": {
                     "type": "boolean",
                     "enum": [
@@ -302245,6 +302762,21 @@
                       "defaultMode"
                     ],
                     "type": "object"
+                  }
+                },
+                "required": [
+                  "retention"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "previousRetention": {
+                    "type": "string"
+                  },
+                  "retention": {
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -309483,7 +310015,8 @@
                           "planSlug": {
                             "type": "string",
                             "enum": [
-                              "hobby"
+                              "hobby",
+                              "pro"
                             ]
                           }
                         },
@@ -309518,6 +310051,7 @@
                       "planSlug": {
                         "type": "string",
                         "enum": [
+                          "pro",
                           "v0_business",
                           "v0_teams"
                         ]
@@ -314142,6 +314676,7 @@
               "ai-gateway-access-policy-member-added",
               "ai-gateway-access-policy-member-removed",
               "ai-gateway-access-policy-updated",
+              "ai-gateway-ai-tracing-retention-updated",
               "ai-gateway-api-key-created",
               "ai-gateway-api-key-deleted",
               "ai-gateway-api-key-quota-updated",
@@ -314440,6 +314975,7 @@
               "flat-rate-cdn-auto-upgrade-consent",
               "flat-rate-cdn-migration-opt-out",
               "git-integration-repo-push",
+              "git-repository-claim-updated",
               "git_account_integration_link_added",
               "global-config-backup-restored",
               "global-config-created",
@@ -314613,6 +315149,8 @@
               "perimeter-rolled-back",
               "perimeter-updated",
               "plan",
+              "plan-cancelation-scheduled",
+              "plan-cancelation-unscheduled",
               "preview-deployment-suffix-disabled",
               "preview-deployment-suffix-enabled",
               "preview-deployment-suffix-update",
@@ -315281,6 +315819,7 @@
               "ai-gateway-access-policy-member-added",
               "ai-gateway-access-policy-member-removed",
               "ai-gateway-access-policy-updated",
+              "ai-gateway-ai-tracing-retention-updated",
               "ai-gateway-api-key-created",
               "ai-gateway-api-key-deleted",
               "ai-gateway-api-key-quota-updated",
@@ -315579,6 +316118,7 @@
               "flat-rate-cdn-auto-upgrade-consent",
               "flat-rate-cdn-migration-opt-out",
               "git-integration-repo-push",
+              "git-repository-claim-updated",
               "git_account_integration_link_added",
               "global-config-backup-restored",
               "global-config-created",
@@ -315752,6 +316292,8 @@
               "perimeter-rolled-back",
               "perimeter-updated",
               "plan",
+              "plan-cancelation-scheduled",
+              "plan-cancelation-unscheduled",
               "preview-deployment-suffix-disabled",
               "preview-deployment-suffix-enabled",
               "preview-deployment-suffix-update",
@@ -316178,6 +316720,7 @@
                 "ai-gateway-access-policy-member-added",
                 "ai-gateway-access-policy-member-removed",
                 "ai-gateway-access-policy-updated",
+                "ai-gateway-ai-tracing-retention-updated",
                 "ai-gateway-api-key-created",
                 "ai-gateway-api-key-deleted",
                 "ai-gateway-api-key-quota-updated",
@@ -316476,6 +317019,7 @@
                 "flat-rate-cdn-auto-upgrade-consent",
                 "flat-rate-cdn-migration-opt-out",
                 "git-integration-repo-push",
+                "git-repository-claim-updated",
                 "git_account_integration_link_added",
                 "global-config-backup-restored",
                 "global-config-created",
@@ -316649,6 +317193,8 @@
                 "perimeter-rolled-back",
                 "perimeter-updated",
                 "plan",
+                "plan-cancelation-scheduled",
+                "plan-cancelation-unscheduled",
                 "preview-deployment-suffix-disabled",
                 "preview-deployment-suffix-enabled",
                 "preview-deployment-suffix-update",
@@ -320809,7 +321355,7 @@
           "previewDeploymentSuffix": {
             "nullable": true,
             "type": "string",
-            "description": "The hostname that is current set as preview deployment suffix.",
+            "description": "The hostname that is currently set as the Custom Domain Suffix (formerly Preview Deployment Suffix).",
             "example": "example.dev"
           },
           "remoteCaching": {
@@ -321686,10 +322232,15 @@
                 {
                   "properties": {
                     "createdAt": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "When the scope was first added to the token. Sensitive-action recency (`fresh_user_scope`, `fresh_team_scope`) reads this, so a sign-in that renews an existing scope leaves it alone."
                     },
                     "expiresAt": {
                       "type": "number"
+                    },
+                    "lastAuthenticatedAt": {
+                      "type": "number",
+                      "description": "When a sign-in last renewed this scope on the token, if one has since `createdAt`. On a token minted from another credential, the sign-in time of the scope it derives from, which may predate `createdAt`. Token invalidation cutoffs compare against `getScopeAuthTime`, which prefers this. Only sign-ins set it: sudo verification is a step-up on an existing session, not a sign-in, and must not lift a team's cutoff."
                     },
                     "origin": {
                       "type": "string",
@@ -321761,10 +322312,15 @@
                 {
                   "properties": {
                     "createdAt": {
-                      "type": "number"
+                      "type": "number",
+                      "description": "When the scope was first added to the token. Sensitive-action recency (`fresh_user_scope`, `fresh_team_scope`) reads this, so a sign-in that renews an existing scope leaves it alone."
                     },
                     "expiresAt": {
                       "type": "number"
+                    },
+                    "lastAuthenticatedAt": {
+                      "type": "number",
+                      "description": "When a sign-in last renewed this scope on the token, if one has since `createdAt`. On a token minted from another credential, the sign-in time of the scope it derives from, which may predate `createdAt`. Token invalidation cutoffs compare against `getScopeAuthTime`, which prefers this. Only sign-ins set it: sudo verification is a step-up on an existing session, not a sign-in, and must not lift a team's cutoff."
                     },
                     "origin": {
                       "type": "string",

@@ -167,6 +167,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         AiGatewayAccessPolicyUpdated,
         #pragma warning restore CS1591
+        [EnumMember(Value = "ai-gateway-ai-tracing-retention-updated")]
+        #pragma warning disable CS1591
+        AiGatewayAiTracingRetentionUpdated,
+        #pragma warning restore CS1591
         [EnumMember(Value = "ai-gateway-api-key-created")]
         #pragma warning disable CS1591
         AiGatewayApiKeyCreated,
@@ -1359,6 +1363,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         GitIntegrationRepoPush,
         #pragma warning restore CS1591
+        [EnumMember(Value = "git-repository-claim-updated")]
+        #pragma warning disable CS1591
+        GitRepositoryClaimUpdated,
+        #pragma warning restore CS1591
         [EnumMember(Value = "git_account_integration_link_added")]
         #pragma warning disable CS1591
         GitAccountIntegrationLinkAdded,
@@ -2050,6 +2058,14 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "plan")]
         #pragma warning disable CS1591
         Plan,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "plan-cancelation-scheduled")]
+        #pragma warning disable CS1591
+        PlanCancelationScheduled,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "plan-cancelation-unscheduled")]
+        #pragma warning disable CS1591
+        PlanCancelationUnscheduled,
         #pragma warning restore CS1591
         [EnumMember(Value = "preview-deployment-suffix-disabled")]
         #pragma warning disable CS1591

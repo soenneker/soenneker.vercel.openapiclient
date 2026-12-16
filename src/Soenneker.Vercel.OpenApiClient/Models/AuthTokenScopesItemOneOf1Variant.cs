@@ -23,18 +23,23 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("createdAt") is { } nullNodeCreatedAt && nullNodeCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAt = null;
             if (parseNode.GetChildNode("expiresAt") is null) { _explicitNullValueExpiresAt = default!; _explicitNullProperties?.Remove("expiresAt"); }
             else if (parseNode.GetChildNode("expiresAt") is { } nullNodeExpiresAt && nullNodeExpiresAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpiresAt = null;
+            if (parseNode.GetChildNode("lastAuthenticatedAt") is null) { _explicitNullValueLastAuthenticatedAt = default!; _explicitNullProperties?.Remove("lastAuthenticatedAt"); }
+            else if (parseNode.GetChildNode("lastAuthenticatedAt") is { } nullNodeLastAuthenticatedAt && nullNodeLastAuthenticatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LastAuthenticatedAt = null;
             if (parseNode.GetChildNode("origin") is null) { _explicitNullValueOrigin = default!; _explicitNullProperties?.Remove("origin"); }
             else if (parseNode.GetChildNode("origin") is { } nullNodeOrigin && nullNodeOrigin.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Origin = null;
             if (parseNode.GetChildNode("sudo") is null) { _explicitNullValueSudo = default!; _explicitNullProperties?.Remove("sudo"); }
             else if (parseNode.GetChildNode("sudo") is { } nullNodeSudo && nullNodeSudo.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Sudo = null;
         }
 
-        /// <summary>The createdAt property</summary>
+        /// <summary>When the scope was first added to the token. Sensitive-action recency (`fresh_user_scope`, `fresh_team_scope`) reads this, so a sign-in that renews an existing scope leaves it alone.</summary>
         public double? CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("createdAt"); else _explicitNullProperties?.Remove("createdAt"); } }
         private double? _explicitNullValueCreatedAt = default!;
         /// <summary>The expiresAt property</summary>
         public double? ExpiresAt { get => _explicitNullValueExpiresAt; set { _explicitNullValueExpiresAt = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expiresAt"); else _explicitNullProperties?.Remove("expiresAt"); } }
         private double? _explicitNullValueExpiresAt = default!;
+        /// <summary>When a sign-in last renewed this scope on the token, if one has since `createdAt`. On a token minted from another credential, the sign-in time of the scope it derives from, which may predate `createdAt`. Token invalidation cutoffs compare against `getScopeAuthTime`, which prefers this. Only sign-ins set it: sudo verification is a step-up on an existing session, not a sign-in, and must not lift a team&apos;s cutoff.</summary>
+        public double? LastAuthenticatedAt { get => _explicitNullValueLastAuthenticatedAt; set { _explicitNullValueLastAuthenticatedAt = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lastAuthenticatedAt"); else _explicitNullProperties?.Remove("lastAuthenticatedAt"); } }
+        private double? _explicitNullValueLastAuthenticatedAt = default!;
         /// <summary>The origin property</summary>
         public global::Soenneker.Vercel.OpenApiClient.Models.AuthTokenScopesItemOneOf1Origin? Origin { get => _explicitNullValueOrigin; set { _explicitNullValueOrigin = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("origin"); else _explicitNullProperties?.Remove("origin"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.AuthTokenScopesItemOneOf1Origin? _explicitNullValueOrigin = default!;
@@ -68,6 +73,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             {
                 { "createdAt", n => { CreatedAt = n.GetDoubleValue(); } },
                 { "expiresAt", n => { ExpiresAt = n.GetDoubleValue(); } },
+                { "lastAuthenticatedAt", n => { LastAuthenticatedAt = n.GetDoubleValue(); } },
                 { "origin", n => { Origin = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.AuthTokenScopesItemOneOf1Origin>(); } },
                 { "sudo", n => { Sudo = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.AuthTokenScopesItemOneOf1Sudo>(global::Soenneker.Vercel.OpenApiClient.Models.AuthTokenScopesItemOneOf1Sudo.CreateFromDiscriminatorValue); } },
             };
@@ -82,6 +88,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             base.Serialize(writer);
             writer.WriteDoubleValue("createdAt", CreatedAt);
             writer.WriteDoubleValue("expiresAt", ExpiresAt);
+            writer.WriteDoubleValue("lastAuthenticatedAt", LastAuthenticatedAt);
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.AuthTokenScopesItemOneOf1Origin>("origin", Origin);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.AuthTokenScopesItemOneOf1Sudo>("sudo", Sudo);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             

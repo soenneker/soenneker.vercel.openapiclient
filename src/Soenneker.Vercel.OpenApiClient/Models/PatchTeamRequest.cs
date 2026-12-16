@@ -219,7 +219,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public global::Soenneker.Vercel.OpenApiClient.Models.PatchTeamRequestNsnbConfig NsnbConfig { get => _explicitNullValueNsnbConfig; set { _explicitNullValueNsnbConfig = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("nsnbConfig"); else _explicitNullProperties?.Remove("nsnbConfig"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.PatchTeamRequestNsnbConfig _explicitNullValueNsnbConfig = default!;
 #endif
-        /// <summary>Suffix that will be used for all preview deployments.</summary>
+        /// <summary>Custom Domain Suffix (formerly Preview Deployment Suffix) that will be used for all preview deployments.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PreviewDeploymentSuffix { get => _explicitNullValuePreviewDeploymentSuffix; set { _explicitNullValuePreviewDeploymentSuffix = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previewDeploymentSuffix"); else _explicitNullProperties?.Remove("previewDeploymentSuffix"); } }
