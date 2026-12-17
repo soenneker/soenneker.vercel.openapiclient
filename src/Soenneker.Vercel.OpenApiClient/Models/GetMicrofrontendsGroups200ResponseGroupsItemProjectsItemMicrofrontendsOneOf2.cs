@@ -29,6 +29,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("freeProjectForLegacyLimits") is { } nullNodeFreeProjectForLegacyLimits && nullNodeFreeProjectForLegacyLimits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FreeProjectForLegacyLimits = null;
             if (parseNode.GetChildNode("groupIds") is null) { _explicitNullValueGroupIds = default!; _explicitNullProperties?.Remove("groupIds"); }
             else if (parseNode.GetChildNode("groupIds") is { } nullNodeGroupIds && nullNodeGroupIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GroupIds = null;
+            if (parseNode.GetChildNode("inheritStandardProtectionAsAll") is null) { _explicitNullValueInheritStandardProtectionAsAll = default!; _explicitNullProperties?.Remove("inheritStandardProtectionAsAll"); }
+            else if (parseNode.GetChildNode("inheritStandardProtectionAsAll") is { } nullNodeInheritStandardProtectionAsAll && nullNodeInheritStandardProtectionAsAll.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InheritStandardProtectionAsAll = null;
             if (parseNode.GetChildNode("isDefaultApp") is null) { _explicitNullValueIsDefaultApp = default!; _explicitNullProperties?.Remove("isDefaultApp"); }
             else if (parseNode.GetChildNode("isDefaultApp") is { } nullNodeIsDefaultApp && nullNodeIsDefaultApp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsDefaultApp = null;
             if (parseNode.GetChildNode("routeObservabilityToThisProject") is null) { _explicitNullValueRouteObservabilityToThisProject = default!; _explicitNullProperties?.Remove("routeObservabilityToThisProject"); }
@@ -71,6 +73,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public List<string> GroupIds { get => _explicitNullValueGroupIds; set { _explicitNullValueGroupIds = value; AdditionalData?.Remove("groupIds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("groupIds"); else _explicitNullProperties?.Remove("groupIds"); } }
         private List<string> _explicitNullValueGroupIds = default!;
 #endif
+        /// <summary>Whether the default app&apos;s Standard Protection also protects this microfrontend&apos;s production domains. When unset or false, this project&apos;s production domains are public under Standard Protection, like the default app&apos;s own production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. A project whose domains do not route as a microfrontend uses its own Deployment Protection. Changes to this option are only reflected on new deployments.</summary>
+        public bool? InheritStandardProtectionAsAll { get => _explicitNullValueInheritStandardProtectionAsAll; set { _explicitNullValueInheritStandardProtectionAsAll = value; AdditionalData?.Remove("inheritStandardProtectionAsAll"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inheritStandardProtectionAsAll"); else _explicitNullProperties?.Remove("inheritStandardProtectionAsAll"); } }
+        private bool? _explicitNullValueInheritStandardProtectionAsAll = default!;
         /// <summary>The isDefaultApp property</summary>
         public bool? IsDefaultApp { get => _explicitNullValueIsDefaultApp; set { _explicitNullValueIsDefaultApp = value; AdditionalData?.Remove("isDefaultApp"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isDefaultApp"); else _explicitNullProperties?.Remove("isDefaultApp"); } }
         private bool? _explicitNullValueIsDefaultApp = default!;
@@ -103,7 +108,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "defaultRoute", n => { DefaultRoute = n.GetStringValue(); } },
                 { "doNotInheritDefaultAppManagedRules", n => { DoNotInheritDefaultAppManagedRules = n.GetBoolValue(); } },
@@ -111,6 +116,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "freeProjectForLegacyLimits", n => { FreeProjectForLegacyLimits = n.GetBoolValue(); } },
                 { "groupIds", n => { GroupIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "inheritStandardProtectionAsAll", n => { InheritStandardProtectionAsAll = n.GetBoolValue(); } },
                 { "isDefaultApp", n => { IsDefaultApp = n.GetBoolValue(); } },
                 { "routeObservabilityToThisProject", n => { RouteObservabilityToThisProject = n.GetBoolValue(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetDoubleValue(); } },
@@ -129,6 +135,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteBoolValue("freeProjectForLegacyLimits", FreeProjectForLegacyLimits);
             writer.WriteCollectionOfPrimitiveValues<string>("groupIds", GroupIds);
+            writer.WriteBoolValue("inheritStandardProtectionAsAll", InheritStandardProtectionAsAll);
             writer.WriteBoolValue("isDefaultApp", IsDefaultApp);
             writer.WriteBoolValue("routeObservabilityToThisProject", RouteObservabilityToThisProject);
             writer.WriteDoubleValue("updatedAt", UpdatedAt);

@@ -275,9 +275,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public string Rust { get => _explicitNullValueRust; set { _explicitNullValueRust = value; AdditionalData?.Remove("rust"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rust"); else _explicitNullProperties?.Remove("rust"); } }
         private string _explicitNullValueRust = default!;
 #endif
-        /// <summary>Set when this build serves a JavaScript or TypeScript schedule: the entrypoint&apos;s default export runs each firing, and its `export const config` sets the schedule.</summary>
-        public bool? SchedulesEntrypoint { get => _explicitNullValueSchedulesEntrypoint; set { _explicitNullValueSchedulesEntrypoint = value; AdditionalData?.Remove("schedulesEntrypoint"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schedulesEntrypoint"); else _explicitNullProperties?.Remove("schedulesEntrypoint"); } }
-        private bool? _explicitNullValueSchedulesEntrypoint = default!;
+        /// <summary>Set when this build serves JavaScript or TypeScript schedules: the `files` its entrypoint names, relative to its root. A file&apos;s default export runs its firings, and its `export const config` sets its schedule.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Vercel.OpenApiClient.Models.GetDeployment200ResponseOneOf2ServicesItemOneOf1BuilderConfigSchedulesEntrypoint? SchedulesEntrypoint { get => _explicitNullValueSchedulesEntrypoint; set { _explicitNullValueSchedulesEntrypoint = value; AdditionalData?.Remove("schedulesEntrypoint"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schedulesEntrypoint"); else _explicitNullProperties?.Remove("schedulesEntrypoint"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.GetDeployment200ResponseOneOf2ServicesItemOneOf1BuilderConfigSchedulesEntrypoint? _explicitNullValueSchedulesEntrypoint = default!;
+#nullable restore
+#else
+        public global::Soenneker.Vercel.OpenApiClient.Models.GetDeployment200ResponseOneOf2ServicesItemOneOf1BuilderConfigSchedulesEntrypoint SchedulesEntrypoint { get => _explicitNullValueSchedulesEntrypoint; set { _explicitNullValueSchedulesEntrypoint = value; AdditionalData?.Remove("schedulesEntrypoint"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("schedulesEntrypoint"); else _explicitNullProperties?.Remove("schedulesEntrypoint"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.GetDeployment200ResponseOneOf2ServicesItemOneOf1BuilderConfigSchedulesEntrypoint _explicitNullValueSchedulesEntrypoint = default!;
+#endif
         /// <summary>Set when this build serves a Python schedule&apos;s module: the `@schedule` handlers that importing `module` registers.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -350,7 +357,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "projectSettings", n => { ProjectSettings = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.GetDeployment200ResponseOneOf2ServicesItemOneOf1BuilderConfigProjectSettings>(global::Soenneker.Vercel.OpenApiClient.Models.GetDeployment200ResponseOneOf2ServicesItemOneOf1BuilderConfigProjectSettings.CreateFromDiscriminatorValue); } },
                 { "publishContainerImages", n => { PublishContainerImages = n.GetBoolValue(); } },
                 { "rust", n => { Rust = n.GetStringValue(); } },
-                { "schedulesEntrypoint", n => { SchedulesEntrypoint = n.GetBoolValue(); } },
+                { "schedulesEntrypoint", n => { SchedulesEntrypoint = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.GetDeployment200ResponseOneOf2ServicesItemOneOf1BuilderConfigSchedulesEntrypoint>(global::Soenneker.Vercel.OpenApiClient.Models.GetDeployment200ResponseOneOf2ServicesItemOneOf1BuilderConfigSchedulesEntrypoint.CreateFromDiscriminatorValue); } },
                 { "schedulesModule", n => { SchedulesModule = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.GetDeployment200ResponseOneOf2ServicesItemOneOf1BuilderConfigSchedulesModule>(global::Soenneker.Vercel.OpenApiClient.Models.GetDeployment200ResponseOneOf2ServicesItemOneOf1BuilderConfigSchedulesModule.CreateFromDiscriminatorValue); } },
                 { "serviceName", n => { ServiceName = n.GetStringValue(); } },
                 { "zeroConfig", n => { ZeroConfig = n.GetBoolValue(); } },
@@ -387,7 +394,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.GetDeployment200ResponseOneOf2ServicesItemOneOf1BuilderConfigProjectSettings>("projectSettings", ProjectSettings);
             writer.WriteBoolValue("publishContainerImages", PublishContainerImages);
             writer.WriteStringValue("rust", Rust);
-            writer.WriteBoolValue("schedulesEntrypoint", SchedulesEntrypoint);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.GetDeployment200ResponseOneOf2ServicesItemOneOf1BuilderConfigSchedulesEntrypoint>("schedulesEntrypoint", SchedulesEntrypoint);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.GetDeployment200ResponseOneOf2ServicesItemOneOf1BuilderConfigSchedulesModule>("schedulesModule", SchedulesModule);
             writer.WriteStringValue("serviceName", ServiceName);
             writer.WriteBoolValue("zeroConfig", ZeroConfig);

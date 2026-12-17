@@ -20,6 +20,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("cohort") is null) { _explicitNullValueCohort = default!; _explicitNullProperties?.Remove("cohort"); }
             else if (parseNode.GetChildNode("cohort") is { } nullNodeCohort && nullNodeCohort.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Cohort = null;
+            if (parseNode.GetChildNode("discountAppliedAt") is null) { _explicitNullValueDiscountAppliedAt = default!; _explicitNullProperties?.Remove("discountAppliedAt"); }
+            else if (parseNode.GetChildNode("discountAppliedAt") is { } nullNodeDiscountAppliedAt && nullNodeDiscountAppliedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DiscountAppliedAt = null;
+            if (parseNode.GetChildNode("discountDays") is null) { _explicitNullValueDiscountDays = default!; _explicitNullProperties?.Remove("discountDays"); }
+            else if (parseNode.GetChildNode("discountDays") is { } nullNodeDiscountDays && nullNodeDiscountDays.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DiscountDays = null;
             if (parseNode.GetChildNode("meteredAt") is null) { _explicitNullValueMeteredAt = default!; _explicitNullProperties?.Remove("meteredAt"); }
             else if (parseNode.GetChildNode("meteredAt") is { } nullNodeMeteredAt && nullNodeMeteredAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MeteredAt = null;
             if (parseNode.GetChildNode("meterReason") is null) { _explicitNullValueMeterReason = default!; _explicitNullProperties?.Remove("meterReason"); }
@@ -35,6 +39,12 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>The cohort property</summary>
         public global::Soenneker.Vercel.OpenApiClient.Models.TeamDeploymentStorageRolloutCohort? Cohort { get => _explicitNullValueCohort; set { _explicitNullValueCohort = value; AdditionalData?.Remove("cohort"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cohort"); else _explicitNullProperties?.Remove("cohort"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.TeamDeploymentStorageRolloutCohort? _explicitNullValueCohort = default!;
+        /// <summary>When a temporary 100% storage discount was applied ahead of metering.</summary>
+        public double? DiscountAppliedAt { get => _explicitNullValueDiscountAppliedAt; set { _explicitNullValueDiscountAppliedAt = value; AdditionalData?.Remove("discountAppliedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("discountAppliedAt"); else _explicitNullProperties?.Remove("discountAppliedAt"); } }
+        private double? _explicitNullValueDiscountAppliedAt = default!;
+        /// <summary>How many days that discount was granted for.</summary>
+        public double? DiscountDays { get => _explicitNullValueDiscountDays; set { _explicitNullValueDiscountDays = value; AdditionalData?.Remove("discountDays"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("discountDays"); else _explicitNullProperties?.Remove("discountDays"); } }
+        private double? _explicitNullValueDiscountDays = default!;
         /// <summary>When team-wide metering was recorded for this rollout.</summary>
         public double? MeteredAt { get => _explicitNullValueMeteredAt; set { _explicitNullValueMeteredAt = value; AdditionalData?.Remove("meteredAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("meteredAt"); else _explicitNullProperties?.Remove("meteredAt"); } }
         private double? _explicitNullValueMeteredAt = default!;
@@ -70,9 +80,11 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "cohort", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.TeamDeploymentStorageRolloutCohort>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueCohort = default; _explicitNullProperties?.Remove("cohort"); AdditionalData["cohort"] = unknown; } else { Cohort = parsed; AdditionalData.Remove("cohort"); } } },
+                { "discountAppliedAt", n => { DiscountAppliedAt = n.GetDoubleValue(); } },
+                { "discountDays", n => { DiscountDays = n.GetDoubleValue(); } },
                 { "meterReason", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.TeamDeploymentStorageRolloutMeterReason>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueMeterReason = default; _explicitNullProperties?.Remove("meterReason"); AdditionalData["meterReason"] = unknown; } else { MeterReason = parsed; AdditionalData.Remove("meterReason"); } } },
                 { "meteredAt", n => { MeteredAt = n.GetDoubleValue(); } },
                 { "retentionAppliedAt", n => { RetentionAppliedAt = n.GetDoubleValue(); } },
@@ -87,6 +99,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.TeamDeploymentStorageRolloutCohort>("cohort", Cohort);
+            writer.WriteDoubleValue("discountAppliedAt", DiscountAppliedAt);
+            writer.WriteDoubleValue("discountDays", DiscountDays);
             writer.WriteDoubleValue("meteredAt", MeteredAt);
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.TeamDeploymentStorageRolloutMeterReason>("meterReason", MeterReason);
             writer.WriteDoubleValue("retentionAppliedAt", RetentionAppliedAt);

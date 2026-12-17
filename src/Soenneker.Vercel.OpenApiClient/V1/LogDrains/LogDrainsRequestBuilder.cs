@@ -35,7 +35,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.LogDrains
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public LogDrainsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/log-drains{?includeDeliveryStats*,includeMetadata*,projectId*,projectIdOrName*,slug*,teamId*}", pathParameters)
+        public LogDrainsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/log-drains{?includeSecrets*,projectId*,projectIdOrName*,slug*,teamId*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,26 +43,27 @@ namespace Soenneker.Vercel.OpenApiClient.V1.LogDrains
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public LogDrainsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/log-drains{?includeDeliveryStats*,includeMetadata*,projectId*,projectIdOrName*,slug*,teamId*}", rawUrl)
+        public LogDrainsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v1/log-drains{?includeSecrets*,projectId*,projectIdOrName*,slug*,teamId*}", rawUrl)
         {
         }
         /// <summary>
         /// Retrieves a list of all the Log Drains owned by the account. This endpoint must be called with an account AccessToken (integration OAuth2 clients are not allowed). Only log drains owned by the authenticated account can be accessed.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Vercel.OpenApiClient.Models.GetAllLogDrains200Response"/></returns>
+        /// <returns>A List&lt;global::Soenneker.Vercel.OpenApiClient.Models.GetAllLogDrains200ResponseSchemaItem&gt;</returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Vercel.OpenApiClient.Models.GetAllLogDrains200Response?> GetAsync(Action<RequestConfiguration<global::Soenneker.Vercel.OpenApiClient.V1.LogDrains.LogDrainsRequestBuilder.LogDrainsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Soenneker.Vercel.OpenApiClient.Models.GetAllLogDrains200ResponseSchemaItem>?> GetAsync(Action<RequestConfiguration<global::Soenneker.Vercel.OpenApiClient.V1.LogDrains.LogDrainsRequestBuilder.LogDrainsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Vercel.OpenApiClient.Models.GetAllLogDrains200Response> GetAsync(Action<RequestConfiguration<global::Soenneker.Vercel.OpenApiClient.V1.LogDrains.LogDrainsRequestBuilder.LogDrainsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<List<global::Soenneker.Vercel.OpenApiClient.Models.GetAllLogDrains200ResponseSchemaItem>> GetAsync(Action<RequestConfiguration<global::Soenneker.Vercel.OpenApiClient.V1.LogDrains.LogDrainsRequestBuilder.LogDrainsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::Soenneker.Vercel.OpenApiClient.Models.GetAllLogDrains200Response>(requestInfo, global::Soenneker.Vercel.OpenApiClient.Models.GetAllLogDrains200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
+            var collectionResult = await RequestAdapter.SendCollectionAsync<global::Soenneker.Vercel.OpenApiClient.Models.GetAllLogDrains200ResponseSchemaItem>(requestInfo, global::Soenneker.Vercel.OpenApiClient.Models.GetAllLogDrains200ResponseSchemaItem.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
+            return collectionResult?.AsList();
         }
         /// <summary>
         /// Creates a configurable log drain. This endpoint is deprecated. To create a drain, use `POST /v1/drains`. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed)
@@ -142,13 +143,9 @@ namespace Soenneker.Vercel.OpenApiClient.V1.LogDrains
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class LogDrainsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Include `deliveryStats` with the delivery health of each drain over the last 24 hours. Ignored for teams without drain delivery metrics.</summary>
-            [QueryParameter("includeDeliveryStats")]
-            public bool? IncludeDeliveryStats { get; set; }
-            #pragma warning disable CS1591
-            [QueryParameter("includeMetadata")]
-            public bool? IncludeMetadata { get; set; }
-            #pragma warning restore CS1591
+            /// <summary>Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.</summary>
+            [QueryParameter("includeSecrets")]
+            public bool? IncludeSecrets { get; set; }
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             #pragma warning disable CS1591
@@ -202,6 +199,9 @@ namespace Soenneker.Vercel.OpenApiClient.V1.LogDrains
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class LogDrainsRequestBuilderPostQueryParameters 
         {
+            /// <summary>Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store.</summary>
+            [QueryParameter("includeSecrets")]
+            public bool? IncludeSecrets { get; set; }
             /// <summary>The Team slug to perform the request on behalf of.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

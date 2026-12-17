@@ -53,7 +53,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.GlobalConfig.Item.Items
             return collectionResult?.AsList();
         }
         /// <summary>
-        /// Update multiple Global Config Items in batch.
+        /// Update multiple Global Config items in a single request. Use `If-Match` to avoid overwriting changes made since your read. The response includes the digest for the resulting items, even if the update changed nothing. The digest covers item keys and values. Description changes leave it unchanged. Empty batches require permission to read the Global Config.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Vercel.OpenApiClient.Models.PatchEdgeConfigItems200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -92,7 +92,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.GlobalConfig.Item.Items
             return requestInfo;
         }
         /// <summary>
-        /// Update multiple Global Config Items in batch.
+        /// Update multiple Global Config items in a single request. Use `If-Match` to avoid overwriting changes made since your read. The response includes the digest for the resulting items, even if the update changed nothing. The digest covers item keys and values. Description changes leave it unchanged. Empty batches require permission to read the Global Config.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -150,7 +150,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.GlobalConfig.Item.Items
 #endif
         }
         /// <summary>
-        /// Update multiple Global Config Items in batch.
+        /// Update multiple Global Config items in a single request. Use `If-Match` to avoid overwriting changes made since your read. The response includes the digest for the resulting items, even if the update changed nothing. The digest covers item keys and values. Description changes leave it unchanged. Empty batches require permission to read the Global Config.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ItemsRequestBuilderPatchQueryParameters 

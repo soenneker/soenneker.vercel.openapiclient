@@ -8,7 +8,6 @@ using Microsoft.Kiota.Serialization.Multipart;
 using Microsoft.Kiota.Serialization.Text;
 using Soenneker.Vercel.OpenApiClient.AiGateway;
 using Soenneker.Vercel.OpenApiClient.Aliases;
-using Soenneker.Vercel.OpenApiClient.ApiKeys;
 using Soenneker.Vercel.OpenApiClient.Domains;
 using Soenneker.Vercel.OpenApiClient.Projects;
 using Soenneker.Vercel.OpenApiClient.SpeedInsights;
@@ -48,11 +47,6 @@ namespace Soenneker.Vercel.OpenApiClient
         public global::Soenneker.Vercel.OpenApiClient.Aliases.AliasesRequestBuilder Aliases
         {
             get => new global::Soenneker.Vercel.OpenApiClient.Aliases.AliasesRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The apiKeys property</summary>
-        public global::Soenneker.Vercel.OpenApiClient.ApiKeys.ApiKeysRequestBuilder ApiKeys
-        {
-            get => new global::Soenneker.Vercel.OpenApiClient.ApiKeys.ApiKeysRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The domains property</summary>
         public global::Soenneker.Vercel.OpenApiClient.Domains.DomainsRequestBuilder Domains

@@ -919,6 +919,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         DisconnectEntire,
         #pragma warning restore CS1591
+        [EnumMember(Value = "disconnect-entire-installation")]
+        #pragma warning disable CS1591
+        DisconnectEntireInstallation,
+        #pragma warning restore CS1591
         [EnumMember(Value = "disconnect-github")]
         #pragma warning disable CS1591
         DisconnectGithub,
@@ -3538,6 +3542,22 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "vercel-ci-task-analysis-created")]
         #pragma warning disable CS1591
         VercelCiTaskAnalysisCreated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "vercel-postgres-database-created")]
+        #pragma warning disable CS1591
+        VercelPostgresDatabaseCreated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "vercel-postgres-database-deleted")]
+        #pragma warning disable CS1591
+        VercelPostgresDatabaseDeleted,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "vercel-postgres-pool-tier-changed")]
+        #pragma warning disable CS1591
+        VercelPostgresPoolTierChanged,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "vercel-postgres-sql-query-executed")]
+        #pragma warning disable CS1591
+        VercelPostgresSqlQueryExecuted,
         #pragma warning restore CS1591
         [EnumMember(Value = "vercel-toolbar")]
         #pragma warning disable CS1591

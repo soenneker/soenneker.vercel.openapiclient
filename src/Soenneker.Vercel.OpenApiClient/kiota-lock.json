@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "5CAF6AEE5593A2A036E670B196F5CF2F5CB5333CB11803760E382AA65599E51FE98E0FBDFF3EE26128C2A5F269E35703F24680824F178D9940672C89E8358383",
+  "descriptionHash": "F8466F2589BD5001E0EFBEDA86CC099493B1995A9350D01D8330F4177DC49095A4A0FFCA1D1EFC3AB1D8E12310C2D33D81F01A2D8F45188CADB08D943C144098",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "VercelOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Vercel.OpenApiClient",

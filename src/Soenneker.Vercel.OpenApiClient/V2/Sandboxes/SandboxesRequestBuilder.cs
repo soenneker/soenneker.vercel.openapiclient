@@ -182,7 +182,7 @@ namespace Soenneker.Vercel.OpenApiClient.V2.Sandboxes
             [QueryParameter("namePrefix")]
             public string NamePrefix { get; set; }
 #endif
-            /// <summary>The unique identifier or name of the project to list named sandboxes for.</summary>
+            /// <summary>The unique identifier or name of the project to list named sandboxes for. Required unless using a Vercel OIDC token scoped to a project.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("project")]

@@ -25,6 +25,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("doNotRouteWithMicrofrontendsRouting") is { } nullNodeDoNotRouteWithMicrofrontendsRouting && nullNodeDoNotRouteWithMicrofrontendsRouting.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DoNotRouteWithMicrofrontendsRouting = null;
             if (parseNode.GetChildNode("enabled") is null) { _explicitNullValueEnabled = default!; _explicitNullProperties?.Remove("enabled"); }
             else if (parseNode.GetChildNode("enabled") is { } nullNodeEnabled && nullNodeEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Enabled = null;
+            if (parseNode.GetChildNode("inheritStandardProtectionAsAll") is null) { _explicitNullValueInheritStandardProtectionAsAll = default!; _explicitNullProperties?.Remove("inheritStandardProtectionAsAll"); }
+            else if (parseNode.GetChildNode("inheritStandardProtectionAsAll") is { } nullNodeInheritStandardProtectionAsAll && nullNodeInheritStandardProtectionAsAll.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InheritStandardProtectionAsAll = null;
             if (parseNode.GetChildNode("isDefaultApp") is null) { _explicitNullValueIsDefaultApp = default!; _explicitNullProperties?.Remove("isDefaultApp"); }
             else if (parseNode.GetChildNode("isDefaultApp") is { } nullNodeIsDefaultApp && nullNodeIsDefaultApp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsDefaultApp = null;
             if (parseNode.GetChildNode("microfrontendsGroupId") is null) { _explicitNullValueMicrofrontendsGroupId = default!; _explicitNullProperties?.Remove("microfrontendsGroupId"); }
@@ -54,6 +56,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>Enable or disable microfrontends for the project</summary>
         public bool? Enabled { get => _explicitNullValueEnabled; set { _explicitNullValueEnabled = value; AdditionalData?.Remove("enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enabled"); else _explicitNullProperties?.Remove("enabled"); } }
         private bool? _explicitNullValueEnabled = default!;
+        /// <summary>Whether the default application&apos;s Standard Protection also protects this project&apos;s production domains. Only applies when `doNotRouteWithMicrofrontendsRouting` is not true. Can only be set for child applications.</summary>
+        public bool? InheritStandardProtectionAsAll { get => _explicitNullValueInheritStandardProtectionAsAll; set { _explicitNullValueInheritStandardProtectionAsAll = value; AdditionalData?.Remove("inheritStandardProtectionAsAll"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inheritStandardProtectionAsAll"); else _explicitNullProperties?.Remove("inheritStandardProtectionAsAll"); } }
+        private bool? _explicitNullValueInheritStandardProtectionAsAll = default!;
         /// <summary>Whether the application is the default application for the microfrontends group</summary>
         public bool? IsDefaultApp { get => _explicitNullValueIsDefaultApp; set { _explicitNullValueIsDefaultApp = value; AdditionalData?.Remove("isDefaultApp"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isDefaultApp"); else _explicitNullProperties?.Remove("isDefaultApp"); } }
         private bool? _explicitNullValueIsDefaultApp = default!;
@@ -93,12 +98,13 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "defaultRoute", n => { DefaultRoute = n.GetStringValue(); } },
                 { "doNotInheritDefaultAppManagedRules", n => { DoNotInheritDefaultAppManagedRules = n.GetBoolValue(); } },
                 { "doNotRouteWithMicrofrontendsRouting", n => { DoNotRouteWithMicrofrontendsRouting = n.GetBoolValue(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
+                { "inheritStandardProtectionAsAll", n => { InheritStandardProtectionAsAll = n.GetBoolValue(); } },
                 { "isDefaultApp", n => { IsDefaultApp = n.GetBoolValue(); } },
                 { "microfrontendsGroupId", n => { MicrofrontendsGroupId = n.GetStringValue(); } },
                 { "routeObservabilityToThisProject", n => { RouteObservabilityToThisProject = n.GetBoolValue(); } },
@@ -115,6 +121,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteBoolValue("doNotInheritDefaultAppManagedRules", DoNotInheritDefaultAppManagedRules);
             writer.WriteBoolValue("doNotRouteWithMicrofrontendsRouting", DoNotRouteWithMicrofrontendsRouting);
             writer.WriteBoolValue("enabled", Enabled);
+            writer.WriteBoolValue("inheritStandardProtectionAsAll", InheritStandardProtectionAsAll);
             writer.WriteBoolValue("isDefaultApp", IsDefaultApp);
             writer.WriteStringValue("microfrontendsGroupId", MicrofrontendsGroupId);
             writer.WriteBoolValue("routeObservabilityToThisProject", RouteObservabilityToThisProject);

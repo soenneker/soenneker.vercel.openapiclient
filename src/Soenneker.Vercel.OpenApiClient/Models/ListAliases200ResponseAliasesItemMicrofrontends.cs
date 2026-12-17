@@ -22,6 +22,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("applications") is { } nullNodeApplications && nullNodeApplications.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Applications = null;
             if (parseNode.GetChildNode("defaultApp") is null) { _explicitNullValueDefaultApp = default!; _explicitNullProperties?.Remove("defaultApp"); }
             else if (parseNode.GetChildNode("defaultApp") is { } nullNodeDefaultApp && nullNodeDefaultApp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DefaultApp = null;
+            if (parseNode.GetChildNode("inheritStandardProtectionAsAll") is null) { _explicitNullValueInheritStandardProtectionAsAll = default!; _explicitNullProperties?.Remove("inheritStandardProtectionAsAll"); }
+            else if (parseNode.GetChildNode("inheritStandardProtectionAsAll") is { } nullNodeInheritStandardProtectionAsAll && nullNodeInheritStandardProtectionAsAll.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InheritStandardProtectionAsAll = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -46,6 +48,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public global::Soenneker.Vercel.OpenApiClient.Models.ListAliases200ResponseAliasesItemMicrofrontendsDefaultApp DefaultApp { get => _explicitNullValueDefaultApp; set { _explicitNullValueDefaultApp = value; AdditionalData?.Remove("defaultApp"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("defaultApp"); else _explicitNullProperties?.Remove("defaultApp"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.ListAliases200ResponseAliasesItemMicrofrontendsDefaultApp _explicitNullValueDefaultApp = default!;
 #endif
+        /// <summary>Set on the aliases of a child project that protects its production domains. The default app&apos;s Standard Protection then protects every path of the alias, including the paths served by other projects in the group.</summary>
+        public bool? InheritStandardProtectionAsAll { get => _explicitNullValueInheritStandardProtectionAsAll; set { _explicitNullValueInheritStandardProtectionAsAll = value; AdditionalData?.Remove("inheritStandardProtectionAsAll"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inheritStandardProtectionAsAll"); else _explicitNullProperties?.Remove("inheritStandardProtectionAsAll"); } }
+        private bool? _explicitNullValueInheritStandardProtectionAsAll = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.ListAliases200ResponseAliasesItemMicrofrontends"/> and sets the default values.
         /// </summary>
@@ -73,6 +78,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             {
                 { "applications", n => { Applications = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ListAliases200ResponseAliasesItemMicrofrontendsApplications>(global::Soenneker.Vercel.OpenApiClient.Models.ListAliases200ResponseAliasesItemMicrofrontendsApplications.CreateFromDiscriminatorValue); } },
                 { "defaultApp", n => { DefaultApp = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ListAliases200ResponseAliasesItemMicrofrontendsDefaultApp>(global::Soenneker.Vercel.OpenApiClient.Models.ListAliases200ResponseAliasesItemMicrofrontendsDefaultApp.CreateFromDiscriminatorValue); } },
+                { "inheritStandardProtectionAsAll", n => { InheritStandardProtectionAsAll = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -84,6 +90,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ListAliases200ResponseAliasesItemMicrofrontendsApplications>("applications", Applications);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ListAliases200ResponseAliasesItemMicrofrontendsDefaultApp>("defaultApp", DefaultApp);
+            writer.WriteBoolValue("inheritStandardProtectionAsAll", InheritStandardProtectionAsAll);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
