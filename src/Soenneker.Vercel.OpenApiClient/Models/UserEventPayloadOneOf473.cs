@@ -18,26 +18,33 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("deletedCount") is null) { _explicitNullValueDeletedCount = default!; _explicitNullProperties?.Remove("deletedCount"); }
-            else if (parseNode.GetChildNode("deletedCount") is { } nullNodeDeletedCount && nullNodeDeletedCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeletedCount = null;
-            if (parseNode.GetChildNode("inviteIds") is null) { _explicitNullValueInviteIds = default!; _explicitNullProperties?.Remove("inviteIds"); }
-            else if (parseNode.GetChildNode("inviteIds") is { } nullNodeInviteIds && nullNodeInviteIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InviteIds = null;
+            if (parseNode.GetChildNode("acceptanceId") is null) { _explicitNullValueAcceptanceId = default!; _explicitNullProperties?.Remove("acceptanceId"); }
+            else if (parseNode.GetChildNode("acceptanceId") is { } nullNodeAcceptanceId && nullNodeAcceptanceId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AcceptanceId = null;
+            if (parseNode.GetChildNode("termsVersion") is null) { _explicitNullValueTermsVersion = default!; _explicitNullProperties?.Remove("termsVersion"); }
+            else if (parseNode.GetChildNode("termsVersion") is { } nullNodeTermsVersion && nullNodeTermsVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TermsVersion = null;
         }
 
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The deletedCount property</summary>
-        public double? DeletedCount { get => _explicitNullValueDeletedCount; set { _explicitNullValueDeletedCount = value; AdditionalData?.Remove("deletedCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deletedCount"); else _explicitNullProperties?.Remove("deletedCount"); } }
-        private double? _explicitNullValueDeletedCount = default!;
-        /// <summary>The inviteIds property</summary>
+        /// <summary>The acceptanceId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<string>? InviteIds { get => _explicitNullValueInviteIds; set { _explicitNullValueInviteIds = value; AdditionalData?.Remove("inviteIds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inviteIds"); else _explicitNullProperties?.Remove("inviteIds"); } }
-        private List<string>? _explicitNullValueInviteIds = default!;
+        public string? AcceptanceId { get => _explicitNullValueAcceptanceId; set { _explicitNullValueAcceptanceId = value; AdditionalData?.Remove("acceptanceId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("acceptanceId"); else _explicitNullProperties?.Remove("acceptanceId"); } }
+        private string? _explicitNullValueAcceptanceId = default!;
 #nullable restore
 #else
-        public List<string> InviteIds { get => _explicitNullValueInviteIds; set { _explicitNullValueInviteIds = value; AdditionalData?.Remove("inviteIds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inviteIds"); else _explicitNullProperties?.Remove("inviteIds"); } }
-        private List<string> _explicitNullValueInviteIds = default!;
+        public string AcceptanceId { get => _explicitNullValueAcceptanceId; set { _explicitNullValueAcceptanceId = value; AdditionalData?.Remove("acceptanceId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("acceptanceId"); else _explicitNullProperties?.Remove("acceptanceId"); } }
+        private string _explicitNullValueAcceptanceId = default!;
+#endif
+        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
+        public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The termsVersion property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TermsVersion { get => _explicitNullValueTermsVersion; set { _explicitNullValueTermsVersion = value; AdditionalData?.Remove("termsVersion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("termsVersion"); else _explicitNullProperties?.Remove("termsVersion"); } }
+        private string? _explicitNullValueTermsVersion = default!;
+#nullable restore
+#else
+        public string TermsVersion { get => _explicitNullValueTermsVersion; set { _explicitNullValueTermsVersion = value; AdditionalData?.Remove("termsVersion"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("termsVersion"); else _explicitNullProperties?.Remove("termsVersion"); } }
+        private string _explicitNullValueTermsVersion = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf473"/> and sets the default values.
@@ -64,8 +71,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "deletedCount", n => { DeletedCount = n.GetDoubleValue(); } },
-                { "inviteIds", n => { InviteIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "acceptanceId", n => { AcceptanceId = n.GetStringValue(); } },
+                { "termsVersion", n => { TermsVersion = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -75,8 +82,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteDoubleValue("deletedCount", DeletedCount);
-            writer.WriteCollectionOfPrimitiveValues<string>("inviteIds", InviteIds);
+            writer.WriteStringValue("acceptanceId", AcceptanceId);
+            writer.WriteStringValue("termsVersion", TermsVersion);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

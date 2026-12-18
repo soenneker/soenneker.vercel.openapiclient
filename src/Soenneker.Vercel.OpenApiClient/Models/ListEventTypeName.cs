@@ -1515,6 +1515,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         InvoiceRefunded,
         #pragma warning restore CS1591
+        [EnumMember(Value = "invoice-reissued")]
+        #pragma warning disable CS1591
+        InvoiceReissued,
+        #pragma warning restore CS1591
         [EnumMember(Value = "kms-issuer-created")]
         #pragma warning disable CS1591
         KmsIssuerCreated,
@@ -1839,6 +1843,14 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         OidcPolicyUsedToObtainAppToken,
         #pragma warning restore CS1591
+        [EnumMember(Value = "org-firewall-config-modified")]
+        #pragma warning disable CS1591
+        OrgFirewallConfigModified,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "org-firewall-config-promoted")]
+        #pragma warning disable CS1591
+        OrgFirewallConfigPromoted,
+        #pragma warning restore CS1591
         [EnumMember(Value = "organization-admin-grant")]
         #pragma warning disable CS1591
         OrganizationAdminGrant,
@@ -1906,6 +1918,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "organization-emu-updated")]
         #pragma warning disable CS1591
         OrganizationEmuUpdated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "organization-mfa-updated")]
+        #pragma warning disable CS1591
+        OrganizationMfaUpdated,
         #pragma warning restore CS1591
         [EnumMember(Value = "organization-name-update")]
         #pragma warning disable CS1591
@@ -2098,6 +2114,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "privatelink-endpoint-deleted")]
         #pragma warning disable CS1591
         PrivatelinkEndpointDeleted,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "privatelink-endpoint-reconciled")]
+        #pragma warning disable CS1591
+        PrivatelinkEndpointReconciled,
         #pragma warning restore CS1591
         [EnumMember(Value = "privatelink-endpoint-updated")]
         #pragma warning disable CS1591
@@ -3470,6 +3490,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "vercel-agent-security-finding-dismissed")]
         #pragma warning disable CS1591
         VercelAgentSecurityFindingDismissed,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "vercel-agent-security-finding-fix-applied")]
+        #pragma warning disable CS1591
+        VercelAgentSecurityFindingFixApplied,
         #pragma warning restore CS1591
         [EnumMember(Value = "vercel-agent-security-finding-reopened")]
         #pragma warning disable CS1591

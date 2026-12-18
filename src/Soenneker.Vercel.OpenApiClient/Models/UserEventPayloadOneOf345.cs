@@ -18,33 +18,21 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("previousRetention") is null) { _explicitNullValuePreviousRetention = default!; _explicitNullProperties?.Remove("previousRetention"); }
-            else if (parseNode.GetChildNode("previousRetention") is { } nullNodePreviousRetention && nullNodePreviousRetention.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousRetention = null;
             if (parseNode.GetChildNode("retention") is null) { _explicitNullValueRetention = default!; _explicitNullProperties?.Remove("retention"); }
             else if (parseNode.GetChildNode("retention") is { } nullNodeRetention && nullNodeRetention.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Retention = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The previousRetention property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PreviousRetention { get => _explicitNullValuePreviousRetention; set { _explicitNullValuePreviousRetention = value; AdditionalData?.Remove("previousRetention"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previousRetention"); else _explicitNullProperties?.Remove("previousRetention"); } }
-        private string? _explicitNullValuePreviousRetention = default!;
-#nullable restore
-#else
-        public string PreviousRetention { get => _explicitNullValuePreviousRetention; set { _explicitNullValuePreviousRetention = value; AdditionalData?.Remove("previousRetention"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previousRetention"); else _explicitNullProperties?.Remove("previousRetention"); } }
-        private string _explicitNullValuePreviousRetention = default!;
-#endif
         /// <summary>The retention property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Retention { get => _explicitNullValueRetention; set { _explicitNullValueRetention = value; AdditionalData?.Remove("retention"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("retention"); else _explicitNullProperties?.Remove("retention"); } }
-        private string? _explicitNullValueRetention = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf345Retention? Retention { get => _explicitNullValueRetention; set { _explicitNullValueRetention = value; AdditionalData?.Remove("retention"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("retention"); else _explicitNullProperties?.Remove("retention"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf345Retention? _explicitNullValueRetention = default!;
 #nullable restore
 #else
-        public string Retention { get => _explicitNullValueRetention; set { _explicitNullValueRetention = value; AdditionalData?.Remove("retention"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("retention"); else _explicitNullProperties?.Remove("retention"); } }
-        private string _explicitNullValueRetention = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf345Retention Retention { get => _explicitNullValueRetention; set { _explicitNullValueRetention = value; AdditionalData?.Remove("retention"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("retention"); else _explicitNullProperties?.Remove("retention"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf345Retention _explicitNullValueRetention = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf345"/> and sets the default values.
@@ -71,8 +59,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "previousRetention", n => { PreviousRetention = n.GetStringValue(); } },
-                { "retention", n => { Retention = n.GetStringValue(); } },
+                { "retention", n => { Retention = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf345Retention>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf345Retention.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -82,8 +69,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("previousRetention", PreviousRetention);
-            writer.WriteStringValue("retention", Retention);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf345Retention>("retention", Retention);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

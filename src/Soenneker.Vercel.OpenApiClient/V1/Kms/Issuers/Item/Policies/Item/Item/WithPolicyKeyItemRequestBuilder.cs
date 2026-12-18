@@ -51,7 +51,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Kms.Issuers.Item.Policies.Item.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update an existing KMS issuer policy. A project grant&apos;s environments, an OIDC grant&apos;s claim matchers, and either kind&apos;s token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can&apos;t change, so changing issuers is a delete and a create.
+        /// Update an existing KMS issuer policy. A project grant&apos;s environments, an OIDC grant&apos;s claim matchers, and the token claims of a project, App or OIDC grant can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can&apos;t change, so changing issuers is a delete and a create.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UpdateKmsIssuerPolicy200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -89,7 +89,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Kms.Issuers.Item.Policies.Item.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update an existing KMS issuer policy. A project grant&apos;s environments, an OIDC grant&apos;s claim matchers, and either kind&apos;s token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can&apos;t change, so changing issuers is a delete and a create.
+        /// Update an existing KMS issuer policy. A project grant&apos;s environments, an OIDC grant&apos;s claim matchers, and the token claims of a project, App or OIDC grant can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can&apos;t change, so changing issuers is a delete and a create.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -147,7 +147,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Kms.Issuers.Item.Policies.Item.Item
 #endif
         }
         /// <summary>
-        /// Update an existing KMS issuer policy. A project grant&apos;s environments, an OIDC grant&apos;s claim matchers, and either kind&apos;s token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can&apos;t change, so changing issuers is a delete and a create.
+        /// Update an existing KMS issuer policy. A project grant&apos;s environments, an OIDC grant&apos;s claim matchers, and the token claims of a project, App or OIDC grant can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can&apos;t change, so changing issuers is a delete and a create.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithPolicyKeyItemRequestBuilderPatchQueryParameters 

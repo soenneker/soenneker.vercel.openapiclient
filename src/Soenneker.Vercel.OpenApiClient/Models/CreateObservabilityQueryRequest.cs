@@ -65,7 +65,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public string BucketTimezone { get => _explicitNullValueBucketTimezone; set { _explicitNullValueBucketTimezone = value; AdditionalData?.Remove("bucketTimezone"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bucketTimezone"); else _explicitNullProperties?.Remove("bucketTimezone"); } }
         private string _explicitNullValueBucketTimezone = default!;
 #endif
-        /// <summary>End timestamp</summary>
+        /// <summary>End timestamp in ISO 8601 format in UTC, for example 2026-12-17T00:00:00Z</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? EndTime { get => _explicitNullValueEndTime; set { _explicitNullValueEndTime = value; AdditionalData?.Remove("endTime"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("endTime"); else _explicitNullProperties?.Remove("endTime"); } }
@@ -105,7 +105,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public List<string> GroupBy { get => _explicitNullValueGroupBy; set { _explicitNullValueGroupBy = value; AdditionalData?.Remove("groupBy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("groupBy"); else _explicitNullProperties?.Remove("groupBy"); } }
         private List<string> _explicitNullValueGroupBy = default!;
 #endif
-        /// <summary>Maximum number of results</summary>
+        /// <summary>Maximum number of results, from 1 to 500. Defaults to 10.</summary>
         public double? Limit { get => _explicitNullValueLimit; set { _explicitNullValueLimit = value; AdditionalData?.Remove("limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("limit"); else _explicitNullProperties?.Remove("limit"); } }
         private double? _explicitNullValueLimit = default!;
         /// <summary>Metric id</summary>
@@ -131,7 +131,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>Direction to order grouped results by. Defaults to desc.</summary>
         public global::Soenneker.Vercel.OpenApiClient.Models.CreateObservabilityQueryRequestOrderDirection? OrderDirection { get => _explicitNullValueOrderDirection; set { _explicitNullValueOrderDirection = value; AdditionalData?.Remove("orderDirection"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("orderDirection"); else _explicitNullProperties?.Remove("orderDirection"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.CreateObservabilityQueryRequestOrderDirection? _explicitNullValueOrderDirection = default!;
-        /// <summary>Owner or project scope for the query</summary>
+        /// <summary>Owner or project scope for the query. For a team: {&quot;type&quot;:&quot;owner&quot;,&quot;ownerId&quot;:&quot;team_xxx&quot;}. For one project: {&quot;type&quot;:&quot;project&quot;,&quot;ownerId&quot;:&quot;team_xxx&quot;,&quot;projectIds&quot;:[&quot;prj_xxx&quot;]}, where projectIds has one project ID or name. ownerId is the ID of the team of the request.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Vercel.OpenApiClient.Models.CreateObservabilityQueryRequestScope? Scope { get => _explicitNullValueScope; set { _explicitNullValueScope = value; AdditionalData?.Remove("scope"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scope"); else _explicitNullProperties?.Remove("scope"); } }
@@ -141,7 +141,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public global::Soenneker.Vercel.OpenApiClient.Models.CreateObservabilityQueryRequestScope Scope { get => _explicitNullValueScope; set { _explicitNullValueScope = value; AdditionalData?.Remove("scope"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scope"); else _explicitNullProperties?.Remove("scope"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.CreateObservabilityQueryRequestScope _explicitNullValueScope = default!;
 #endif
-        /// <summary>Start timestamp</summary>
+        /// <summary>Start timestamp in ISO 8601 format in UTC, for example 2026-12-16T00:00:00Z</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? StartTime { get => _explicitNullValueStartTime; set { _explicitNullValueStartTime = value; AdditionalData?.Remove("startTime"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("startTime"); else _explicitNullProperties?.Remove("startTime"); } }

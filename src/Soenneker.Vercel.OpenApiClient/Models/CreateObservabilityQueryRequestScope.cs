@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
     /// <summary>
-    /// Owner or project scope for the query
+    /// Owner or project scope for the query. For a team: {&quot;type&quot;:&quot;owner&quot;,&quot;ownerId&quot;:&quot;team_xxx&quot;}. For one project: {&quot;type&quot;:&quot;project&quot;,&quot;ownerId&quot;:&quot;team_xxx&quot;,&quot;projectIds&quot;:[&quot;prj_xxx&quot;]}, where projectIds has one project ID or name. ownerId is the ID of the team of the request.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CreateObservabilityQueryRequestScope : IAdditionalDataHolder, IParsable

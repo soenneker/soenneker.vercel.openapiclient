@@ -18,142 +18,67 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("elevatedScopeCount") is null) { _explicitNullValueElevatedScopeCount = default!; _explicitNullProperties?.Remove("elevatedScopeCount"); }
-            else if (parseNode.GetChildNode("elevatedScopeCount") is { } nullNodeElevatedScopeCount && nullNodeElevatedScopeCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ElevatedScopeCount = null;
-            if (parseNode.GetChildNode("elevatedScopes") is null) { _explicitNullValueElevatedScopes = default!; _explicitNullProperties?.Remove("elevatedScopes"); }
-            else if (parseNode.GetChildNode("elevatedScopes") is { } nullNodeElevatedScopes && nullNodeElevatedScopes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ElevatedScopes = null;
-            if (parseNode.GetChildNode("eventId") is null) { _explicitNullValueEventId = default!; _explicitNullProperties?.Remove("eventId"); }
-            else if (parseNode.GetChildNode("eventId") is { } nullNodeEventId && nullNodeEventId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EventId = null;
-            if (parseNode.GetChildNode("githubScopeCount") is null) { _explicitNullValueGithubScopeCount = default!; _explicitNullProperties?.Remove("githubScopeCount"); }
-            else if (parseNode.GetChildNode("githubScopeCount") is { } nullNodeGithubScopeCount && nullNodeGithubScopeCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GithubScopeCount = null;
-            if (parseNode.GetChildNode("githubScopes") is null) { _explicitNullValueGithubScopes = default!; _explicitNullProperties?.Remove("githubScopes"); }
-            else if (parseNode.GetChildNode("githubScopes") is { } nullNodeGithubScopes && nullNodeGithubScopes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GithubScopes = null;
-            if (parseNode.GetChildNode("mergedScopeCount") is null) { _explicitNullValueMergedScopeCount = default!; _explicitNullProperties?.Remove("mergedScopeCount"); }
-            else if (parseNode.GetChildNode("mergedScopeCount") is { } nullNodeMergedScopeCount && nullNodeMergedScopeCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MergedScopeCount = null;
-            if (parseNode.GetChildNode("mergedScopes") is null) { _explicitNullValueMergedScopes = default!; _explicitNullProperties?.Remove("mergedScopes"); }
-            else if (parseNode.GetChildNode("mergedScopes") is { } nullNodeMergedScopes && nullNodeMergedScopes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MergedScopes = null;
-            if (parseNode.GetChildNode("occurredAt") is null) { _explicitNullValueOccurredAt = default!; _explicitNullProperties?.Remove("occurredAt"); }
-            else if (parseNode.GetChildNode("occurredAt") is { } nullNodeOccurredAt && nullNodeOccurredAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OccurredAt = null;
-            if (parseNode.GetChildNode("planId") is null) { _explicitNullValuePlanId = default!; _explicitNullProperties?.Remove("planId"); }
-            else if (parseNode.GetChildNode("planId") is { } nullNodePlanId && nullNodePlanId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PlanId = null;
-            if (parseNode.GetChildNode("requestedScopeCount") is null) { _explicitNullValueRequestedScopeCount = default!; _explicitNullProperties?.Remove("requestedScopeCount"); }
-            else if (parseNode.GetChildNode("requestedScopeCount") is { } nullNodeRequestedScopeCount && nullNodeRequestedScopeCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequestedScopeCount = null;
-            if (parseNode.GetChildNode("requestedScopes") is null) { _explicitNullValueRequestedScopes = default!; _explicitNullProperties?.Remove("requestedScopes"); }
-            else if (parseNode.GetChildNode("requestedScopes") is { } nullNodeRequestedScopes && nullNodeRequestedScopes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequestedScopes = null;
-            if (parseNode.GetChildNode("sessionId") is null) { _explicitNullValueSessionId = default!; _explicitNullProperties?.Remove("sessionId"); }
-            else if (parseNode.GetChildNode("sessionId") is { } nullNodeSessionId && nullNodeSessionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SessionId = null;
-            if (parseNode.GetChildNode("sessionKind") is null) { _explicitNullValueSessionKind = default!; _explicitNullProperties?.Remove("sessionKind"); }
-            else if (parseNode.GetChildNode("sessionKind") is { } nullNodeSessionKind && nullNodeSessionKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SessionKind = null;
-            if (parseNode.GetChildNode("surface") is null) { _explicitNullValueSurface = default!; _explicitNullProperties?.Remove("surface"); }
-            else if (parseNode.GetChildNode("surface") is { } nullNodeSurface && nullNodeSurface.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Surface = null;
+            if (parseNode.GetChildNode("action") is null) { _explicitNullValueAction = default!; _explicitNullProperties?.Remove("action"); }
+            else if (parseNode.GetChildNode("action") is { } nullNodeAction && nullNodeAction.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Action = null;
+            if (parseNode.GetChildNode("codeReviewSelection") is null) { _explicitNullValueCodeReviewSelection = default!; _explicitNullProperties?.Remove("codeReviewSelection"); }
+            else if (parseNode.GetChildNode("codeReviewSelection") is { } nullNodeCodeReviewSelection && nullNodeCodeReviewSelection.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CodeReviewSelection = null;
+            if (parseNode.GetChildNode("endpoint") is null) { _explicitNullValueEndpoint = default!; _explicitNullProperties?.Remove("endpoint"); }
+            else if (parseNode.GetChildNode("endpoint") is { } nullNodeEndpoint && nullNodeEndpoint.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Endpoint = null;
+            if (parseNode.GetChildNode("next") is null) { _explicitNullValueNext = default!; _explicitNullProperties?.Remove("next"); }
+            else if (parseNode.GetChildNode("next") is { } nullNodeNext && nullNodeNext.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Next = null;
+            if (parseNode.GetChildNode("previous") is null) { _explicitNullValuePrevious = default!; _explicitNullProperties?.Remove("previous"); }
+            else if (parseNode.GetChildNode("previous") is { } nullNodePrevious && nullNodePrevious.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Previous = null;
+            if (parseNode.GetChildNode("source") is null) { _explicitNullValueSource = default!; _explicitNullProperties?.Remove("source"); }
+            else if (parseNode.GetChildNode("source") is { } nullNodeSource && nullNodeSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Source = null;
         }
 
+        /// <summary>The action property</summary>
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Action? Action { get => _explicitNullValueAction; set { _explicitNullValueAction = value; AdditionalData?.Remove("action"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("action"); else _explicitNullProperties?.Remove("action"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Action? _explicitNullValueAction = default!;
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The elevatedScopeCount property</summary>
-        public double? ElevatedScopeCount { get => _explicitNullValueElevatedScopeCount; set { _explicitNullValueElevatedScopeCount = value; AdditionalData?.Remove("elevatedScopeCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elevatedScopeCount"); else _explicitNullProperties?.Remove("elevatedScopeCount"); } }
-        private double? _explicitNullValueElevatedScopeCount = default!;
-        /// <summary>Requested Vercel scopes that are not included in the baseline token.</summary>
+        /// <summary>The codeReviewSelection property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<string>? ElevatedScopes { get => _explicitNullValueElevatedScopes; set { _explicitNullValueElevatedScopes = value; AdditionalData?.Remove("elevatedScopes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elevatedScopes"); else _explicitNullProperties?.Remove("elevatedScopes"); } }
-        private List<string>? _explicitNullValueElevatedScopes = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584CodeReviewSelection? CodeReviewSelection { get => _explicitNullValueCodeReviewSelection; set { _explicitNullValueCodeReviewSelection = value; AdditionalData?.Remove("codeReviewSelection"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("codeReviewSelection"); else _explicitNullProperties?.Remove("codeReviewSelection"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584CodeReviewSelection? _explicitNullValueCodeReviewSelection = default!;
 #nullable restore
 #else
-        public List<string> ElevatedScopes { get => _explicitNullValueElevatedScopes; set { _explicitNullValueElevatedScopes = value; AdditionalData?.Remove("elevatedScopes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("elevatedScopes"); else _explicitNullProperties?.Remove("elevatedScopes"); } }
-        private List<string> _explicitNullValueElevatedScopes = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584CodeReviewSelection CodeReviewSelection { get => _explicitNullValueCodeReviewSelection; set { _explicitNullValueCodeReviewSelection = value; AdditionalData?.Remove("codeReviewSelection"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("codeReviewSelection"); else _explicitNullProperties?.Remove("codeReviewSelection"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584CodeReviewSelection _explicitNullValueCodeReviewSelection = default!;
 #endif
-        /// <summary>The eventId property</summary>
+        /// <summary>The endpoint property</summary>
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Endpoint? Endpoint { get => _explicitNullValueEndpoint; set { _explicitNullValueEndpoint = value; AdditionalData?.Remove("endpoint"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("endpoint"); else _explicitNullProperties?.Remove("endpoint"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Endpoint? _explicitNullValueEndpoint = default!;
+        /// <summary>Automatic code review settings</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? EventId { get => _explicitNullValueEventId; set { _explicitNullValueEventId = value; AdditionalData?.Remove("eventId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventId"); else _explicitNullProperties?.Remove("eventId"); } }
-        private string? _explicitNullValueEventId = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Next? Next { get => _explicitNullValueNext; set { _explicitNullValueNext = value; AdditionalData?.Remove("next"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("next"); else _explicitNullProperties?.Remove("next"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Next? _explicitNullValueNext = default!;
 #nullable restore
 #else
-        public string EventId { get => _explicitNullValueEventId; set { _explicitNullValueEventId = value; AdditionalData?.Remove("eventId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eventId"); else _explicitNullProperties?.Remove("eventId"); } }
-        private string _explicitNullValueEventId = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Next Next { get => _explicitNullValueNext; set { _explicitNullValueNext = value; AdditionalData?.Remove("next"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("next"); else _explicitNullProperties?.Remove("next"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Next _explicitNullValueNext = default!;
 #endif
-        /// <summary>The githubScopeCount property</summary>
-        public double? GithubScopeCount { get => _explicitNullValueGithubScopeCount; set { _explicitNullValueGithubScopeCount = value; AdditionalData?.Remove("githubScopeCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("githubScopeCount"); else _explicitNullProperties?.Remove("githubScopeCount"); } }
-        private double? _explicitNullValueGithubScopeCount = default!;
-        /// <summary>External GitHub scopes requested by the plan; these are not Vercel token scopes.</summary>
+        /// <summary>Automatic code review settings</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<string>? GithubScopes { get => _explicitNullValueGithubScopes; set { _explicitNullValueGithubScopes = value; AdditionalData?.Remove("githubScopes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("githubScopes"); else _explicitNullProperties?.Remove("githubScopes"); } }
-        private List<string>? _explicitNullValueGithubScopes = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Previous? Previous { get => _explicitNullValuePrevious; set { _explicitNullValuePrevious = value; AdditionalData?.Remove("previous"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous"); else _explicitNullProperties?.Remove("previous"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Previous? _explicitNullValuePrevious = default!;
 #nullable restore
 #else
-        public List<string> GithubScopes { get => _explicitNullValueGithubScopes; set { _explicitNullValueGithubScopes = value; AdditionalData?.Remove("githubScopes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("githubScopes"); else _explicitNullProperties?.Remove("githubScopes"); } }
-        private List<string> _explicitNullValueGithubScopes = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Previous Previous { get => _explicitNullValuePrevious; set { _explicitNullValuePrevious = value; AdditionalData?.Remove("previous"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previous"); else _explicitNullProperties?.Remove("previous"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Previous _explicitNullValuePrevious = default!;
 #endif
-        /// <summary>The mergedScopeCount property</summary>
-        public double? MergedScopeCount { get => _explicitNullValueMergedScopeCount; set { _explicitNullValueMergedScopeCount = value; AdditionalData?.Remove("mergedScopeCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mergedScopeCount"); else _explicitNullProperties?.Remove("mergedScopeCount"); } }
-        private double? _explicitNullValueMergedScopeCount = default!;
-        /// <summary>Baseline plus elevated Vercel scopes used when minting scoped tokens.</summary>
+        /// <summary>Caller-reported surface, not proof of a browser interaction or consent.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<string>? MergedScopes { get => _explicitNullValueMergedScopes; set { _explicitNullValueMergedScopes = value; AdditionalData?.Remove("mergedScopes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mergedScopes"); else _explicitNullProperties?.Remove("mergedScopes"); } }
-        private List<string>? _explicitNullValueMergedScopes = default!;
+        public string? Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; AdditionalData?.Remove("source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }
+        private string? _explicitNullValueSource = default!;
 #nullable restore
 #else
-        public List<string> MergedScopes { get => _explicitNullValueMergedScopes; set { _explicitNullValueMergedScopes = value; AdditionalData?.Remove("mergedScopes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mergedScopes"); else _explicitNullProperties?.Remove("mergedScopes"); } }
-        private List<string> _explicitNullValueMergedScopes = default!;
-#endif
-        /// <summary>The occurredAt property</summary>
-        public double? OccurredAt { get => _explicitNullValueOccurredAt; set { _explicitNullValueOccurredAt = value; AdditionalData?.Remove("occurredAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("occurredAt"); else _explicitNullProperties?.Remove("occurredAt"); } }
-        private double? _explicitNullValueOccurredAt = default!;
-        /// <summary>The planId property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PlanId { get => _explicitNullValuePlanId; set { _explicitNullValuePlanId = value; AdditionalData?.Remove("planId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("planId"); else _explicitNullProperties?.Remove("planId"); } }
-        private string? _explicitNullValuePlanId = default!;
-#nullable restore
-#else
-        public string PlanId { get => _explicitNullValuePlanId; set { _explicitNullValuePlanId = value; AdditionalData?.Remove("planId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("planId"); else _explicitNullProperties?.Remove("planId"); } }
-        private string _explicitNullValuePlanId = default!;
-#endif
-        /// <summary>The requestedScopeCount property</summary>
-        public double? RequestedScopeCount { get => _explicitNullValueRequestedScopeCount; set { _explicitNullValueRequestedScopeCount = value; AdditionalData?.Remove("requestedScopeCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requestedScopeCount"); else _explicitNullProperties?.Remove("requestedScopeCount"); } }
-        private double? _explicitNullValueRequestedScopeCount = default!;
-        /// <summary>Scopes requested by the model-authored plan.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<string>? RequestedScopes { get => _explicitNullValueRequestedScopes; set { _explicitNullValueRequestedScopes = value; AdditionalData?.Remove("requestedScopes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requestedScopes"); else _explicitNullProperties?.Remove("requestedScopes"); } }
-        private List<string>? _explicitNullValueRequestedScopes = default!;
-#nullable restore
-#else
-        public List<string> RequestedScopes { get => _explicitNullValueRequestedScopes; set { _explicitNullValueRequestedScopes = value; AdditionalData?.Remove("requestedScopes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requestedScopes"); else _explicitNullProperties?.Remove("requestedScopes"); } }
-        private List<string> _explicitNullValueRequestedScopes = default!;
-#endif
-        /// <summary>The sessionId property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SessionId { get => _explicitNullValueSessionId; set { _explicitNullValueSessionId = value; AdditionalData?.Remove("sessionId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sessionId"); else _explicitNullProperties?.Remove("sessionId"); } }
-        private string? _explicitNullValueSessionId = default!;
-#nullable restore
-#else
-        public string SessionId { get => _explicitNullValueSessionId; set { _explicitNullValueSessionId = value; AdditionalData?.Remove("sessionId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sessionId"); else _explicitNullProperties?.Remove("sessionId"); } }
-        private string _explicitNullValueSessionId = default!;
-#endif
-        /// <summary>Currently emitted session kinds: chat, investigation.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SessionKind { get => _explicitNullValueSessionKind; set { _explicitNullValueSessionKind = value; AdditionalData?.Remove("sessionKind"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sessionKind"); else _explicitNullProperties?.Remove("sessionKind"); } }
-        private string? _explicitNullValueSessionKind = default!;
-#nullable restore
-#else
-        public string SessionKind { get => _explicitNullValueSessionKind; set { _explicitNullValueSessionKind = value; AdditionalData?.Remove("sessionKind"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sessionKind"); else _explicitNullProperties?.Remove("sessionKind"); } }
-        private string _explicitNullValueSessionKind = default!;
-#endif
-        /// <summary>Currently emitted surfaces: dashboard, internal, slack, automation, github.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Surface { get => _explicitNullValueSurface; set { _explicitNullValueSurface = value; AdditionalData?.Remove("surface"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("surface"); else _explicitNullProperties?.Remove("surface"); } }
-        private string? _explicitNullValueSurface = default!;
-#nullable restore
-#else
-        public string Surface { get => _explicitNullValueSurface; set { _explicitNullValueSurface = value; AdditionalData?.Remove("surface"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("surface"); else _explicitNullProperties?.Remove("surface"); } }
-        private string _explicitNullValueSurface = default!;
+        public string Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; AdditionalData?.Remove("source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }
+        private string _explicitNullValueSource = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584"/> and sets the default values.
@@ -178,22 +103,14 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
-                { "elevatedScopeCount", n => { ElevatedScopeCount = n.GetDoubleValue(); } },
-                { "elevatedScopes", n => { ElevatedScopes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "eventId", n => { EventId = n.GetStringValue(); } },
-                { "githubScopeCount", n => { GithubScopeCount = n.GetDoubleValue(); } },
-                { "githubScopes", n => { GithubScopes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "mergedScopeCount", n => { MergedScopeCount = n.GetDoubleValue(); } },
-                { "mergedScopes", n => { MergedScopes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "occurredAt", n => { OccurredAt = n.GetDoubleValue(); } },
-                { "planId", n => { PlanId = n.GetStringValue(); } },
-                { "requestedScopeCount", n => { RequestedScopeCount = n.GetDoubleValue(); } },
-                { "requestedScopes", n => { RequestedScopes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "sessionId", n => { SessionId = n.GetStringValue(); } },
-                { "sessionKind", n => { SessionKind = n.GetStringValue(); } },
-                { "surface", n => { Surface = n.GetStringValue(); } },
+                { "action", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Action>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAction = default; _explicitNullProperties?.Remove("action"); AdditionalData["action"] = unknown; } else { Action = parsed; AdditionalData.Remove("action"); } } },
+                { "codeReviewSelection", n => { CodeReviewSelection = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584CodeReviewSelection>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584CodeReviewSelection.CreateFromDiscriminatorValue); } },
+                { "endpoint", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Endpoint>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueEndpoint = default; _explicitNullProperties?.Remove("endpoint"); AdditionalData["endpoint"] = unknown; } else { Endpoint = parsed; AdditionalData.Remove("endpoint"); } } },
+                { "next", n => { Next = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Next>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Next.CreateFromDiscriminatorValue); } },
+                { "previous", n => { Previous = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Previous>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Previous.CreateFromDiscriminatorValue); } },
+                { "source", n => { Source = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -203,20 +120,12 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteDoubleValue("elevatedScopeCount", ElevatedScopeCount);
-            writer.WriteCollectionOfPrimitiveValues<string>("elevatedScopes", ElevatedScopes);
-            writer.WriteStringValue("eventId", EventId);
-            writer.WriteDoubleValue("githubScopeCount", GithubScopeCount);
-            writer.WriteCollectionOfPrimitiveValues<string>("githubScopes", GithubScopes);
-            writer.WriteDoubleValue("mergedScopeCount", MergedScopeCount);
-            writer.WriteCollectionOfPrimitiveValues<string>("mergedScopes", MergedScopes);
-            writer.WriteDoubleValue("occurredAt", OccurredAt);
-            writer.WriteStringValue("planId", PlanId);
-            writer.WriteDoubleValue("requestedScopeCount", RequestedScopeCount);
-            writer.WriteCollectionOfPrimitiveValues<string>("requestedScopes", RequestedScopes);
-            writer.WriteStringValue("sessionId", SessionId);
-            writer.WriteStringValue("sessionKind", SessionKind);
-            writer.WriteStringValue("surface", Surface);
+            writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Action>("action", Action);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584CodeReviewSelection>("codeReviewSelection", CodeReviewSelection);
+            writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Endpoint>("endpoint", Endpoint);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Next>("next", Next);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf584Previous>("previous", Previous);
+            writer.WriteStringValue("source", Source);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

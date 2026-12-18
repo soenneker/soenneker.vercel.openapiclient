@@ -1463,7 +1463,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -1629,7 +1629,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -1763,7 +1763,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -1900,7 +1900,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -2130,7 +2130,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -2335,7 +2335,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -2532,7 +2532,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -2662,7 +2662,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -2799,7 +2799,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -2920,7 +2920,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -3027,7 +3027,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -3169,7 +3169,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -3398,7 +3398,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -3576,7 +3576,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -3710,7 +3710,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -3820,7 +3820,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -3913,7 +3913,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -4296,7 +4296,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -4388,7 +4388,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -4787,7 +4787,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -4892,7 +4892,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -4990,7 +4990,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -5069,7 +5069,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -5469,7 +5469,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -5574,7 +5574,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -5648,7 +5648,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -5774,7 +5774,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -5867,7 +5867,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -5972,7 +5972,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -6045,7 +6045,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -6164,7 +6164,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -6302,7 +6302,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -6423,7 +6423,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -6488,7 +6488,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -6612,7 +6612,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -6700,7 +6700,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "The customer has reached their spend cap limit and has been paused. An owner can disable the cap or raise the limit in settings.\nThe Remote Caching usage limit has been reached for this account for this billing cycle.\nRemote Caching has been disabled for this team or user. An owner can enable it in the billing settings.\nYou do not have permission to access this resource."
+            "description": "The customer has reached their spend cap limit and has been paused. An owner can disable the cap or raise the limit in settings.\nThe Remote Caching usage limit has been reached for this account for this billing cycle.\nRemote Caching has been disabled for this team or user. An owner can enable it in the billing settings."
           },
           "404": {
             "description": ""
@@ -6894,7 +6894,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -6970,7 +6970,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "The customer has reached their spend cap limit and has been paused. An owner can disable the cap or raise the limit in settings.\nThe Remote Caching usage limit has been reached for this account for this billing cycle.\nRemote Caching has been disabled for this team or user. An owner can enable it in the billing settings.\nYou do not have permission to access this resource."
+            "description": "The customer has reached their spend cap limit and has been paused. An owner can disable the cap or raise the limit in settings.\nThe Remote Caching usage limit has been reached for this account for this billing cycle.\nRemote Caching has been disabled for this team or user. An owner can enable it in the billing settings."
           },
           "404": {
             "description": ""
@@ -7138,7 +7138,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "The customer has reached their spend cap limit and has been paused. An owner can disable the cap or raise the limit in settings.\nThe Remote Caching usage limit has been reached for this account for this billing cycle.\nRemote Caching has been disabled for this team or user. An owner can enable it in the billing settings.\nYou do not have permission to access this resource."
+            "description": "The customer has reached their spend cap limit and has been paused. An owner can disable the cap or raise the limit in settings.\nThe Remote Caching usage limit has been reached for this account for this billing cycle.\nRemote Caching has been disabled for this team or user. An owner can enable it in the billing settings."
           },
           "404": {
             "description": "The artifact was not found"
@@ -7228,7 +7228,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "The customer has reached their spend cap limit and has been paused. An owner can disable the cap or raise the limit in settings.\nThe Remote Caching usage limit has been reached for this account for this billing cycle.\nRemote Caching has been disabled for this team or user. An owner can enable it in the billing settings.\nYou do not have permission to access this resource."
+            "description": "The customer has reached their spend cap limit and has been paused. An owner can disable the cap or raise the limit in settings.\nThe Remote Caching usage limit has been reached for this account for this billing cycle.\nRemote Caching has been disabled for this team or user. An owner can enable it in the billing settings."
           },
           "404": {
             "description": "The artifact was not found"
@@ -7352,7 +7352,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "The customer has reached their spend cap limit and has been paused. An owner can disable the cap or raise the limit in settings.\nThe Remote Caching usage limit has been reached for this account for this billing cycle.\nRemote Caching has been disabled for this team or user. An owner can enable it in the billing settings.\nYou do not have permission to access this resource."
+            "description": "The customer has reached their spend cap limit and has been paused. An owner can disable the cap or raise the limit in settings.\nThe Remote Caching usage limit has been reached for this account for this billing cycle.\nRemote Caching has been disabled for this team or user. An owner can enable it in the billing settings."
           },
           "404": {
             "description": ""
@@ -7446,7 +7446,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -7816,7 +7816,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -9958,7 +9958,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -10173,7 +10173,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -10631,7 +10631,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -11039,7 +11039,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -11221,7 +11221,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -11441,7 +11441,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -11624,7 +11624,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -11775,7 +11775,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -12059,7 +12059,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -12308,7 +12308,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -12660,7 +12660,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -12905,7 +12905,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -13045,7 +13045,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -13696,7 +13696,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -14350,7 +14350,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -14980,7 +14980,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -15629,7 +15629,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -16270,7 +16270,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -16612,7 +16612,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The deployment was not found"
@@ -16941,7 +16941,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The deployment was not found"
@@ -17219,7 +17219,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource.\nThe provided token is not from an OAuth2 Client that created the Check"
+            "description": "The provided token is not from an OAuth2 Client that created the Check"
           },
           "404": {
             "description": "Check was not found\nThe deployment was not found"
@@ -17506,7 +17506,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "Check was not found\nThe deployment was not found"
@@ -17796,7 +17796,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The deployment was not found\nCheck was not found"
@@ -17893,7 +17893,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -17996,7 +17996,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -18099,7 +18099,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -18173,7 +18173,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -18264,7 +18264,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -18337,7 +18337,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -18453,7 +18453,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -18526,7 +18526,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -18608,7 +18608,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The PrivateLink endpoint was not found."
@@ -18699,7 +18699,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The PrivateLink endpoint was not found."
@@ -18818,7 +18818,7 @@
             "description": "The team's plan does not include PrivateLink endpoints.\nThe account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The Secure Compute network was not found, or it does not belong to the team."
@@ -18933,7 +18933,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The Secure Compute network was not found, or it does not belong to the team."
@@ -19006,7 +19006,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The Secure Compute network was not found, or it does not belong to the team.\nThe PrivateLink endpoint was not found on the Secure Compute network."
@@ -19088,7 +19088,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The Secure Compute network was not found, or it does not belong to the team.\nThe PrivateLink endpoint was not found."
@@ -19195,7 +19195,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The Secure Compute network was not found, or it does not belong to the team.\nThe PrivateLink endpoint was not found."
@@ -19302,7 +19302,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -19506,7 +19506,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -19640,7 +19640,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -19796,7 +19796,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -19951,7 +19951,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -20114,7 +20114,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -20256,7 +20256,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -20348,7 +20348,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -20497,7 +20497,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -20632,7 +20632,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -20789,7 +20789,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -20924,7 +20924,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -21049,7 +21049,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -21233,7 +21233,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -21550,7 +21550,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -21811,6 +21811,14 @@
                         "properties": {
                           "config": {
                             "properties": {
+                              "architecture": {
+                                "type": "string",
+                                "enum": [
+                                  "amd64",
+                                  "arm64"
+                                ],
+                                "description": "Target CPU architecture. Defaults to amd64."
+                              },
                               "command": {
                                 "items": {
                                   "type": "string"
@@ -21981,6 +21989,14 @@
                                         false,
                                         true
                                       ]
+                                    },
+                                    "architecture": {
+                                      "type": "string",
+                                      "enum": [
+                                        "amd64",
+                                        "arm64"
+                                      ],
+                                      "description": "CPU architecture at launch. Defaults to amd64."
                                     },
                                     "id": {
                                       "type": "string"
@@ -22174,7 +22190,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -22304,7 +22320,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The project has no custom environment with this ID.\nThe daemon does not exist for this target or custom environment."
@@ -22445,7 +22461,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource.\nThe OIDC token is not for this project or the daemon's environment."
+            "description": "The OIDC token is not for this project or the daemon's environment."
           },
           "404": {
             "description": "The project has no custom environment with this ID.\nThe daemon has no running instance with this ID in the environment."
@@ -23777,7 +23793,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -23966,7 +23982,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -34009,7 +34025,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The deployment was not found"
@@ -42266,7 +42282,7 @@
             "description": "The account is missing a payment so payment method must be updated\nPro customers are allowed to deploy Serverless Functions to up to `proMaxRegions` regions, or if the project was created before the limit was introduced. Deploying to Serverless Functions to multiple regions requires a plan update"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -51102,7 +51118,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -51363,7 +51379,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -51509,7 +51525,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -52161,7 +52177,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -52375,7 +52391,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -52513,7 +52529,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -52585,7 +52601,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -56892,7 +56908,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "410": {
             "description": ""
@@ -57001,7 +57017,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -57253,7 +57269,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -57426,7 +57442,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -57716,7 +57732,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -57979,7 +57995,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "409": {
             "description": ""
@@ -58258,7 +58274,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -58476,7 +58492,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -58626,7 +58642,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -58835,7 +58851,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -58907,7 +58923,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -59117,7 +59133,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -59203,7 +59219,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -60956,7 +60972,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -63178,7 +63194,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -63271,7 +63287,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -64097,7 +64113,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -65789,7 +65805,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -66459,7 +66475,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -66857,7 +66873,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -67009,7 +67025,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -67104,7 +67120,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -67225,7 +67241,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -67368,7 +67384,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -67496,7 +67512,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -67644,7 +67660,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -67795,7 +67811,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -67908,7 +67924,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -68046,7 +68062,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -68141,7 +68157,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -68243,7 +68259,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -68353,7 +68369,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -68442,7 +68458,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -68585,7 +68601,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -68690,7 +68706,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -68818,7 +68834,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -68931,7 +68947,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -69015,7 +69031,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -69091,7 +69107,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -69175,7 +69191,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -69372,7 +69388,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -69445,7 +69461,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -69537,7 +69553,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -69613,7 +69629,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -69695,7 +69711,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -69759,7 +69775,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -69873,7 +69889,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -69966,7 +69982,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -70058,7 +70074,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -70353,7 +70369,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -70458,7 +70474,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -70603,7 +70619,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -70991,7 +71007,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -71373,7 +71389,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -71800,7 +71816,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -72085,7 +72101,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -72367,7 +72383,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -72454,7 +72470,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -72547,7 +72563,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "410": {
             "description": ""
@@ -72703,7 +72719,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "410": {
             "description": ""
@@ -72774,7 +72790,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -72914,7 +72930,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -73113,7 +73129,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -73984,7 +74000,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -75867,7 +75883,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -76700,7 +76716,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -77473,7 +77489,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -78324,7 +78340,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -78572,7 +78588,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -78908,7 +78924,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -79116,7 +79132,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -79280,7 +79296,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -79438,7 +79454,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -79710,7 +79726,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -79827,7 +79843,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -80030,7 +80046,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -80556,7 +80572,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -80973,7 +80989,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -81059,7 +81075,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -81149,7 +81165,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -81625,7 +81641,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -82233,7 +82249,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -82366,7 +82382,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -82439,7 +82455,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -82538,7 +82554,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -82670,7 +82686,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -82785,7 +82801,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -82878,7 +82894,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -83038,7 +83054,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -83524,7 +83540,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -83789,7 +83805,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -83897,7 +83913,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -84011,7 +84027,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -84248,7 +84264,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -84323,7 +84339,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -84406,7 +84422,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -84503,7 +84519,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -84578,7 +84594,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -84869,7 +84885,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -85162,7 +85178,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -85217,7 +85233,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -85283,7 +85299,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -85630,7 +85646,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -86034,7 +86050,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -86382,7 +86398,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -86605,7 +86621,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -86873,7 +86889,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -86929,7 +86945,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -87022,7 +87038,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -87118,7 +87134,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -87242,7 +87258,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -87779,7 +87795,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -87885,7 +87901,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -88336,7 +88352,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The configuration was not found"
@@ -88400,7 +88416,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The configuration was not found"
@@ -91692,7 +91708,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -92131,7 +92147,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -92393,7 +92409,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -92537,7 +92553,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -92643,7 +92659,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -92902,7 +92918,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -93126,12 +93142,15 @@
             "description": "One of the provided values in the request body is invalid.\nOne of the provided values in the request query is invalid."
           },
           "401": {
-            "description": ""
+            "description": "The request is not authorized."
           },
           "403": {
             "description": ""
           },
           "404": {
+            "description": ""
+          },
+          "410": {
             "description": ""
           },
           "429": {
@@ -93227,12 +93246,15 @@
             "description": "One of the provided values in the request body is invalid.\nOne of the provided values in the request query is invalid."
           },
           "401": {
-            "description": ""
+            "description": "The request is not authorized."
           },
           "403": {
             "description": ""
           },
           "404": {
+            "description": ""
+          },
+          "410": {
             "description": ""
           },
           "429": {
@@ -93640,7 +93662,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -94020,7 +94042,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -94327,7 +94349,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -94545,7 +94567,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -94948,7 +94970,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -95334,7 +95356,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -95705,7 +95727,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -95797,7 +95819,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -95979,7 +96001,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -96070,7 +96092,7 @@
     },
     "/v1/kms/issuers/{issuerId}/policies/{kind}/{policyKey}": {
       "patch": {
-        "description": "Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and either kind's token claims can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.",
+        "description": "Update an existing KMS issuer policy. A project grant's environments, an OIDC grant's claim matchers, and the token claims of a project, App or OIDC grant can change. An OIDC grant keeps its `grantId` when its matchers change; its issuer URL can't change, so changing issuers is a delete and a create.",
         "operationId": "updateKmsIssuerPolicy",
         "security": [
           {
@@ -96203,7 +96225,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -96238,6 +96260,7 @@
               "type": "string",
               "enum": [
                 "project-grant",
+                "app-grant",
                 "oidc-grant"
               ],
               "description": "The issuer policy kind."
@@ -96245,12 +96268,12 @@
           },
           {
             "name": "policyKey",
-            "description": "The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId.",
+            "description": "The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId.",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
-              "description": "The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId."
+              "description": "The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId."
             }
           },
           {
@@ -96324,7 +96347,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -96360,6 +96383,7 @@
               "enum": [
                 "project-grant",
                 "connex-grant",
+                "app-grant",
                 "oidc-grant",
                 "integration-tokens-grant"
               ],
@@ -96368,12 +96392,12 @@
           },
           {
             "name": "policyKey",
-            "description": "The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId.",
+            "description": "The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId.",
             "in": "path",
             "required": true,
             "schema": {
               "type": "string",
-              "description": "The kind's public ID: the project ID, Connect client ID, integration ID, or OIDC grant's grantId."
+              "description": "The kind's public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant's grantId."
             }
           },
           {
@@ -96399,7 +96423,7 @@
     },
     "/v1/projects/{projectId}/deployments/{deploymentId}/runtime-logs": {
       "get": {
-        "description": "Returns a stream of logs for a given deployment.",
+        "description": "Streams live runtime logs for a deployment as newline-delimited JSON. The first poll looks back 10 seconds from when polling starts. The response headers arrive after the first successful poll, even if it returns no logs. Parse each line as a separate JSON object and close the connection when you stop watching. The server ends the stream after about five minutes or when it reaches your plan's line limit. A final line can indicate a limit with `source: \"delimiter\"` and `level: \"error\"`. For a bounded JSON response, call `POST /v1/observability/events` with `event: \"vercel.log\"` and a time range. This event reads historical runtime logs and requires permission to list logs for the requested projects.",
         "operationId": "getRuntimeLogs",
         "security": [
           {
@@ -96491,7 +96515,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -96566,7 +96590,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -96686,7 +96710,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -96794,7 +96818,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -96892,7 +96916,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -96979,7 +97003,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -97063,7 +97087,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -98345,7 +98369,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -102929,6 +102953,13 @@
                                 "type": "array",
                                 "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                               },
+                              "kmsSignature": {
+                                "items": {
+                                  "$ref": "#/components/schemas/ACLAction"
+                                },
+                                "type": "array",
+                                "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                              },
                               "logDrain": {
                                 "items": {
                                   "$ref": "#/components/schemas/ACLAction"
@@ -106334,7 +106365,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -106570,7 +106601,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -106811,7 +106842,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -106930,7 +106961,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -107081,7 +107112,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -107154,7 +107185,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -107244,7 +107275,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -107285,7 +107316,7 @@
                   },
                   "scope": {
                     "type": "object",
-                    "description": "Owner or project scope for the query"
+                    "description": "Owner or project scope for the query. For a team: {\"type\":\"owner\",\"ownerId\":\"team_xxx\"}. For one project: {\"type\":\"project\",\"ownerId\":\"team_xxx\",\"projectIds\":[\"prj_xxx\"]}, where projectIds has one project ID or name. ownerId is the ID of the team of the request."
                   },
                   "aggregation": {
                     "type": "string",
@@ -107304,7 +107335,7 @@
                   },
                   "limit": {
                     "type": "number",
-                    "description": "Maximum number of results"
+                    "description": "Maximum number of results, from 1 to 500. Defaults to 10."
                   },
                   "orderBy": {
                     "type": "string",
@@ -107324,11 +107355,11 @@
                   },
                   "startTime": {
                     "type": "string",
-                    "description": "Start timestamp"
+                    "description": "Start timestamp in ISO 8601 format in UTC, for example 2026-12-16T00:00:00Z"
                   },
                   "endTime": {
                     "type": "string",
-                    "description": "End timestamp"
+                    "description": "End timestamp in ISO 8601 format in UTC, for example 2026-12-17T00:00:00Z"
                   },
                   "bucketTimezone": {
                     "type": "string",
@@ -107389,7 +107420,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -107477,7 +107508,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -107529,7 +107560,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -107681,7 +107712,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "410": {
             "description": ""
@@ -107724,7 +107755,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -107794,7 +107825,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -107896,7 +107927,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -107992,7 +108023,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -108163,7 +108194,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -108253,7 +108284,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -108380,7 +108411,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -108474,7 +108505,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -108653,7 +108684,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -108758,7 +108789,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -108971,7 +109002,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -109097,7 +109128,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -109242,7 +109273,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -111624,7 +111655,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -111797,7 +111828,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -112770,7 +112801,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -113074,7 +113105,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -113921,7 +113952,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -114309,7 +114340,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -114552,7 +114583,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -114677,7 +114708,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -129121,6 +129152,13 @@
                                     "type": "array",
                                     "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                                   },
+                                  "kmsSignature": {
+                                    "items": {
+                                      "$ref": "#/components/schemas/ACLAction"
+                                    },
+                                    "type": "array",
+                                    "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                                  },
                                   "logDrain": {
                                     "items": {
                                       "$ref": "#/components/schemas/ACLAction"
@@ -132529,7 +132567,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -132961,7 +132999,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -138026,6 +138064,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "kmsSignature": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "logDrain": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -141426,7 +141471,7 @@
             "description": "The account is missing a payment so payment method must be updated\nPro customers are allowed to deploy Serverless Functions to up to `proMaxRegions` regions, or if the project was created before the limit was introduced. Deploying to Serverless Functions to multiple regions requires a plan update"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -142035,7 +142080,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -142134,7 +142179,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -147235,6 +147280,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "kmsSignature": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "logDrain": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -150632,7 +150684,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -155703,6 +155755,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "kmsSignature": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "logDrain": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -159103,13 +159162,13 @@
             "description": "The account is missing a payment so payment method must be updated\nPro customers are allowed to deploy Serverless Functions to up to `proMaxRegions` regions, or if the project was created before the limit was introduced. Deploying to Serverless Functions to multiple regions requires a plan update"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
           },
           "409": {
-            "description": "The provided name for the project is already being used\nThe project is currently being transferred."
+            "description": "The provided name for the project is already being used"
           },
           "410": {
             "description": ""
@@ -160466,7 +160525,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -165528,6 +165587,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "kmsSignature": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "logDrain": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -168925,7 +168991,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -173990,6 +174056,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "kmsSignature": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "logDrain": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -177387,7 +177460,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -177533,7 +177606,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -177812,7 +177885,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -178118,7 +178191,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -178359,7 +178432,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -178601,7 +178674,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -178888,7 +178961,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -179204,7 +179277,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -179496,7 +179569,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -179659,7 +179732,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -179787,7 +179860,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -179973,7 +180046,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource.\nYou don't have access to the domain you are adding"
+            "description": "You don't have access to the domain you are adding"
           },
           "404": {
             "description": ""
@@ -180189,7 +180262,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -180301,7 +180374,7 @@
     },
     "/v9/projects/{idOrName}/domains/{domain}/verify": {
       "post": {
-        "description": "Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge.",
+        "description": "Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain's `verification` challenge. When HTTP verification is enabled and both probes fail, a verification error can include `error.httpVerification.attempts`. The array has one entry for `http://` and one for `https://`. Each entry contains the challenge `url`, a failure `reason`, and the HTTP `status` when available. Possible reasons are `redirect`, `unexpected_status`, `timeout`, `body_mismatch`, `response_too_large`, and `request_failed`.",
         "operationId": "verifyProjectDomain",
         "security": [
           {
@@ -180384,7 +180457,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -181853,7 +181926,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -183033,7 +183106,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource.\nThe environment variable cannot be created because it already exists"
+            "description": "The environment variable cannot be created because it already exists"
           },
           "404": {
             "description": ""
@@ -184623,7 +184696,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -186099,7 +186172,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -186660,7 +186733,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -186848,7 +186921,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -187053,7 +187126,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -187196,7 +187269,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -187274,7 +187347,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -187411,7 +187484,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -188358,7 +188431,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -188537,7 +188610,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -189154,7 +189227,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -189738,7 +189811,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -190333,7 +190406,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -190926,7 +190999,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -191026,7 +191099,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -191201,7 +191274,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -191439,7 +191512,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -191579,7 +191652,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -191664,7 +191737,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -196724,6 +196797,13 @@
                           "type": "array",
                           "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
                         },
+                        "kmsSignature": {
+                          "items": {
+                            "$ref": "#/components/schemas/ACLAction"
+                          },
+                          "type": "array",
+                          "description": "Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary."
+                        },
                         "logDrain": {
                           "items": {
                             "$ref": "#/components/schemas/ACLAction"
@@ -200121,7 +200201,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -200244,7 +200324,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -200374,7 +200454,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -200481,7 +200561,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -200549,7 +200629,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -200652,7 +200732,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -200855,7 +200935,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -201745,7 +201825,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -201901,7 +201981,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -202000,7 +202080,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -202125,7 +202205,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -202272,7 +202352,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -202427,7 +202507,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -202569,7 +202649,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -202656,7 +202736,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -202772,7 +202852,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -202924,7 +203004,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -203036,7 +203116,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -203201,7 +203281,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -203978,7 +204058,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -204095,7 +204175,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -204251,7 +204331,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -204414,7 +204494,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -204527,7 +204607,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -204648,7 +204728,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -204831,7 +204911,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -204952,7 +205032,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -205042,7 +205122,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -205153,7 +205233,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -205643,7 +205723,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -205747,7 +205827,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -205856,7 +205936,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -205960,7 +206040,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -206088,7 +206168,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -206871,7 +206951,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -207735,7 +207815,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -207863,7 +207943,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -208653,7 +208733,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -209525,7 +209605,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -214598,7 +214678,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -216309,9 +216389,12 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
+            "description": ""
+          },
+          "409": {
             "description": ""
           },
           "410": {
@@ -217181,9 +217264,12 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
+            "description": ""
+          },
+          "409": {
             "description": ""
           },
           "410": {
@@ -220087,7 +220173,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -220163,7 +220249,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -225199,7 +225285,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -226917,9 +227003,12 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
+            "description": ""
+          },
+          "409": {
             "description": ""
           },
           "410": {
@@ -229457,9 +229546,12 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
+            "description": ""
+          },
+          "409": {
             "description": ""
           },
           "410": {
@@ -233110,7 +233202,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -234827,7 +234919,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -236545,9 +236637,12 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
+            "description": ""
+          },
+          "409": {
             "description": ""
           },
           "410": {
@@ -238530,9 +238625,12 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
+            "description": ""
+          },
+          "409": {
             "description": ""
           },
           "410": {
@@ -240253,7 +240351,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -241972,7 +242070,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -242142,7 +242240,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -242313,7 +242411,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -242586,7 +242684,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -242720,7 +242818,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -242919,7 +243017,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -243167,7 +243265,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -243507,7 +243605,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -244063,7 +244161,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -244446,7 +244544,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -244735,7 +244833,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -244884,7 +244982,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -245012,7 +245110,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -247259,7 +247357,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -247518,7 +247616,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -247681,7 +247779,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -247988,7 +248086,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -248390,7 +248488,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -248840,7 +248938,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -249349,7 +249447,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -249616,7 +249714,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -249822,7 +249920,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -250152,7 +250250,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -250564,7 +250662,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -250696,7 +250794,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -255096,7 +255194,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -255684,7 +255782,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -255843,7 +255941,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource.\nThe authenticated user must be a team owner to perform the action"
+            "description": "The authenticated user must be a team owner to perform the action"
           },
           "404": {
             "description": ""
@@ -256118,7 +256216,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The team was not found."
@@ -256396,7 +256494,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The provided user doesn't have a membership.\nTeam was not found."
@@ -256491,7 +256589,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -256580,7 +256678,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The provided user is not part of this team.\nA user with the specified ID does not exist."
@@ -256758,7 +256856,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource.\nNot authorized to update the team."
+            "description": "Not authorized to update the team."
           },
           "404": {
             "description": ""
@@ -256840,7 +256938,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource.\nNot authorized to access the team."
+            "description": "Not authorized to access the team."
           },
           "404": {
             "description": "Team was not found."
@@ -256913,7 +257011,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource.\nNot authorized to update the team. Must be an OWNER."
+            "description": "Not authorized to update the team. Must be an OWNER."
           },
           "404": {
             "description": ""
@@ -257758,7 +257856,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -257857,7 +257955,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -257989,7 +258087,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -258124,7 +258222,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource.\nThe authenticated user can't access the team"
+            "description": "The authenticated user can't access the team"
           },
           "404": {
             "description": ""
@@ -258249,7 +258347,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource.\nInvite managed by directory sync\nNot authorized to access this team."
+            "description": "Invite managed by directory sync\nNot authorized to access this team."
           },
           "404": {
             "description": "Team invite code not found."
@@ -258347,7 +258445,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -258440,7 +258538,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -258539,7 +258637,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -258709,7 +258807,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "410": {
             "description": ""
@@ -258802,7 +258900,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -258899,7 +258997,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "Token not found with the requested `tokenId`."
@@ -258965,7 +259063,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "Token not found with the requested `tokenId`."
@@ -259079,7 +259177,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "409": {
             "description": ""
@@ -259150,7 +259248,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "410": {
             "description": ""
@@ -259237,7 +259335,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -259327,7 +259425,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -259428,7 +259526,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -259507,7 +259605,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -259588,7 +259686,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -259706,7 +259804,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -259811,7 +259909,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -259916,7 +260014,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -260018,7 +260116,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -260171,7 +260269,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -260308,7 +260406,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -260406,7 +260504,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -260498,7 +260596,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -260587,7 +260685,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -260629,7 +260727,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -260712,7 +260810,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -260798,7 +260896,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -260896,7 +260994,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -260989,7 +261087,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -261082,7 +261180,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -261181,7 +261279,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -261295,7 +261393,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -261401,7 +261499,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -261497,7 +261595,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -261580,7 +261678,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -261673,7 +261771,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -261783,7 +261881,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -261965,7 +262063,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -262233,7 +262331,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -262949,7 +263047,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -263323,7 +263421,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -263554,7 +263652,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -263796,7 +263894,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -264003,7 +264101,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -264275,7 +264373,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -264956,7 +265054,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -265897,6 +265995,9 @@
                                                 },
                                                 "reason": {
                                                   "type": "string"
+                                                },
+                                                "message": {
+                                                  "type": "string"
                                                 }
                                               },
                                               "required": [
@@ -266018,7 +266119,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -266704,7 +266805,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -266918,7 +267019,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -267175,7 +267276,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -267426,7 +267527,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -267742,7 +267843,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -268055,7 +268156,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -268376,7 +268477,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -268635,6 +268736,9 @@
                                       },
                                       "reason": {
                                         "type": "string"
+                                      },
+                                      "message": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
@@ -268742,7 +268846,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -268995,7 +269099,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -269243,6 +269347,9 @@
                                   },
                                   "reason": {
                                     "type": "string"
+                                  },
+                                  "message": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
@@ -269348,7 +269455,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -269664,6 +269771,9 @@
                                         },
                                         "reason": {
                                           "type": "string"
+                                        },
+                                        "message": {
+                                          "type": "string"
                                         }
                                       },
                                       "required": [
@@ -269808,7 +269918,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -270072,7 +270182,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -270362,7 +270472,7 @@
             }
           },
           "403": {
-            "description": "You do not have permission to access this resource.",
+            "description": "",
             "content": {
               "application/json": {
                 "schema": {
@@ -270621,7 +270731,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -270955,7 +271065,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -271423,7 +271533,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -271769,7 +271879,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -272058,7 +272168,7 @@
             "description": ""
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -272453,7 +272563,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -273403,7 +273513,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -273739,7 +273849,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -273800,7 +273910,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -274030,7 +274140,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The deployment was not found"
@@ -274140,7 +274250,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource.\nIf no .vercel.app alias exists then we fail (nothing to mirror)"
+            "description": "If no .vercel.app alias exists then we fail (nothing to mirror)"
           },
           "404": {
             "description": "The domain used for the alias was not found\nThe deployment was not found"
@@ -274611,7 +274721,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -275117,7 +275227,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The alias was not found"
@@ -275246,7 +275356,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The alias was not found"
@@ -275324,7 +275434,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -275553,7 +275663,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -275630,7 +275740,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -275755,7 +275865,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "410": {
             "description": ""
@@ -275846,7 +275956,7 @@
             "description": "The account is missing a payment so payment method must be updated"
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -275974,7 +276084,7 @@
             "description": "This feature is only available for Enterprise customers."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -276079,7 +276189,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "File tree not found\nDeployment not found"
@@ -276141,7 +276251,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "File not found\nDeployment not found"
@@ -278015,7 +278125,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": ""
@@ -278281,7 +278391,7 @@
             "description": "The request is not authorized."
           },
           "403": {
-            "description": "You do not have permission to access this resource."
+            "description": ""
           },
           "404": {
             "description": "The deployment was not found"
@@ -298119,6 +298229,37 @@
               },
               {
                 "properties": {
+                  "directoryType": {
+                    "type": "string"
+                  },
+                  "entitlement": {
+                    "type": "string"
+                  },
+                  "user": {
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "username": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "username"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "entitlement",
+                  "user"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "entitlements": {
                     "items": {
                       "type": "string"
@@ -302105,6 +302246,47 @@
                   },
                   "configChanges": {
                     "items": {
+                      "properties": {
+                        "action": {
+                          "type": "string"
+                        },
+                        "id": {
+                          "nullable": true,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "action",
+                        "id"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "configVersion": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "configVersion"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "configChangeCount": {
+                    "type": "number"
+                  },
+                  "configChanges": {
+                    "items": {
                       "type": "object"
                     },
                     "type": "array"
@@ -302947,6 +303129,116 @@
               },
               {
                 "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "accept",
+                      "reject"
+                    ]
+                  },
+                  "awsState": {
+                    "type": "string"
+                  },
+                  "previousStatus": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "endpoint": {
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "projectId": {
+                    "type": "string"
+                  },
+                  "scope": {
+                    "type": "string",
+                    "enum": [
+                      "project"
+                    ]
+                  }
+                },
+                "required": [
+                  "action",
+                  "awsState",
+                  "endpoint",
+                  "previousStatus",
+                  "projectId",
+                  "scope",
+                  "status"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "accept",
+                      "reject"
+                    ]
+                  },
+                  "awsState": {
+                    "type": "string"
+                  },
+                  "previousStatus": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "configurationId": {
+                    "type": "string"
+                  },
+                  "endpoint": {
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "scope": {
+                    "type": "string",
+                    "enum": [
+                      "network"
+                    ]
+                  }
+                },
+                "required": [
+                  "action",
+                  "awsState",
+                  "configurationId",
+                  "endpoint",
+                  "previousStatus",
+                  "scope",
+                  "status"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "current": {
                     "properties": {
                       "awsServiceName": {
@@ -303742,6 +304034,7 @@
                         "read:webhooks",
                         "use:ai-gateway",
                         "use:github",
+                        "use:kms",
                         "use:private-npm",
                         "use:project-flags-overrides-non-production",
                         "use:project-flags-overrides-production"
@@ -303890,6 +304183,7 @@
                         "read:webhooks",
                         "use:ai-gateway",
                         "use:github",
+                        "use:kms",
                         "use:private-npm",
                         "use:project-flags-overrides-non-production",
                         "use:project-flags-overrides-production"
@@ -304015,6 +304309,7 @@
                             "read:web-analytics",
                             "read:webhooks",
                             "use:ai-gateway",
+                            "use:kms",
                             "use:private-npm",
                             "use:project-flags-overrides-non-production",
                             "use:project-flags-overrides-production"
@@ -304172,6 +304467,7 @@
                             "read:web-analytics",
                             "read:webhooks",
                             "use:ai-gateway",
+                            "use:kms",
                             "use:private-npm",
                             "use:project-flags-overrides-non-production",
                             "use:project-flags-overrides-production"
@@ -304345,6 +304641,7 @@
                         "read:web-analytics",
                         "read:webhooks",
                         "use:ai-gateway",
+                        "use:kms",
                         "use:private-npm",
                         "use:project-flags-overrides-non-production",
                         "use:project-flags-overrides-production"
@@ -305881,6 +306178,46 @@
                   "organizationId",
                   "teamId",
                   "teamSlug"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "next": {
+                    "properties": {
+                      "mode": {
+                        "type": "string",
+                        "enum": [
+                          "optional",
+                          "required"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "mode"
+                    ],
+                    "type": "object"
+                  },
+                  "previous": {
+                    "properties": {
+                      "mode": {
+                        "type": "string",
+                        "enum": [
+                          "optional",
+                          "required"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "mode"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "next",
+                  "previous"
                 ],
                 "type": "object",
                 "description": "The payload of the event, if requested."
@@ -308974,6 +309311,35 @@
               },
               {
                 "properties": {
+                  "invoiceId": {
+                    "type": "string"
+                  },
+                  "modificationCount": {
+                    "type": "number"
+                  },
+                  "newInvoiceId": {
+                    "type": "string"
+                  },
+                  "originalInvoiceLinked": {
+                    "type": "boolean",
+                    "enum": [
+                      false,
+                      true
+                    ],
+                    "description": "False when the new invoice was sent but the original wasn't updated to list it."
+                  }
+                },
+                "required": [
+                  "invoiceId",
+                  "modificationCount",
+                  "newInvoiceId",
+                  "originalInvoiceLinked"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "subscriptionId": {
                     "type": "string"
                   }
@@ -311855,6 +312221,18 @@
                           false,
                           true
                         ]
+                      },
+                      "repositoriesWithAttachScreenshots": {
+                        "type": "number"
+                      },
+                      "repositoriesWithAutofix": {
+                        "type": "number"
+                      },
+                      "repositoriesWithoutAttachScreenshots": {
+                        "type": "number"
+                      },
+                      "repositoriesWithoutAutofix": {
+                        "type": "number"
                       }
                     },
                     "required": [
@@ -311892,6 +312270,18 @@
                           false,
                           true
                         ]
+                      },
+                      "repositoriesWithAttachScreenshots": {
+                        "type": "number"
+                      },
+                      "repositoriesWithAutofix": {
+                        "type": "number"
+                      },
+                      "repositoriesWithoutAttachScreenshots": {
+                        "type": "number"
+                      },
+                      "repositoriesWithoutAutofix": {
+                        "type": "number"
                       }
                     },
                     "required": [
@@ -312442,6 +312832,120 @@
                   "occurredAt": {
                     "type": "number"
                   },
+                  "sessionId": {
+                    "type": "string"
+                  },
+                  "sessionKind": {
+                    "type": "string",
+                    "description": "Currently emitted session kinds: chat, investigation."
+                  },
+                  "surface": {
+                    "type": "string",
+                    "description": "Currently emitted surfaces: dashboard, internal, slack, automation, github."
+                  },
+                  "branchRef": {
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "commitSha": {
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "deploymentId": {
+                    "nullable": true,
+                    "type": "string",
+                    "description": "Null for a repository's findings and those of an undeployed commit."
+                  },
+                  "environment": {
+                    "nullable": true,
+                    "type": "string",
+                    "description": "Null for a repository's findings."
+                  },
+                  "findingId": {
+                    "type": "string"
+                  },
+                  "findingNumber": {
+                    "type": "number"
+                  },
+                  "pullRequestNumber": {
+                    "nullable": true,
+                    "type": "number"
+                  },
+                  "repository": {
+                    "nullable": true,
+                    "type": "string",
+                    "description": "The GitHub repository, such as `acme/app`, commit, and pull request the event's review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent."
+                  },
+                  "severity": {
+                    "type": "string"
+                  },
+                  "targetId": {
+                    "type": "string"
+                  },
+                  "targetKind": {
+                    "type": "string",
+                    "enum": [
+                      "project",
+                      "repository"
+                    ],
+                    "description": "A repository's findings are in code no project runs."
+                  },
+                  "targetName": {
+                    "type": "string"
+                  },
+                  "vulnerabilityClass": {
+                    "type": "string"
+                  },
+                  "fixCommitSha": {
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "fixPullRequestNumber": {
+                    "type": "number"
+                  },
+                  "fixRepository": {
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "type": "string",
+                    "enum": [
+                      "committed",
+                      "pull_request_opened"
+                    ]
+                  }
+                },
+                "required": [
+                  "branchRef",
+                  "deploymentId",
+                  "environment",
+                  "eventId",
+                  "findingId",
+                  "findingNumber",
+                  "fixCommitSha",
+                  "fixPullRequestNumber",
+                  "fixRepository",
+                  "occurredAt",
+                  "outcome",
+                  "sessionId",
+                  "sessionKind",
+                  "severity",
+                  "surface",
+                  "targetId",
+                  "targetKind",
+                  "targetName",
+                  "vulnerabilityClass"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "eventId": {
+                    "type": "string"
+                  },
+                  "occurredAt": {
+                    "type": "number"
+                  },
                   "projectId": {
                     "nullable": true,
                     "type": "string"
@@ -312664,6 +313168,10 @@
                   "issuerUrl": {
                     "type": "string",
                     "description": "OIDC issuer (`iss`) of the token that authenticated the request. Present for OIDC-authenticated flows: the token-exchange grant, or `client_credentials` with the `oidc_token` client-authentication method."
+                  },
+                  "oidcJti": {
+                    "type": "string",
+                    "description": "`jti` claim of the OIDC token, when it has one. Lets the issuance be matched against the OIDC provider's own logs."
                   },
                   "oidcSubject": {
                     "type": "string",
@@ -314108,6 +314616,7 @@
               "integration-secret-rotated",
               "invoice-modified",
               "invoice-refunded",
+              "invoice-reissued",
               "kms-issuer-created",
               "kms-issuer-deleted",
               "kms-issuer-key-activated",
@@ -314189,6 +314698,8 @@
               "oidc-policy-deleted",
               "oidc-policy-updated",
               "oidc-policy-used-to-obtain-app-token",
+              "org-firewall-config-modified",
+              "org-firewall-config-promoted",
               "organization-admin-grant",
               "organization-admin-invite-revoked",
               "organization-admin-removed",
@@ -314206,6 +314717,7 @@
               "organization-emu-domains-merged",
               "organization-emu-team-updated",
               "organization-emu-updated",
+              "organization-mfa-updated",
               "organization-name-update",
               "organization-slug-update",
               "organization-sso-adopted",
@@ -314254,6 +314766,7 @@
               "preview-deployment-suffix-update",
               "privatelink-endpoint-created",
               "privatelink-endpoint-deleted",
+              "privatelink-endpoint-reconciled",
               "privatelink-endpoint-updated",
               "production-branch-updated",
               "project-add-alias",
@@ -314597,6 +315110,7 @@
               "vercel-agent-security-finding-closed",
               "vercel-agent-security-finding-created",
               "vercel-agent-security-finding-dismissed",
+              "vercel-agent-security-finding-fix-applied",
               "vercel-agent-security-finding-reopened",
               "vercel-agent-security-finding-resolved",
               "vercel-agent-security-review-policy-deleted",
@@ -315259,6 +315773,7 @@
               "integration-secret-rotated",
               "invoice-modified",
               "invoice-refunded",
+              "invoice-reissued",
               "kms-issuer-created",
               "kms-issuer-deleted",
               "kms-issuer-key-activated",
@@ -315340,6 +315855,8 @@
               "oidc-policy-deleted",
               "oidc-policy-updated",
               "oidc-policy-used-to-obtain-app-token",
+              "org-firewall-config-modified",
+              "org-firewall-config-promoted",
               "organization-admin-grant",
               "organization-admin-invite-revoked",
               "organization-admin-removed",
@@ -315357,6 +315874,7 @@
               "organization-emu-domains-merged",
               "organization-emu-team-updated",
               "organization-emu-updated",
+              "organization-mfa-updated",
               "organization-name-update",
               "organization-slug-update",
               "organization-sso-adopted",
@@ -315405,6 +315923,7 @@
               "preview-deployment-suffix-update",
               "privatelink-endpoint-created",
               "privatelink-endpoint-deleted",
+              "privatelink-endpoint-reconciled",
               "privatelink-endpoint-updated",
               "production-branch-updated",
               "project-add-alias",
@@ -315748,6 +316267,7 @@
               "vercel-agent-security-finding-closed",
               "vercel-agent-security-finding-created",
               "vercel-agent-security-finding-dismissed",
+              "vercel-agent-security-finding-fix-applied",
               "vercel-agent-security-finding-reopened",
               "vercel-agent-security-finding-resolved",
               "vercel-agent-security-review-policy-deleted",
@@ -316168,6 +316688,7 @@
                 "integration-secret-rotated",
                 "invoice-modified",
                 "invoice-refunded",
+                "invoice-reissued",
                 "kms-issuer-created",
                 "kms-issuer-deleted",
                 "kms-issuer-key-activated",
@@ -316249,6 +316770,8 @@
                 "oidc-policy-deleted",
                 "oidc-policy-updated",
                 "oidc-policy-used-to-obtain-app-token",
+                "org-firewall-config-modified",
+                "org-firewall-config-promoted",
                 "organization-admin-grant",
                 "organization-admin-invite-revoked",
                 "organization-admin-removed",
@@ -316266,6 +316789,7 @@
                 "organization-emu-domains-merged",
                 "organization-emu-team-updated",
                 "organization-emu-updated",
+                "organization-mfa-updated",
                 "organization-name-update",
                 "organization-slug-update",
                 "organization-sso-adopted",
@@ -316314,6 +316838,7 @@
                 "preview-deployment-suffix-update",
                 "privatelink-endpoint-created",
                 "privatelink-endpoint-deleted",
+                "privatelink-endpoint-reconciled",
                 "privatelink-endpoint-updated",
                 "production-branch-updated",
                 "project-add-alias",
@@ -316657,6 +317182,7 @@
                 "vercel-agent-security-finding-closed",
                 "vercel-agent-security-finding-created",
                 "vercel-agent-security-finding-dismissed",
+                "vercel-agent-security-finding-fix-applied",
                 "vercel-agent-security-finding-reopened",
                 "vercel-agent-security-finding-resolved",
                 "vercel-agent-security-review-policy-deleted",

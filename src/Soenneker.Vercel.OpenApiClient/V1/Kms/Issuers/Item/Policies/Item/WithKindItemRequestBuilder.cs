@@ -16,7 +16,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Kms.Issuers.Item.Policies.Item
     public partial class WithKindItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.Vercel.OpenApiClient.v1.kms.issuers.item.policies.item.item collection</summary>
-        /// <param name="position">The kind&apos;s public ID: the project ID, Connect client ID, integration ID, or OIDC grant&apos;s grantId.</param>
+        /// <param name="position">The kind&apos;s public ID: the project ID, Connect client ID, App ID, integration ID, or OIDC grant&apos;s grantId.</param>
         /// <returns>A <see cref="global::Soenneker.Vercel.OpenApiClient.V1.Kms.Issuers.Item.Policies.Item.Item.WithPolicyKeyItemRequestBuilder"/></returns>
         public global::Soenneker.Vercel.OpenApiClient.V1.Kms.Issuers.Item.Policies.Item.Item.WithPolicyKeyItemRequestBuilder this[string position]
         {

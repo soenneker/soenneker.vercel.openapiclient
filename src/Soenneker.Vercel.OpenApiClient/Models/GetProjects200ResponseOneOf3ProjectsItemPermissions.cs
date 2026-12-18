@@ -286,6 +286,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("kmsIssuer") is { } nullNodeKmsIssuer && nullNodeKmsIssuer.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) KmsIssuer = null;
             if (parseNode.GetChildNode("kmsProjectGrant") is null) { _explicitNullValueKmsProjectGrant = default!; _explicitNullProperties?.Remove("kmsProjectGrant"); }
             else if (parseNode.GetChildNode("kmsProjectGrant") is { } nullNodeKmsProjectGrant && nullNodeKmsProjectGrant.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) KmsProjectGrant = null;
+            if (parseNode.GetChildNode("kmsSignature") is null) { _explicitNullValueKmsSignature = default!; _explicitNullProperties?.Remove("kmsSignature"); }
+            else if (parseNode.GetChildNode("kmsSignature") is { } nullNodeKmsSignature && nullNodeKmsSignature.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) KmsSignature = null;
             if (parseNode.GetChildNode("logDrain") is null) { _explicitNullValueLogDrain = default!; _explicitNullProperties?.Remove("logDrain"); }
             else if (parseNode.GetChildNode("logDrain") is { } nullNodeLogDrain && nullNodeLogDrain.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LogDrain = null;
             if (parseNode.GetChildNode("logs") is null) { _explicitNullValueLogs = default!; _explicitNullProperties?.Remove("logs"); }
@@ -1985,6 +1987,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 #else
         public List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> KmsProjectGrant { get => _explicitNullValueKmsProjectGrant; set { _explicitNullValueKmsProjectGrant = value; AdditionalData?.Remove("kmsProjectGrant"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kmsProjectGrant"); else _explicitNullProperties?.Remove("kmsProjectGrant"); } }
         private List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> _explicitNullValueKmsProjectGrant = default!;
+#endif
+        /// <summary>Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?>? KmsSignature { get => _explicitNullValueKmsSignature; set { _explicitNullValueKmsSignature = value; AdditionalData?.Remove("kmsSignature"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kmsSignature"); else _explicitNullProperties?.Remove("kmsSignature"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?>? _explicitNullValueKmsSignature = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> KmsSignature { get => _explicitNullValueKmsSignature; set { _explicitNullValueKmsSignature = value; AdditionalData?.Remove("kmsSignature"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kmsSignature"); else _explicitNullProperties?.Remove("kmsSignature"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> _explicitNullValueKmsSignature = default!;
 #endif
         /// <summary>Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -3789,7 +3801,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(312)
+            return new Dictionary<string, Action<IParseNode>>(313)
             {
                 { "accessGroup", n => { AccessGroup = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "agent", n => { Agent = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
@@ -3925,6 +3937,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "jobGlobal", n => { JobGlobal = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "kmsIssuer", n => { KmsIssuer = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "kmsProjectGrant", n => { KmsProjectGrant = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
+                { "kmsSignature", n => { KmsSignature = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "logDrain", n => { LogDrain = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "logs", n => { Logs = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "logsPreset", n => { LogsPreset = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
@@ -4246,6 +4259,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("jobGlobal", JobGlobal);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("kmsIssuer", KmsIssuer);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("kmsProjectGrant", KmsProjectGrant);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("kmsSignature", KmsSignature);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("logDrain", LogDrain);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("logs", Logs);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("logsPreset", LogsPreset);

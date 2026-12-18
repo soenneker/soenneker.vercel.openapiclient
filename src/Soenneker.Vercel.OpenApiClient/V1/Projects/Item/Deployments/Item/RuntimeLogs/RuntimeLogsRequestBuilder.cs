@@ -34,7 +34,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Projects.Item.Deployments.Item.Runti
         {
         }
         /// <summary>
-        /// Returns a stream of logs for a given deployment.
+        /// Streams live runtime logs for a deployment as newline-delimited JSON. The first poll looks back 10 seconds from when polling starts. The response headers arrive after the first successful poll, even if it returns no logs. Parse each line as a separate JSON object and close the connection when you stop watching. The server ends the stream after about five minutes or when it reaches your plan&apos;s line limit. A final line can indicate a limit with `source: &quot;delimiter&quot;` and `level: &quot;error&quot;`. For a bounded JSON response, call `POST /v1/observability/events` with `event: &quot;vercel.log&quot;` and a time range. This event reads historical runtime logs and requires permission to list logs for the requested projects.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Vercel.OpenApiClient.Models.GetRuntimeLogs200StreamJsonResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Projects.Item.Deployments.Item.Runti
             return await RequestAdapter.SendAsync<global::Soenneker.Vercel.OpenApiClient.Models.GetRuntimeLogs200StreamJsonResponse>(requestInfo, global::Soenneker.Vercel.OpenApiClient.Models.GetRuntimeLogs200StreamJsonResponse.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a stream of logs for a given deployment.
+        /// Streams live runtime logs for a deployment as newline-delimited JSON. The first poll looks back 10 seconds from when polling starts. The response headers arrive after the first successful poll, even if it returns no logs. Parse each line as a separate JSON object and close the connection when you stop watching. The server ends the stream after about five minutes or when it reaches your plan&apos;s line limit. A final line can indicate a limit with `source: &quot;delimiter&quot;` and `level: &quot;error&quot;`. For a bounded JSON response, call `POST /v1/observability/events` with `event: &quot;vercel.log&quot;` and a time range. This event reads historical runtime logs and requires permission to list logs for the requested projects.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -80,7 +80,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Projects.Item.Deployments.Item.Runti
             return new global::Soenneker.Vercel.OpenApiClient.V1.Projects.Item.Deployments.Item.RuntimeLogs.RuntimeLogsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns a stream of logs for a given deployment.
+        /// Streams live runtime logs for a deployment as newline-delimited JSON. The first poll looks back 10 seconds from when polling starts. The response headers arrive after the first successful poll, even if it returns no logs. Parse each line as a separate JSON object and close the connection when you stop watching. The server ends the stream after about five minutes or when it reaches your plan&apos;s line limit. A final line can indicate a limit with `source: &quot;delimiter&quot;` and `level: &quot;error&quot;`. For a bounded JSON response, call `POST /v1/observability/events` with `event: &quot;vercel.log&quot;` and a time range. This event reads historical runtime logs and requires permission to list logs for the requested projects.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class RuntimeLogsRequestBuilderGetQueryParameters 

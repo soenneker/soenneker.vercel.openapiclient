@@ -34,7 +34,7 @@ namespace Soenneker.Vercel.OpenApiClient.V9.Projects.Item.Domains.Item.Verify
         {
         }
         /// <summary>
-        /// Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain&apos;s `verification` challenge.
+        /// Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain&apos;s `verification` challenge. When HTTP verification is enabled and both probes fail, a verification error can include `error.httpVerification.attempts`. The array has one entry for `http://` and one for `https://`. Each entry contains the challenge `url`, a failure `reason`, and the HTTP `status` when available. Possible reasons are `redirect`, `unexpected_status`, `timeout`, `body_mismatch`, `response_too_large`, and `request_failed`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Vercel.OpenApiClient.Models.VerifyProjectDomain200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -52,7 +52,7 @@ namespace Soenneker.Vercel.OpenApiClient.V9.Projects.Item.Domains.Item.Verify
             return await RequestAdapter.SendAsync<global::Soenneker.Vercel.OpenApiClient.Models.VerifyProjectDomain200Response>(requestInfo, global::Soenneker.Vercel.OpenApiClient.Models.VerifyProjectDomain200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain&apos;s `verification` challenge.
+        /// Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain&apos;s `verification` challenge. When HTTP verification is enabled and both probes fail, a verification error can include `error.httpVerification.attempts`. The array has one entry for `http://` and one for `https://`. Each entry contains the challenge `url`, a failure `reason`, and the HTTP `status` when available. Possible reasons are `redirect`, `unexpected_status`, `timeout`, `body_mismatch`, `response_too_large`, and `request_failed`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -80,7 +80,7 @@ namespace Soenneker.Vercel.OpenApiClient.V9.Projects.Item.Domains.Item.Verify
             return new global::Soenneker.Vercel.OpenApiClient.V9.Projects.Item.Domains.Item.Verify.VerifyRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain&apos;s `verification` challenge.
+        /// Attempts to verify a project domain with `verified = false` by checking the correctness of the project domain&apos;s `verification` challenge. When HTTP verification is enabled and both probes fail, a verification error can include `error.httpVerification.attempts`. The array has one entry for `http://` and one for `https://`. Each entry contains the challenge `url`, a failure `reason`, and the HTTP `status` when available. Possible reasons are `redirect`, `unexpected_status`, `timeout`, `body_mismatch`, `response_too_large`, and `request_failed`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class VerifyRequestBuilderPostQueryParameters 
