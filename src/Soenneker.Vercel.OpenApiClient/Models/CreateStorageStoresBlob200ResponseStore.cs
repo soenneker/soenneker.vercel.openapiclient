@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
+    /// <summary>
+    /// OpenApiStoreFields for a Blob store. Not a type parameter on OpenApiStoreFields, since the generator can&apos;t read those (see above).
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class CreateStorageStoresBlob200ResponseStore : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -19,12 +20,30 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("access") is null) { _explicitNullValueAccess = default!; _explicitNullProperties?.Remove("access"); }
             else if (parseNode.GetChildNode("access") is { } nullNodeAccess && nullNodeAccess.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Access = null;
+            if (parseNode.GetChildNode("billingState") is null) { _explicitNullValueBillingState = default!; _explicitNullProperties?.Remove("billingState"); }
+            else if (parseNode.GetChildNode("billingState") is { } nullNodeBillingState && nullNodeBillingState.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BillingState = null;
             if (parseNode.GetChildNode("count") is null) { _explicitNullValueCount = default!; _explicitNullProperties?.Remove("count"); }
             else if (parseNode.GetChildNode("count") is { } nullNodeCount && nullNodeCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Count = null;
+            if (parseNode.GetChildNode("createdAt") is null) { _explicitNullValueCreatedAt = default!; _explicitNullProperties?.Remove("createdAt"); }
+            else if (parseNode.GetChildNode("createdAt") is { } nullNodeCreatedAt && nullNodeCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAt = null;
+            if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
+            else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
+            if (parseNode.GetChildNode("inactiveDeletesAt") is null) { _explicitNullValueInactiveDeletesAt = default!; _explicitNullProperties?.Remove("inactiveDeletesAt"); }
+            else if (parseNode.GetChildNode("inactiveDeletesAt") is { } nullNodeInactiveDeletesAt && nullNodeInactiveDeletesAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InactiveDeletesAt = null;
             if (parseNode.GetChildNode("isTokenExpired") is null) { _explicitNullValueIsTokenExpired = default!; _explicitNullProperties?.Remove("isTokenExpired"); }
             else if (parseNode.GetChildNode("isTokenExpired") is { } nullNodeIsTokenExpired && nullNodeIsTokenExpired.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsTokenExpired = null;
             if (parseNode.GetChildNode("kind") is null) { _explicitNullValueKind = default!; _explicitNullProperties?.Remove("kind"); }
             else if (parseNode.GetChildNode("kind") is { } nullNodeKind && nullNodeKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Kind = null;
+            if (parseNode.GetChildNode("locked") is null) { _explicitNullValueLocked = default!; _explicitNullProperties?.Remove("locked"); }
+            else if (parseNode.GetChildNode("locked") is { } nullNodeLocked && nullNodeLocked.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Locked = null;
+            if (parseNode.GetChildNode("lockedUpdatedAt") is null) { _explicitNullValueLockedUpdatedAt = default!; _explicitNullProperties?.Remove("lockedUpdatedAt"); }
+            else if (parseNode.GetChildNode("lockedUpdatedAt") is { } nullNodeLockedUpdatedAt && nullNodeLockedUpdatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockedUpdatedAt = null;
+            if (parseNode.GetChildNode("lockedUpdatedBy") is null) { _explicitNullValueLockedUpdatedBy = default!; _explicitNullProperties?.Remove("lockedUpdatedBy"); }
+            else if (parseNode.GetChildNode("lockedUpdatedBy") is { } nullNodeLockedUpdatedBy && nullNodeLockedUpdatedBy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LockedUpdatedBy = null;
+            if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
+            else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("ownerId") is null) { _explicitNullValueOwnerId = default!; _explicitNullProperties?.Remove("ownerId"); }
+            else if (parseNode.GetChildNode("ownerId") is { } nullNodeOwnerId && nullNodeOwnerId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OwnerId = null;
             if (parseNode.GetChildNode("projectFilter") is null) { _explicitNullValueProjectFilter = default!; _explicitNullProperties?.Remove("projectFilter"); }
             else if (parseNode.GetChildNode("projectFilter") is { } nullNodeProjectFilter && nullNodeProjectFilter.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectFilter = null;
             if (parseNode.GetChildNode("projectId") is null) { _explicitNullValueProjectId = default!; _explicitNullProperties?.Remove("projectId"); }
@@ -39,6 +58,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
             if (parseNode.GetChildNode("totalConnectedProjects") is null) { _explicitNullValueTotalConnectedProjects = default!; _explicitNullProperties?.Remove("totalConnectedProjects"); }
             else if (parseNode.GetChildNode("totalConnectedProjects") is { } nullNodeTotalConnectedProjects && nullNodeTotalConnectedProjects.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TotalConnectedProjects = null;
+            if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
+            else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
+            if (parseNode.GetChildNode("updatedAt") is null) { _explicitNullValueUpdatedAt = default!; _explicitNullProperties?.Remove("updatedAt"); }
+            else if (parseNode.GetChildNode("updatedAt") is { } nullNodeUpdatedAt && nullNodeUpdatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdatedAt = null;
             if (parseNode.GetChildNode("usageQuotaExceeded") is null) { _explicitNullValueUsageQuotaExceeded = default!; _explicitNullProperties?.Remove("usageQuotaExceeded"); }
             else if (parseNode.GetChildNode("usageQuotaExceeded") is { } nullNodeUsageQuotaExceeded && nullNodeUsageQuotaExceeded.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UsageQuotaExceeded = null;
         }
@@ -48,15 +71,70 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         private global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreAccess? _explicitNullValueAccess = default!;
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The billingState property</summary>
+        public global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreBillingState? BillingState { get => _explicitNullValueBillingState; set { _explicitNullValueBillingState = value; AdditionalData?.Remove("billingState"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("billingState"); else _explicitNullProperties?.Remove("billingState"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreBillingState? _explicitNullValueBillingState = default!;
         /// <summary>The count property</summary>
         public double? Count { get => _explicitNullValueCount; set { _explicitNullValueCount = value; AdditionalData?.Remove("count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("count"); else _explicitNullProperties?.Remove("count"); } }
         private double? _explicitNullValueCount = default!;
+        /// <summary>The createdAt property</summary>
+        public double? CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("createdAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("createdAt"); else _explicitNullProperties?.Remove("createdAt"); } }
+        private double? _explicitNullValueCreatedAt = default!;
+        /// <summary>The id property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
+        private string? _explicitNullValueId = default!;
+#nullable restore
+#else
+        public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
+        private string _explicitNullValueId = default!;
+#endif
+        /// <summary>The inactiveDeletesAt property</summary>
+        public double? InactiveDeletesAt { get => _explicitNullValueInactiveDeletesAt; set { _explicitNullValueInactiveDeletesAt = value; AdditionalData?.Remove("inactiveDeletesAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inactiveDeletesAt"); else _explicitNullProperties?.Remove("inactiveDeletesAt"); } }
+        private double? _explicitNullValueInactiveDeletesAt = default!;
         /// <summary>The isTokenExpired property</summary>
         public bool? IsTokenExpired { get => _explicitNullValueIsTokenExpired; set { _explicitNullValueIsTokenExpired = value; AdditionalData?.Remove("isTokenExpired"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isTokenExpired"); else _explicitNullProperties?.Remove("isTokenExpired"); } }
         private bool? _explicitNullValueIsTokenExpired = default!;
         /// <summary>A project-default store is a private blob store that is lazily created per-project, uses OIDC auth instead of read-write tokens, and cannot be modified through standard store mutation APIs. Undefined for legacy stores.</summary>
         public global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreKind? Kind { get => _explicitNullValueKind; set { _explicitNullValueKind = value; AdditionalData?.Remove("kind"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kind"); else _explicitNullProperties?.Remove("kind"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreKind? _explicitNullValueKind = default!;
+        /// <summary>The locked property</summary>
+        public bool? Locked { get => _explicitNullValueLocked; set { _explicitNullValueLocked = value; AdditionalData?.Remove("locked"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locked"); else _explicitNullProperties?.Remove("locked"); } }
+        private bool? _explicitNullValueLocked = default!;
+        /// <summary>The lockedUpdatedAt property</summary>
+        public double? LockedUpdatedAt { get => _explicitNullValueLockedUpdatedAt; set { _explicitNullValueLockedUpdatedAt = value; AdditionalData?.Remove("lockedUpdatedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lockedUpdatedAt"); else _explicitNullProperties?.Remove("lockedUpdatedAt"); } }
+        private double? _explicitNullValueLockedUpdatedAt = default!;
+        /// <summary>The lockedUpdatedBy property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? LockedUpdatedBy { get => _explicitNullValueLockedUpdatedBy; set { _explicitNullValueLockedUpdatedBy = value; AdditionalData?.Remove("lockedUpdatedBy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lockedUpdatedBy"); else _explicitNullProperties?.Remove("lockedUpdatedBy"); } }
+        private string? _explicitNullValueLockedUpdatedBy = default!;
+#nullable restore
+#else
+        public string LockedUpdatedBy { get => _explicitNullValueLockedUpdatedBy; set { _explicitNullValueLockedUpdatedBy = value; AdditionalData?.Remove("lockedUpdatedBy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lockedUpdatedBy"); else _explicitNullProperties?.Remove("lockedUpdatedBy"); } }
+        private string _explicitNullValueLockedUpdatedBy = default!;
+#endif
+        /// <summary>The name property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
+        private string? _explicitNullValueName = default!;
+#nullable restore
+#else
+        public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
+        private string _explicitNullValueName = default!;
+#endif
+        /// <summary>The ownerId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? OwnerId { get => _explicitNullValueOwnerId; set { _explicitNullValueOwnerId = value; AdditionalData?.Remove("ownerId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ownerId"); else _explicitNullProperties?.Remove("ownerId"); } }
+        private string? _explicitNullValueOwnerId = default!;
+#nullable restore
+#else
+        public string OwnerId { get => _explicitNullValueOwnerId; set { _explicitNullValueOwnerId = value; AdditionalData?.Remove("ownerId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ownerId"); else _explicitNullProperties?.Remove("ownerId"); } }
+        private string _explicitNullValueOwnerId = default!;
+#endif
         /// <summary>The projectFilter property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -106,6 +184,12 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>The totalConnectedProjects property</summary>
         public double? TotalConnectedProjects { get => _explicitNullValueTotalConnectedProjects; set { _explicitNullValueTotalConnectedProjects = value; AdditionalData?.Remove("totalConnectedProjects"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("totalConnectedProjects"); else _explicitNullProperties?.Remove("totalConnectedProjects"); } }
         private double? _explicitNullValueTotalConnectedProjects = default!;
+        /// <summary>The type property</summary>
+        public global::Soenneker.Vercel.OpenApiClient.Models.BlobType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.BlobType? _explicitNullValueType = default!;
+        /// <summary>The updatedAt property</summary>
+        public double? UpdatedAt { get => _explicitNullValueUpdatedAt; set { _explicitNullValueUpdatedAt = value; AdditionalData?.Remove("updatedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("updatedAt"); else _explicitNullProperties?.Remove("updatedAt"); } }
+        private double? _explicitNullValueUpdatedAt = default!;
         /// <summary>The usageQuotaExceeded property</summary>
         public bool? UsageQuotaExceeded { get => _explicitNullValueUsageQuotaExceeded; set { _explicitNullValueUsageQuotaExceeded = value; AdditionalData?.Remove("usageQuotaExceeded"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usageQuotaExceeded"); else _explicitNullProperties?.Remove("usageQuotaExceeded"); } }
         private bool? _explicitNullValueUsageQuotaExceeded = default!;
@@ -134,12 +218,21 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(23)
             {
                 { "access", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreAccess>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAccess = default; _explicitNullProperties?.Remove("access"); AdditionalData["access"] = unknown; } else { Access = parsed; AdditionalData.Remove("access"); } } },
+                { "billingState", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreBillingState>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueBillingState = default; _explicitNullProperties?.Remove("billingState"); AdditionalData["billingState"] = unknown; } else { BillingState = parsed; AdditionalData.Remove("billingState"); } } },
                 { "count", n => { Count = n.GetDoubleValue(); } },
+                { "createdAt", n => { CreatedAt = n.GetDoubleValue(); } },
+                { "id", n => { Id = n.GetStringValue(); } },
+                { "inactiveDeletesAt", n => { InactiveDeletesAt = n.GetDoubleValue(); } },
                 { "isTokenExpired", n => { IsTokenExpired = n.GetBoolValue(); } },
                 { "kind", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreKind>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueKind = default; _explicitNullProperties?.Remove("kind"); AdditionalData["kind"] = unknown; } else { Kind = parsed; AdditionalData.Remove("kind"); } } },
+                { "locked", n => { Locked = n.GetBoolValue(); } },
+                { "lockedUpdatedAt", n => { LockedUpdatedAt = n.GetDoubleValue(); } },
+                { "lockedUpdatedBy", n => { LockedUpdatedBy = n.GetStringValue(); } },
+                { "name", n => { Name = n.GetStringValue(); } },
+                { "ownerId", n => { OwnerId = n.GetStringValue(); } },
                 { "projectFilter", n => { ProjectFilter = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreProjectFilter>(global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreProjectFilter.CreateFromDiscriminatorValue); } },
                 { "projectId", n => { ProjectId = n.GetStringValue(); } },
                 { "projectsMetadata", n => { ProjectsMetadata = n.GetCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreProjectsMetadataItem>(global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreProjectsMetadataItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -147,6 +240,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "size", n => { Size = n.GetDoubleValue(); } },
                 { "status", n => { Status = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreStatus>(global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreStatus.CreateFromDiscriminatorValue); } },
                 { "totalConnectedProjects", n => { TotalConnectedProjects = n.GetDoubleValue(); } },
+                { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.BlobType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
+                { "updatedAt", n => { UpdatedAt = n.GetDoubleValue(); } },
                 { "usageQuotaExceeded", n => { UsageQuotaExceeded = n.GetBoolValue(); } },
             };
         }
@@ -158,9 +253,18 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreAccess>("access", Access);
+            writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreBillingState>("billingState", BillingState);
             writer.WriteDoubleValue("count", Count);
+            writer.WriteDoubleValue("createdAt", CreatedAt);
+            writer.WriteStringValue("id", Id);
+            writer.WriteDoubleValue("inactiveDeletesAt", InactiveDeletesAt);
             writer.WriteBoolValue("isTokenExpired", IsTokenExpired);
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreKind>("kind", Kind);
+            writer.WriteBoolValue("locked", Locked);
+            writer.WriteDoubleValue("lockedUpdatedAt", LockedUpdatedAt);
+            writer.WriteStringValue("lockedUpdatedBy", LockedUpdatedBy);
+            writer.WriteStringValue("name", Name);
+            writer.WriteStringValue("ownerId", OwnerId);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreProjectFilter>("projectFilter", ProjectFilter);
             writer.WriteStringValue("projectId", ProjectId);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreProjectsMetadataItem>("projectsMetadata", ProjectsMetadata);
@@ -168,6 +272,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteDoubleValue("size", Size);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateStorageStoresBlob200ResponseStoreStatus>("status", Status);
             writer.WriteDoubleValue("totalConnectedProjects", TotalConnectedProjects);
+            writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.BlobType>("type", Type);
+            writer.WriteDoubleValue("updatedAt", UpdatedAt);
             writer.WriteBoolValue("usageQuotaExceeded", UsageQuotaExceeded);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

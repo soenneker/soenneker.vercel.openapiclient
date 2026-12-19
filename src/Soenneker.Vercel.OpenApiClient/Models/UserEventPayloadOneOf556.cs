@@ -18,21 +18,26 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("customAlertTitle") is null) { _explicitNullValueCustomAlertTitle = default!; _explicitNullProperties?.Remove("customAlertTitle"); }
-            else if (parseNode.GetChildNode("customAlertTitle") is { } nullNodeCustomAlertTitle && nullNodeCustomAlertTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CustomAlertTitle = null;
+            if (parseNode.GetChildNode("isDefault") is null) { _explicitNullValueIsDefault = default!; _explicitNullProperties?.Remove("isDefault"); }
+            else if (parseNode.GetChildNode("isDefault") is { } nullNodeIsDefault && nullNodeIsDefault.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsDefault = null;
+            if (parseNode.GetChildNode("minimumSeverity") is null) { _explicitNullValueMinimumSeverity = default!; _explicitNullProperties?.Remove("minimumSeverity"); }
+            else if (parseNode.GetChildNode("minimumSeverity") is { } nullNodeMinimumSeverity && nullNodeMinimumSeverity.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MinimumSeverity = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The customAlertTitle property</summary>
+        /// <summary>The isDefault property</summary>
+        public bool? IsDefault { get => _explicitNullValueIsDefault; set { _explicitNullValueIsDefault = value; AdditionalData?.Remove("isDefault"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isDefault"); else _explicitNullProperties?.Remove("isDefault"); } }
+        private bool? _explicitNullValueIsDefault = default!;
+        /// <summary>The minimumSeverity property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? CustomAlertTitle { get => _explicitNullValueCustomAlertTitle; set { _explicitNullValueCustomAlertTitle = value; AdditionalData?.Remove("customAlertTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("customAlertTitle"); else _explicitNullProperties?.Remove("customAlertTitle"); } }
-        private string? _explicitNullValueCustomAlertTitle = default!;
+        public string? MinimumSeverity { get => _explicitNullValueMinimumSeverity; set { _explicitNullValueMinimumSeverity = value; AdditionalData?.Remove("minimumSeverity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("minimumSeverity"); else _explicitNullProperties?.Remove("minimumSeverity"); } }
+        private string? _explicitNullValueMinimumSeverity = default!;
 #nullable restore
 #else
-        public string CustomAlertTitle { get => _explicitNullValueCustomAlertTitle; set { _explicitNullValueCustomAlertTitle = value; AdditionalData?.Remove("customAlertTitle"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("customAlertTitle"); else _explicitNullProperties?.Remove("customAlertTitle"); } }
-        private string _explicitNullValueCustomAlertTitle = default!;
+        public string MinimumSeverity { get => _explicitNullValueMinimumSeverity; set { _explicitNullValueMinimumSeverity = value; AdditionalData?.Remove("minimumSeverity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("minimumSeverity"); else _explicitNullProperties?.Remove("minimumSeverity"); } }
+        private string _explicitNullValueMinimumSeverity = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf556"/> and sets the default values.
@@ -59,7 +64,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "customAlertTitle", n => { CustomAlertTitle = n.GetStringValue(); } },
+                { "isDefault", n => { IsDefault = n.GetBoolValue(); } },
+                { "minimumSeverity", n => { MinimumSeverity = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -69,7 +75,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("customAlertTitle", CustomAlertTitle);
+            writer.WriteBoolValue("isDefault", IsDefault);
+            writer.WriteStringValue("minimumSeverity", MinimumSeverity);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

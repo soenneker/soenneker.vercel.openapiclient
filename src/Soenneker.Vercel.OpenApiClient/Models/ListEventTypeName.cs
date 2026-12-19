@@ -2123,6 +2123,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         PrivatelinkEndpointUpdated,
         #pragma warning restore CS1591
+        [EnumMember(Value = "product-resumed")]
+        #pragma warning disable CS1591
+        ProductResumed,
+        #pragma warning restore CS1591
         [EnumMember(Value = "production-branch-updated")]
         #pragma warning disable CS1591
         ProductionBranchUpdated,
@@ -3574,6 +3578,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "vercel-postgres-database-deleted")]
         #pragma warning disable CS1591
         VercelPostgresDatabaseDeleted,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "vercel-postgres-database-token-created")]
+        #pragma warning disable CS1591
+        VercelPostgresDatabaseTokenCreated,
         #pragma warning restore CS1591
         [EnumMember(Value = "vercel-postgres-pool-tier-changed")]
         #pragma warning disable CS1591

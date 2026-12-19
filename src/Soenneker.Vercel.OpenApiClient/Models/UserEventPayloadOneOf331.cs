@@ -26,6 +26,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("rolloutPercent") is { } nullNodeRolloutPercent && nullNodeRolloutPercent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RolloutPercent = null;
             if (parseNode.GetChildNode("timeoutMs") is null) { _explicitNullValueTimeoutMs = default!; _explicitNullProperties?.Remove("timeoutMs"); }
             else if (parseNode.GetChildNode("timeoutMs") is { } nullNodeTimeoutMs && nullNodeTimeoutMs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TimeoutMs = null;
+            if (parseNode.GetChildNode("via") is null) { _explicitNullValueVia = default!; _explicitNullProperties?.Remove("via"); }
+            else if (parseNode.GetChildNode("via") is { } nullNodeVia && nullNodeVia.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Via = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -42,6 +44,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>The timeoutMs property</summary>
         public double? TimeoutMs { get => _explicitNullValueTimeoutMs; set { _explicitNullValueTimeoutMs = value; AdditionalData?.Remove("timeoutMs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("timeoutMs"); else _explicitNullProperties?.Remove("timeoutMs"); } }
         private double? _explicitNullValueTimeoutMs = default!;
+        /// <summary>The via property</summary>
+        public global::Soenneker.Vercel.OpenApiClient.Models.McpVia? Via { get => _explicitNullValueVia; set { _explicitNullValueVia = value; AdditionalData?.Remove("via"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("via"); else _explicitNullProperties?.Remove("via"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.McpVia? _explicitNullValueVia = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf331"/> and sets the default values.
         /// </summary>
@@ -65,12 +70,13 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "failureMode", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf331FailureMode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueFailureMode = default; _explicitNullProperties?.Remove("failureMode"); AdditionalData["failureMode"] = unknown; } else { FailureMode = parsed; AdditionalData.Remove("failureMode"); } } },
                 { "mode", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf331Mode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueMode = default; _explicitNullProperties?.Remove("mode"); AdditionalData["mode"] = unknown; } else { Mode = parsed; AdditionalData.Remove("mode"); } } },
                 { "rolloutPercent", n => { RolloutPercent = n.GetDoubleValue(); } },
                 { "timeoutMs", n => { TimeoutMs = n.GetDoubleValue(); } },
+                { "via", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.McpVia>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueVia = default; _explicitNullProperties?.Remove("via"); AdditionalData["via"] = unknown; } else { Via = parsed; AdditionalData.Remove("via"); } } },
             };
         }
         /// <summary>
@@ -84,6 +90,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf331Mode>("mode", Mode);
             writer.WriteDoubleValue("rolloutPercent", RolloutPercent);
             writer.WriteDoubleValue("timeoutMs", TimeoutMs);
+            writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.McpVia>("via", Via);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Vercel.OpenApiClient.Models;
 using Soenneker.Vercel.OpenApiClient.V1.Drives.Item.Fork;
+using Soenneker.Vercel.OpenApiClient.V1.Drives.Item.Fs;
 using Soenneker.Vercel.OpenApiClient.V1.Drives.Item.Snapshots;
 using System.Collections.Generic;
 using System.IO;
@@ -23,6 +24,11 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Drives.Item
         public global::Soenneker.Vercel.OpenApiClient.V1.Drives.Item.Fork.ForkRequestBuilder Fork
         {
             get => new global::Soenneker.Vercel.OpenApiClient.V1.Drives.Item.Fork.ForkRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The fs property</summary>
+        public global::Soenneker.Vercel.OpenApiClient.V1.Drives.Item.Fs.FsRequestBuilder Fs
+        {
+            get => new global::Soenneker.Vercel.OpenApiClient.V1.Drives.Item.Fs.FsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The snapshots property</summary>
         public global::Soenneker.Vercel.OpenApiClient.V1.Drives.Item.Snapshots.SnapshotsRequestBuilder Snapshots

@@ -20,6 +20,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("branchRef") is null) { _explicitNullValueBranchRef = default!; _explicitNullProperties?.Remove("branchRef"); }
             else if (parseNode.GetChildNode("branchRef") is { } nullNodeBranchRef && nullNodeBranchRef.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BranchRef = null;
+            if (parseNode.GetChildNode("closeReason") is null) { _explicitNullValueCloseReason = default!; _explicitNullProperties?.Remove("closeReason"); }
+            else if (parseNode.GetChildNode("closeReason") is { } nullNodeCloseReason && nullNodeCloseReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CloseReason = null;
             if (parseNode.GetChildNode("commitSha") is null) { _explicitNullValueCommitSha = default!; _explicitNullProperties?.Remove("commitSha"); }
             else if (parseNode.GetChildNode("commitSha") is { } nullNodeCommitSha && nullNodeCommitSha.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CommitSha = null;
             if (parseNode.GetChildNode("deploymentId") is null) { _explicitNullValueDeploymentId = default!; _explicitNullProperties?.Remove("deploymentId"); }
@@ -32,16 +34,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("findingId") is { } nullNodeFindingId && nullNodeFindingId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FindingId = null;
             if (parseNode.GetChildNode("findingNumber") is null) { _explicitNullValueFindingNumber = default!; _explicitNullProperties?.Remove("findingNumber"); }
             else if (parseNode.GetChildNode("findingNumber") is { } nullNodeFindingNumber && nullNodeFindingNumber.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FindingNumber = null;
-            if (parseNode.GetChildNode("fixCommitSha") is null) { _explicitNullValueFixCommitSha = default!; _explicitNullProperties?.Remove("fixCommitSha"); }
-            else if (parseNode.GetChildNode("fixCommitSha") is { } nullNodeFixCommitSha && nullNodeFixCommitSha.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FixCommitSha = null;
-            if (parseNode.GetChildNode("fixPullRequestNumber") is null) { _explicitNullValueFixPullRequestNumber = default!; _explicitNullProperties?.Remove("fixPullRequestNumber"); }
-            else if (parseNode.GetChildNode("fixPullRequestNumber") is { } nullNodeFixPullRequestNumber && nullNodeFixPullRequestNumber.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FixPullRequestNumber = null;
-            if (parseNode.GetChildNode("fixRepository") is null) { _explicitNullValueFixRepository = default!; _explicitNullProperties?.Remove("fixRepository"); }
-            else if (parseNode.GetChildNode("fixRepository") is { } nullNodeFixRepository && nullNodeFixRepository.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FixRepository = null;
             if (parseNode.GetChildNode("occurredAt") is null) { _explicitNullValueOccurredAt = default!; _explicitNullProperties?.Remove("occurredAt"); }
             else if (parseNode.GetChildNode("occurredAt") is { } nullNodeOccurredAt && nullNodeOccurredAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OccurredAt = null;
-            if (parseNode.GetChildNode("outcome") is null) { _explicitNullValueOutcome = default!; _explicitNullProperties?.Remove("outcome"); }
-            else if (parseNode.GetChildNode("outcome") is { } nullNodeOutcome && nullNodeOutcome.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Outcome = null;
             if (parseNode.GetChildNode("pullRequestNumber") is null) { _explicitNullValuePullRequestNumber = default!; _explicitNullProperties?.Remove("pullRequestNumber"); }
             else if (parseNode.GetChildNode("pullRequestNumber") is { } nullNodePullRequestNumber && nullNodePullRequestNumber.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PullRequestNumber = null;
             if (parseNode.GetChildNode("repository") is null) { _explicitNullValueRepository = default!; _explicitNullProperties?.Remove("repository"); }
@@ -76,6 +70,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public string BranchRef { get => _explicitNullValueBranchRef; set { _explicitNullValueBranchRef = value; AdditionalData?.Remove("branchRef"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branchRef"); else _explicitNullProperties?.Remove("branchRef"); } }
         private string _explicitNullValueBranchRef = default!;
 #endif
+        /// <summary>The closeReason property</summary>
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf595CloseReason? CloseReason { get => _explicitNullValueCloseReason; set { _explicitNullValueCloseReason = value; AdditionalData?.Remove("closeReason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("closeReason"); else _explicitNullProperties?.Remove("closeReason"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf595CloseReason? _explicitNullValueCloseReason = default!;
         /// <summary>The commitSha property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -129,35 +126,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>The findingNumber property</summary>
         public double? FindingNumber { get => _explicitNullValueFindingNumber; set { _explicitNullValueFindingNumber = value; AdditionalData?.Remove("findingNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("findingNumber"); else _explicitNullProperties?.Remove("findingNumber"); } }
         private double? _explicitNullValueFindingNumber = default!;
-        /// <summary>The fixCommitSha property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? FixCommitSha { get => _explicitNullValueFixCommitSha; set { _explicitNullValueFixCommitSha = value; AdditionalData?.Remove("fixCommitSha"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fixCommitSha"); else _explicitNullProperties?.Remove("fixCommitSha"); } }
-        private string? _explicitNullValueFixCommitSha = default!;
-#nullable restore
-#else
-        public string FixCommitSha { get => _explicitNullValueFixCommitSha; set { _explicitNullValueFixCommitSha = value; AdditionalData?.Remove("fixCommitSha"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fixCommitSha"); else _explicitNullProperties?.Remove("fixCommitSha"); } }
-        private string _explicitNullValueFixCommitSha = default!;
-#endif
-        /// <summary>The fixPullRequestNumber property</summary>
-        public double? FixPullRequestNumber { get => _explicitNullValueFixPullRequestNumber; set { _explicitNullValueFixPullRequestNumber = value; AdditionalData?.Remove("fixPullRequestNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fixPullRequestNumber"); else _explicitNullProperties?.Remove("fixPullRequestNumber"); } }
-        private double? _explicitNullValueFixPullRequestNumber = default!;
-        /// <summary>The fixRepository property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? FixRepository { get => _explicitNullValueFixRepository; set { _explicitNullValueFixRepository = value; AdditionalData?.Remove("fixRepository"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fixRepository"); else _explicitNullProperties?.Remove("fixRepository"); } }
-        private string? _explicitNullValueFixRepository = default!;
-#nullable restore
-#else
-        public string FixRepository { get => _explicitNullValueFixRepository; set { _explicitNullValueFixRepository = value; AdditionalData?.Remove("fixRepository"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fixRepository"); else _explicitNullProperties?.Remove("fixRepository"); } }
-        private string _explicitNullValueFixRepository = default!;
-#endif
         /// <summary>The occurredAt property</summary>
         public double? OccurredAt { get => _explicitNullValueOccurredAt; set { _explicitNullValueOccurredAt = value; AdditionalData?.Remove("occurredAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("occurredAt"); else _explicitNullProperties?.Remove("occurredAt"); } }
         private double? _explicitNullValueOccurredAt = default!;
-        /// <summary>The outcome property</summary>
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf595Outcome? Outcome { get => _explicitNullValueOutcome; set { _explicitNullValueOutcome = value; AdditionalData?.Remove("outcome"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outcome"); else _explicitNullProperties?.Remove("outcome"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf595Outcome? _explicitNullValueOutcome = default!;
         /// <summary>The pullRequestNumber property</summary>
         public double? PullRequestNumber { get => _explicitNullValuePullRequestNumber; set { _explicitNullValuePullRequestNumber = value; AdditionalData?.Remove("pullRequestNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pullRequestNumber"); else _explicitNullProperties?.Remove("pullRequestNumber"); } }
         private double? _explicitNullValuePullRequestNumber = default!;
@@ -267,20 +238,17 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(22)
+            return new Dictionary<string, Action<IParseNode>>(19)
             {
                 { "branchRef", n => { BranchRef = n.GetStringValue(); } },
+                { "closeReason", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf595CloseReason>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueCloseReason = default; _explicitNullProperties?.Remove("closeReason"); AdditionalData["closeReason"] = unknown; } else { CloseReason = parsed; AdditionalData.Remove("closeReason"); } } },
                 { "commitSha", n => { CommitSha = n.GetStringValue(); } },
                 { "deploymentId", n => { DeploymentId = n.GetStringValue(); } },
                 { "environment", n => { Environment = n.GetStringValue(); } },
                 { "eventId", n => { EventId = n.GetStringValue(); } },
                 { "findingId", n => { FindingId = n.GetStringValue(); } },
                 { "findingNumber", n => { FindingNumber = n.GetDoubleValue(); } },
-                { "fixCommitSha", n => { FixCommitSha = n.GetStringValue(); } },
-                { "fixPullRequestNumber", n => { FixPullRequestNumber = n.GetDoubleValue(); } },
-                { "fixRepository", n => { FixRepository = n.GetStringValue(); } },
                 { "occurredAt", n => { OccurredAt = n.GetDoubleValue(); } },
-                { "outcome", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf595Outcome>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueOutcome = default; _explicitNullProperties?.Remove("outcome"); AdditionalData["outcome"] = unknown; } else { Outcome = parsed; AdditionalData.Remove("outcome"); } } },
                 { "pullRequestNumber", n => { PullRequestNumber = n.GetDoubleValue(); } },
                 { "repository", n => { Repository = n.GetStringValue(); } },
                 { "sessionId", n => { SessionId = n.GetStringValue(); } },
@@ -301,17 +269,14 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("branchRef", BranchRef);
+            writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf595CloseReason>("closeReason", CloseReason);
             writer.WriteStringValue("commitSha", CommitSha);
             writer.WriteStringValue("deploymentId", DeploymentId);
             writer.WriteStringValue("environment", Environment);
             writer.WriteStringValue("eventId", EventId);
             writer.WriteStringValue("findingId", FindingId);
             writer.WriteDoubleValue("findingNumber", FindingNumber);
-            writer.WriteStringValue("fixCommitSha", FixCommitSha);
-            writer.WriteDoubleValue("fixPullRequestNumber", FixPullRequestNumber);
-            writer.WriteStringValue("fixRepository", FixRepository);
             writer.WriteDoubleValue("occurredAt", OccurredAt);
-            writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf595Outcome>("outcome", Outcome);
             writer.WriteDoubleValue("pullRequestNumber", PullRequestNumber);
             writer.WriteStringValue("repository", Repository);
             writer.WriteStringValue("sessionId", SessionId);

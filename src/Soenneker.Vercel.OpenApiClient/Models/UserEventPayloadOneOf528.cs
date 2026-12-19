@@ -18,22 +18,44 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("subscriptionId") is null) { _explicitNullValueSubscriptionId = default!; _explicitNullProperties?.Remove("subscriptionId"); }
-            else if (parseNode.GetChildNode("subscriptionId") is { } nullNodeSubscriptionId && nullNodeSubscriptionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SubscriptionId = null;
+            if (parseNode.GetChildNode("invoiceId") is null) { _explicitNullValueInvoiceId = default!; _explicitNullProperties?.Remove("invoiceId"); }
+            else if (parseNode.GetChildNode("invoiceId") is { } nullNodeInvoiceId && nullNodeInvoiceId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InvoiceId = null;
+            if (parseNode.GetChildNode("modificationCount") is null) { _explicitNullValueModificationCount = default!; _explicitNullProperties?.Remove("modificationCount"); }
+            else if (parseNode.GetChildNode("modificationCount") is { } nullNodeModificationCount && nullNodeModificationCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ModificationCount = null;
+            if (parseNode.GetChildNode("newInvoiceId") is null) { _explicitNullValueNewInvoiceId = default!; _explicitNullProperties?.Remove("newInvoiceId"); }
+            else if (parseNode.GetChildNode("newInvoiceId") is { } nullNodeNewInvoiceId && nullNodeNewInvoiceId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NewInvoiceId = null;
+            if (parseNode.GetChildNode("originalInvoiceLinked") is null) { _explicitNullValueOriginalInvoiceLinked = default!; _explicitNullProperties?.Remove("originalInvoiceLinked"); }
+            else if (parseNode.GetChildNode("originalInvoiceLinked") is { } nullNodeOriginalInvoiceLinked && nullNodeOriginalInvoiceLinked.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OriginalInvoiceLinked = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The subscriptionId property</summary>
+        /// <summary>The invoiceId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? SubscriptionId { get => _explicitNullValueSubscriptionId; set { _explicitNullValueSubscriptionId = value; AdditionalData?.Remove("subscriptionId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("subscriptionId"); else _explicitNullProperties?.Remove("subscriptionId"); } }
-        private string? _explicitNullValueSubscriptionId = default!;
+        public string? InvoiceId { get => _explicitNullValueInvoiceId; set { _explicitNullValueInvoiceId = value; AdditionalData?.Remove("invoiceId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("invoiceId"); else _explicitNullProperties?.Remove("invoiceId"); } }
+        private string? _explicitNullValueInvoiceId = default!;
 #nullable restore
 #else
-        public string SubscriptionId { get => _explicitNullValueSubscriptionId; set { _explicitNullValueSubscriptionId = value; AdditionalData?.Remove("subscriptionId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("subscriptionId"); else _explicitNullProperties?.Remove("subscriptionId"); } }
-        private string _explicitNullValueSubscriptionId = default!;
+        public string InvoiceId { get => _explicitNullValueInvoiceId; set { _explicitNullValueInvoiceId = value; AdditionalData?.Remove("invoiceId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("invoiceId"); else _explicitNullProperties?.Remove("invoiceId"); } }
+        private string _explicitNullValueInvoiceId = default!;
 #endif
+        /// <summary>The modificationCount property</summary>
+        public double? ModificationCount { get => _explicitNullValueModificationCount; set { _explicitNullValueModificationCount = value; AdditionalData?.Remove("modificationCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("modificationCount"); else _explicitNullProperties?.Remove("modificationCount"); } }
+        private double? _explicitNullValueModificationCount = default!;
+        /// <summary>The newInvoiceId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NewInvoiceId { get => _explicitNullValueNewInvoiceId; set { _explicitNullValueNewInvoiceId = value; AdditionalData?.Remove("newInvoiceId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newInvoiceId"); else _explicitNullProperties?.Remove("newInvoiceId"); } }
+        private string? _explicitNullValueNewInvoiceId = default!;
+#nullable restore
+#else
+        public string NewInvoiceId { get => _explicitNullValueNewInvoiceId; set { _explicitNullValueNewInvoiceId = value; AdditionalData?.Remove("newInvoiceId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("newInvoiceId"); else _explicitNullProperties?.Remove("newInvoiceId"); } }
+        private string _explicitNullValueNewInvoiceId = default!;
+#endif
+        /// <summary>False when the new invoice was sent but the original wasn&apos;t updated to list it.</summary>
+        public bool? OriginalInvoiceLinked { get => _explicitNullValueOriginalInvoiceLinked; set { _explicitNullValueOriginalInvoiceLinked = value; AdditionalData?.Remove("originalInvoiceLinked"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("originalInvoiceLinked"); else _explicitNullProperties?.Remove("originalInvoiceLinked"); } }
+        private bool? _explicitNullValueOriginalInvoiceLinked = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf528"/> and sets the default values.
         /// </summary>
@@ -57,9 +79,12 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
-                { "subscriptionId", n => { SubscriptionId = n.GetStringValue(); } },
+                { "invoiceId", n => { InvoiceId = n.GetStringValue(); } },
+                { "modificationCount", n => { ModificationCount = n.GetDoubleValue(); } },
+                { "newInvoiceId", n => { NewInvoiceId = n.GetStringValue(); } },
+                { "originalInvoiceLinked", n => { OriginalInvoiceLinked = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -69,7 +94,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("subscriptionId", SubscriptionId);
+            writer.WriteStringValue("invoiceId", InvoiceId);
+            writer.WriteDoubleValue("modificationCount", ModificationCount);
+            writer.WriteStringValue("newInvoiceId", NewInvoiceId);
+            writer.WriteBoolValue("originalInvoiceLinked", OriginalInvoiceLinked);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

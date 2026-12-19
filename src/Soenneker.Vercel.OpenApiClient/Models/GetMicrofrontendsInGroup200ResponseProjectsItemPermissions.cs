@@ -42,6 +42,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("aiGatewayCredits") is { } nullNodeAiGatewayCredits && nullNodeAiGatewayCredits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiGatewayCredits = null;
             if (parseNode.GetChildNode("aiGatewayGuardrails") is null) { _explicitNullValueAiGatewayGuardrails = default!; _explicitNullProperties?.Remove("aiGatewayGuardrails"); }
             else if (parseNode.GetChildNode("aiGatewayGuardrails") is { } nullNodeAiGatewayGuardrails && nullNodeAiGatewayGuardrails.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiGatewayGuardrails = null;
+            if (parseNode.GetChildNode("aiGatewayInferenceHooks") is null) { _explicitNullValueAiGatewayInferenceHooks = default!; _explicitNullProperties?.Remove("aiGatewayInferenceHooks"); }
+            else if (parseNode.GetChildNode("aiGatewayInferenceHooks") is { } nullNodeAiGatewayInferenceHooks && nullNodeAiGatewayInferenceHooks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiGatewayInferenceHooks = null;
             if (parseNode.GetChildNode("aiGatewayPrivateModels") is null) { _explicitNullValueAiGatewayPrivateModels = default!; _explicitNullProperties?.Remove("aiGatewayPrivateModels"); }
             else if (parseNode.GetChildNode("aiGatewayPrivateModels") is { } nullNodeAiGatewayPrivateModels && nullNodeAiGatewayPrivateModels.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AiGatewayPrivateModels = null;
             if (parseNode.GetChildNode("aiGatewayRules") is null) { _explicitNullValueAiGatewayRules = default!; _explicitNullProperties?.Remove("aiGatewayRules"); }
@@ -408,6 +410,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("permissions") is { } nullNodePermissions && nullNodePermissions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Permissions = null;
             if (parseNode.GetChildNode("postgres") is null) { _explicitNullValuePostgres = default!; _explicitNullProperties?.Remove("postgres"); }
             else if (parseNode.GetChildNode("postgres") is { } nullNodePostgres && nullNodePostgres.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Postgres = null;
+            if (parseNode.GetChildNode("postgresDatabase") is null) { _explicitNullValuePostgresDatabase = default!; _explicitNullProperties?.Remove("postgresDatabase"); }
+            else if (parseNode.GetChildNode("postgresDatabase") is { } nullNodePostgresDatabase && nullNodePostgresDatabase.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PostgresDatabase = null;
+            if (parseNode.GetChildNode("postgresDatabasePreview") is null) { _explicitNullValuePostgresDatabasePreview = default!; _explicitNullProperties?.Remove("postgresDatabasePreview"); }
+            else if (parseNode.GetChildNode("postgresDatabasePreview") is { } nullNodePostgresDatabasePreview && nullNodePostgresDatabasePreview.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PostgresDatabasePreview = null;
             if (parseNode.GetChildNode("postgresStoreTokenSet") is null) { _explicitNullValuePostgresStoreTokenSet = default!; _explicitNullProperties?.Remove("postgresStoreTokenSet"); }
             else if (parseNode.GetChildNode("postgresStoreTokenSet") is { } nullNodePostgresStoreTokenSet && nullNodePostgresStoreTokenSet.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PostgresStoreTokenSet = null;
             if (parseNode.GetChildNode("previewDeploymentSuffix") is null) { _explicitNullValuePreviewDeploymentSuffix = default!; _explicitNullProperties?.Remove("previewDeploymentSuffix"); }
@@ -767,6 +773,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 #else
         public List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> AiGatewayGuardrails { get => _explicitNullValueAiGatewayGuardrails; set { _explicitNullValueAiGatewayGuardrails = value; AdditionalData?.Remove("aiGatewayGuardrails"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("aiGatewayGuardrails"); else _explicitNullProperties?.Remove("aiGatewayGuardrails"); } }
         private List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> _explicitNullValueAiGatewayGuardrails = default!;
+#endif
+        /// <summary>Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?>? AiGatewayInferenceHooks { get => _explicitNullValueAiGatewayInferenceHooks; set { _explicitNullValueAiGatewayInferenceHooks = value; AdditionalData?.Remove("aiGatewayInferenceHooks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("aiGatewayInferenceHooks"); else _explicitNullProperties?.Remove("aiGatewayInferenceHooks"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?>? _explicitNullValueAiGatewayInferenceHooks = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> AiGatewayInferenceHooks { get => _explicitNullValueAiGatewayInferenceHooks; set { _explicitNullValueAiGatewayInferenceHooks = value; AdditionalData?.Remove("aiGatewayInferenceHooks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("aiGatewayInferenceHooks"); else _explicitNullProperties?.Remove("aiGatewayInferenceHooks"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> _explicitNullValueAiGatewayInferenceHooks = default!;
 #endif
         /// <summary>Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -2601,6 +2617,26 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?>? PostgresDatabase { get => _explicitNullValuePostgresDatabase; set { _explicitNullValuePostgresDatabase = value; AdditionalData?.Remove("postgresDatabase"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("postgresDatabase"); else _explicitNullProperties?.Remove("postgresDatabase"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?>? _explicitNullValuePostgresDatabase = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> PostgresDatabase { get => _explicitNullValuePostgresDatabase; set { _explicitNullValuePostgresDatabase = value; AdditionalData?.Remove("postgresDatabase"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("postgresDatabase"); else _explicitNullProperties?.Remove("postgresDatabase"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> _explicitNullValuePostgresDatabase = default!;
+#endif
+        /// <summary>Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?>? PostgresDatabasePreview { get => _explicitNullValuePostgresDatabasePreview; set { _explicitNullValuePostgresDatabasePreview = value; AdditionalData?.Remove("postgresDatabasePreview"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("postgresDatabasePreview"); else _explicitNullProperties?.Remove("postgresDatabasePreview"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?>? _explicitNullValuePostgresDatabasePreview = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> PostgresDatabasePreview { get => _explicitNullValuePostgresDatabasePreview; set { _explicitNullValuePostgresDatabasePreview = value; AdditionalData?.Remove("postgresDatabasePreview"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("postgresDatabasePreview"); else _explicitNullProperties?.Remove("postgresDatabasePreview"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?> _explicitNullValuePostgresDatabasePreview = default!;
+#endif
+        /// <summary>Requested and authorized operations when `checkPermissions` is used. Legacy `includePermissions` responses contain a broader, non-authoritative permission summary.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?>? PostgresStoreTokenSet { get => _explicitNullValuePostgresStoreTokenSet; set { _explicitNullValuePostgresStoreTokenSet = value; AdditionalData?.Remove("postgresStoreTokenSet"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("postgresStoreTokenSet"); else _explicitNullProperties?.Remove("postgresStoreTokenSet"); } }
         private List<global::Soenneker.Vercel.OpenApiClient.Models.AclAction?>? _explicitNullValuePostgresStoreTokenSet = default!;
 #nullable restore
@@ -3801,7 +3837,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(313)
+            return new Dictionary<string, Action<IParseNode>>(316)
             {
                 { "accessGroup", n => { AccessGroup = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "agent", n => { Agent = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
@@ -3815,6 +3851,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "aiGatewayByokCredentials", n => { AiGatewayByokCredentials = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "aiGatewayCredits", n => { AiGatewayCredits = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "aiGatewayGuardrails", n => { AiGatewayGuardrails = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
+                { "aiGatewayInferenceHooks", n => { AiGatewayInferenceHooks = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "aiGatewayPrivateModels", n => { AiGatewayPrivateModels = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "aiGatewayRules", n => { AiGatewayRules = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "aiGatewaySettings", n => { AiGatewaySettings = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
@@ -3998,6 +4035,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
                 { "perimeterLink", n => { PerimeterLink = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "permissions", n => { Permissions = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "postgres", n => { Postgres = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
+                { "postgresDatabase", n => { PostgresDatabase = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
+                { "postgresDatabasePreview", n => { PostgresDatabasePreview = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "postgresStoreTokenSet", n => { PostgresStoreTokenSet = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "previewDeploymentSuffix", n => { PreviewDeploymentSuffix = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
                 { "privateCloudAccount", n => { PrivateCloudAccount = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>()?.AsList(); } },
@@ -4137,6 +4176,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("aiGatewayByokCredentials", AiGatewayByokCredentials);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("aiGatewayCredits", AiGatewayCredits);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("aiGatewayGuardrails", AiGatewayGuardrails);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("aiGatewayInferenceHooks", AiGatewayInferenceHooks);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("aiGatewayPrivateModels", AiGatewayPrivateModels);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("aiGatewayRules", AiGatewayRules);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("aiGatewaySettings", AiGatewaySettings);
@@ -4320,6 +4360,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("perimeterLink", PerimeterLink);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("permissions", Permissions);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("postgres", Postgres);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("postgresDatabase", PostgresDatabase);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("postgresDatabasePreview", PostgresDatabasePreview);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("postgresStoreTokenSet", PostgresStoreTokenSet);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("previewDeploymentSuffix", PreviewDeploymentSuffix);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.AclAction>("privateCloudAccount", PrivateCloudAccount);

@@ -12,6 +12,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         Backoffice,
         #pragma warning restore CS1591
+        [EnumMember(Value = "BUDGET_REACHED")]
+        #pragma warning disable CS1591
+        BudgetReached,
+        #pragma warning restore CS1591
         [EnumMember(Value = "PUBLIC_API")]
         #pragma warning disable CS1591
         PublicApi,
