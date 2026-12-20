@@ -7,57 +7,45 @@ using System.IO;
 using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
+    /// <summary>
+    /// Mirrors the `security-review` setting value in `@api/api-settings`.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class UserEventPayloadOneOf589Next : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("attachScreenshots") is null) { _explicitNullValueAttachScreenshots = default!; _explicitNullProperties?.Remove("attachScreenshots"); }
-            else if (parseNode.GetChildNode("attachScreenshots") is { } nullNodeAttachScreenshots && nullNodeAttachScreenshots.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AttachScreenshots = null;
-            if (parseNode.GetChildNode("autofix") is null) { _explicitNullValueAutofix = default!; _explicitNullProperties?.Remove("autofix"); }
-            else if (parseNode.GetChildNode("autofix") is { } nullNodeAutofix && nullNodeAutofix.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Autofix = null;
             if (parseNode.GetChildNode("enabled") is null) { _explicitNullValueEnabled = default!; _explicitNullProperties?.Remove("enabled"); }
             else if (parseNode.GetChildNode("enabled") is { } nullNodeEnabled && nullNodeEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Enabled = null;
-            if (parseNode.GetChildNode("repositoriesWithAttachScreenshots") is null) { _explicitNullValueRepositoriesWithAttachScreenshots = default!; _explicitNullProperties?.Remove("repositoriesWithAttachScreenshots"); }
-            else if (parseNode.GetChildNode("repositoriesWithAttachScreenshots") is { } nullNodeRepositoriesWithAttachScreenshots && nullNodeRepositoriesWithAttachScreenshots.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositoriesWithAttachScreenshots = null;
-            if (parseNode.GetChildNode("repositoriesWithAutofix") is null) { _explicitNullValueRepositoriesWithAutofix = default!; _explicitNullProperties?.Remove("repositoriesWithAutofix"); }
-            else if (parseNode.GetChildNode("repositoriesWithAutofix") is { } nullNodeRepositoriesWithAutofix && nullNodeRepositoriesWithAutofix.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositoriesWithAutofix = null;
-            if (parseNode.GetChildNode("repositoriesWithoutAttachScreenshots") is null) { _explicitNullValueRepositoriesWithoutAttachScreenshots = default!; _explicitNullProperties?.Remove("repositoriesWithoutAttachScreenshots"); }
-            else if (parseNode.GetChildNode("repositoriesWithoutAttachScreenshots") is { } nullNodeRepositoriesWithoutAttachScreenshots && nullNodeRepositoriesWithoutAttachScreenshots.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositoriesWithoutAttachScreenshots = null;
-            if (parseNode.GetChildNode("repositoriesWithoutAutofix") is null) { _explicitNullValueRepositoriesWithoutAutofix = default!; _explicitNullProperties?.Remove("repositoriesWithoutAutofix"); }
-            else if (parseNode.GetChildNode("repositoriesWithoutAutofix") is { } nullNodeRepositoriesWithoutAutofix && nullNodeRepositoriesWithoutAutofix.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositoriesWithoutAutofix = null;
+            if (parseNode.GetChildNode("projectIds") is null) { _explicitNullValueProjectIds = default!; _explicitNullProperties?.Remove("projectIds"); }
+            else if (parseNode.GetChildNode("projectIds") is { } nullNodeProjectIds && nullNodeProjectIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectIds = null;
+            if (parseNode.GetChildNode("projectScope") is null) { _explicitNullValueProjectScope = default!; _explicitNullProperties?.Remove("projectScope"); }
+            else if (parseNode.GetChildNode("projectScope") is { } nullNodeProjectScope && nullNodeProjectScope.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectScope = null;
             if (parseNode.GetChildNode("repositoryScope") is null) { _explicitNullValueRepositoryScope = default!; _explicitNullProperties?.Remove("repositoryScope"); }
             else if (parseNode.GetChildNode("repositoryScope") is { } nullNodeRepositoryScope && nullNodeRepositoryScope.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositoryScope = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The attachScreenshots property</summary>
-        public bool? AttachScreenshots { get => _explicitNullValueAttachScreenshots; set { _explicitNullValueAttachScreenshots = value; AdditionalData?.Remove("attachScreenshots"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attachScreenshots"); else _explicitNullProperties?.Remove("attachScreenshots"); } }
-        private bool? _explicitNullValueAttachScreenshots = default!;
-        /// <summary>The autofix property</summary>
-        public bool? Autofix { get => _explicitNullValueAutofix; set { _explicitNullValueAutofix = value; AdditionalData?.Remove("autofix"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("autofix"); else _explicitNullProperties?.Remove("autofix"); } }
-        private bool? _explicitNullValueAutofix = default!;
         /// <summary>The enabled property</summary>
         public bool? Enabled { get => _explicitNullValueEnabled; set { _explicitNullValueEnabled = value; AdditionalData?.Remove("enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enabled"); else _explicitNullProperties?.Remove("enabled"); } }
         private bool? _explicitNullValueEnabled = default!;
-        /// <summary>The repositoriesWithAttachScreenshots property</summary>
-        public double? RepositoriesWithAttachScreenshots { get => _explicitNullValueRepositoriesWithAttachScreenshots; set { _explicitNullValueRepositoriesWithAttachScreenshots = value; AdditionalData?.Remove("repositoriesWithAttachScreenshots"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repositoriesWithAttachScreenshots"); else _explicitNullProperties?.Remove("repositoriesWithAttachScreenshots"); } }
-        private double? _explicitNullValueRepositoriesWithAttachScreenshots = default!;
-        /// <summary>The repositoriesWithAutofix property</summary>
-        public double? RepositoriesWithAutofix { get => _explicitNullValueRepositoriesWithAutofix; set { _explicitNullValueRepositoriesWithAutofix = value; AdditionalData?.Remove("repositoriesWithAutofix"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repositoriesWithAutofix"); else _explicitNullProperties?.Remove("repositoriesWithAutofix"); } }
-        private double? _explicitNullValueRepositoriesWithAutofix = default!;
-        /// <summary>The repositoriesWithoutAttachScreenshots property</summary>
-        public double? RepositoriesWithoutAttachScreenshots { get => _explicitNullValueRepositoriesWithoutAttachScreenshots; set { _explicitNullValueRepositoriesWithoutAttachScreenshots = value; AdditionalData?.Remove("repositoriesWithoutAttachScreenshots"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repositoriesWithoutAttachScreenshots"); else _explicitNullProperties?.Remove("repositoriesWithoutAttachScreenshots"); } }
-        private double? _explicitNullValueRepositoriesWithoutAttachScreenshots = default!;
-        /// <summary>The repositoriesWithoutAutofix property</summary>
-        public double? RepositoriesWithoutAutofix { get => _explicitNullValueRepositoriesWithoutAutofix; set { _explicitNullValueRepositoriesWithoutAutofix = value; AdditionalData?.Remove("repositoriesWithoutAutofix"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repositoriesWithoutAutofix"); else _explicitNullProperties?.Remove("repositoriesWithoutAutofix"); } }
-        private double? _explicitNullValueRepositoriesWithoutAutofix = default!;
+        /// <summary>The projectIds property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ProjectIds { get => _explicitNullValueProjectIds; set { _explicitNullValueProjectIds = value; AdditionalData?.Remove("projectIds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectIds"); else _explicitNullProperties?.Remove("projectIds"); } }
+        private List<string>? _explicitNullValueProjectIds = default!;
+#nullable restore
+#else
+        public List<string> ProjectIds { get => _explicitNullValueProjectIds; set { _explicitNullValueProjectIds = value; AdditionalData?.Remove("projectIds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectIds"); else _explicitNullProperties?.Remove("projectIds"); } }
+        private List<string> _explicitNullValueProjectIds = default!;
+#endif
+        /// <summary>The projectScope property</summary>
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf589NextProjectScope? ProjectScope { get => _explicitNullValueProjectScope; set { _explicitNullValueProjectScope = value; AdditionalData?.Remove("projectScope"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectScope"); else _explicitNullProperties?.Remove("projectScope"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf589NextProjectScope? _explicitNullValueProjectScope = default!;
         /// <summary>The repositoryScope property</summary>
         public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf589NextRepositoryScope? RepositoryScope { get => _explicitNullValueRepositoryScope; set { _explicitNullValueRepositoryScope = value; AdditionalData?.Remove("repositoryScope"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repositoryScope"); else _explicitNullProperties?.Remove("repositoryScope"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf589NextRepositoryScope? _explicitNullValueRepositoryScope = default!;
@@ -84,15 +72,11 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
-                { "attachScreenshots", n => { AttachScreenshots = n.GetBoolValue(); } },
-                { "autofix", n => { Autofix = n.GetBoolValue(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
-                { "repositoriesWithAttachScreenshots", n => { RepositoriesWithAttachScreenshots = n.GetDoubleValue(); } },
-                { "repositoriesWithAutofix", n => { RepositoriesWithAutofix = n.GetDoubleValue(); } },
-                { "repositoriesWithoutAttachScreenshots", n => { RepositoriesWithoutAttachScreenshots = n.GetDoubleValue(); } },
-                { "repositoriesWithoutAutofix", n => { RepositoriesWithoutAutofix = n.GetDoubleValue(); } },
+                { "projectIds", n => { ProjectIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "projectScope", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf589NextProjectScope>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueProjectScope = default; _explicitNullProperties?.Remove("projectScope"); AdditionalData["projectScope"] = unknown; } else { ProjectScope = parsed; AdditionalData.Remove("projectScope"); } } },
                 { "repositoryScope", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf589NextRepositoryScope>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRepositoryScope = default; _explicitNullProperties?.Remove("repositoryScope"); AdditionalData["repositoryScope"] = unknown; } else { RepositoryScope = parsed; AdditionalData.Remove("repositoryScope"); } } },
             };
         }
@@ -103,13 +87,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteBoolValue("attachScreenshots", AttachScreenshots);
-            writer.WriteBoolValue("autofix", Autofix);
             writer.WriteBoolValue("enabled", Enabled);
-            writer.WriteDoubleValue("repositoriesWithAttachScreenshots", RepositoriesWithAttachScreenshots);
-            writer.WriteDoubleValue("repositoriesWithAutofix", RepositoriesWithAutofix);
-            writer.WriteDoubleValue("repositoriesWithoutAttachScreenshots", RepositoriesWithoutAttachScreenshots);
-            writer.WriteDoubleValue("repositoriesWithoutAutofix", RepositoriesWithoutAutofix);
+            writer.WriteCollectionOfPrimitiveValues<string>("projectIds", ProjectIds);
+            writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf589NextProjectScope>("projectScope", ProjectScope);
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf589NextRepositoryScope>("repositoryScope", RepositoryScope);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

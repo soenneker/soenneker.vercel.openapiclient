@@ -18,20 +18,27 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("nextProjectCount") is null) { _explicitNullValueNextProjectCount = default!; _explicitNullProperties?.Remove("nextProjectCount"); }
-            else if (parseNode.GetChildNode("nextProjectCount") is { } nullNodeNextProjectCount && nullNodeNextProjectCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NextProjectCount = null;
-            if (parseNode.GetChildNode("previousProjectCount") is null) { _explicitNullValuePreviousProjectCount = default!; _explicitNullProperties?.Remove("previousProjectCount"); }
-            else if (parseNode.GetChildNode("previousProjectCount") is { } nullNodePreviousProjectCount && nullNodePreviousProjectCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousProjectCount = null;
+            if (parseNode.GetChildNode("isDefault") is null) { _explicitNullValueIsDefault = default!; _explicitNullProperties?.Remove("isDefault"); }
+            else if (parseNode.GetChildNode("isDefault") is { } nullNodeIsDefault && nullNodeIsDefault.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsDefault = null;
+            if (parseNode.GetChildNode("minimumSeverity") is null) { _explicitNullValueMinimumSeverity = default!; _explicitNullProperties?.Remove("minimumSeverity"); }
+            else if (parseNode.GetChildNode("minimumSeverity") is { } nullNodeMinimumSeverity && nullNodeMinimumSeverity.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MinimumSeverity = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The nextProjectCount property</summary>
-        public double? NextProjectCount { get => _explicitNullValueNextProjectCount; set { _explicitNullValueNextProjectCount = value; AdditionalData?.Remove("nextProjectCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("nextProjectCount"); else _explicitNullProperties?.Remove("nextProjectCount"); } }
-        private double? _explicitNullValueNextProjectCount = default!;
-        /// <summary>The previousProjectCount property</summary>
-        public double? PreviousProjectCount { get => _explicitNullValuePreviousProjectCount; set { _explicitNullValuePreviousProjectCount = value; AdditionalData?.Remove("previousProjectCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previousProjectCount"); else _explicitNullProperties?.Remove("previousProjectCount"); } }
-        private double? _explicitNullValuePreviousProjectCount = default!;
+        /// <summary>The isDefault property</summary>
+        public bool? IsDefault { get => _explicitNullValueIsDefault; set { _explicitNullValueIsDefault = value; AdditionalData?.Remove("isDefault"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isDefault"); else _explicitNullProperties?.Remove("isDefault"); } }
+        private bool? _explicitNullValueIsDefault = default!;
+        /// <summary>The minimumSeverity property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MinimumSeverity { get => _explicitNullValueMinimumSeverity; set { _explicitNullValueMinimumSeverity = value; AdditionalData?.Remove("minimumSeverity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("minimumSeverity"); else _explicitNullProperties?.Remove("minimumSeverity"); } }
+        private string? _explicitNullValueMinimumSeverity = default!;
+#nullable restore
+#else
+        public string MinimumSeverity { get => _explicitNullValueMinimumSeverity; set { _explicitNullValueMinimumSeverity = value; AdditionalData?.Remove("minimumSeverity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("minimumSeverity"); else _explicitNullProperties?.Remove("minimumSeverity"); } }
+        private string _explicitNullValueMinimumSeverity = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf557"/> and sets the default values.
         /// </summary>
@@ -57,8 +64,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "nextProjectCount", n => { NextProjectCount = n.GetDoubleValue(); } },
-                { "previousProjectCount", n => { PreviousProjectCount = n.GetDoubleValue(); } },
+                { "isDefault", n => { IsDefault = n.GetBoolValue(); } },
+                { "minimumSeverity", n => { MinimumSeverity = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -68,8 +75,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteDoubleValue("nextProjectCount", NextProjectCount);
-            writer.WriteDoubleValue("previousProjectCount", PreviousProjectCount);
+            writer.WriteBoolValue("isDefault", IsDefault);
+            writer.WriteStringValue("minimumSeverity", MinimumSeverity);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

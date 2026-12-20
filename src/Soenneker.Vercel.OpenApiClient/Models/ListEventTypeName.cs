@@ -2123,6 +2123,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         PrivatelinkEndpointUpdated,
         #pragma warning restore CS1591
+        [EnumMember(Value = "product-paused")]
+        #pragma warning disable CS1591
+        ProductPaused,
+        #pragma warning restore CS1591
         [EnumMember(Value = "product-resumed")]
         #pragma warning disable CS1591
         ProductResumed,

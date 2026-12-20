@@ -34,10 +34,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>When the pause would have ended on its own, in epoch milliseconds.</summary>
+        /// <summary>When the pause ends unless the team resumes it, in epoch milliseconds.</summary>
         public double? BlockedUntil { get => _explicitNullValueBlockedUntil; set { _explicitNullValueBlockedUntil = value; AdditionalData?.Remove("blockedUntil"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("blockedUntil"); else _explicitNullProperties?.Remove("blockedUntil"); } }
         private double? _explicitNullValueBlockedUntil = default!;
-        /// <summary>The budget whose pause was lifted.</summary>
+        /// <summary>The budget that paused the product.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BudgetId { get => _explicitNullValueBudgetId; set { _explicitNullValueBudgetId = value; AdditionalData?.Remove("budgetId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("budgetId"); else _explicitNullProperties?.Remove("budgetId"); } }
@@ -50,7 +50,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>The budgetScope property</summary>
         public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf545BudgetScope? BudgetScope { get => _explicitNullValueBudgetScope; set { _explicitNullValueBudgetScope = value; AdditionalData?.Remove("budgetScope"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("budgetScope"); else _explicitNullProperties?.Remove("budgetScope"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf545BudgetScope? _explicitNullValueBudgetScope = default!;
-        /// <summary>The budget&apos;s product id or product group slug.</summary>
+        /// <summary>The budget&apos;s product group slug.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BudgetScopeId { get => _explicitNullValueBudgetScopeId; set { _explicitNullValueBudgetScopeId = value; AdditionalData?.Remove("budgetScopeId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("budgetScopeId"); else _explicitNullProperties?.Remove("budgetScopeId"); } }
@@ -60,7 +60,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public string BudgetScopeId { get => _explicitNullValueBudgetScopeId; set { _explicitNullValueBudgetScopeId = value; AdditionalData?.Remove("budgetScopeId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("budgetScopeId"); else _explicitNullProperties?.Remove("budgetScopeId"); } }
         private string _explicitNullValueBudgetScopeId = default!;
 #endif
-        /// <summary>The feature block that was paused, such as `sandbox`.</summary>
+        /// <summary>The feature block that holds the pause, such as `sandbox`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Feature { get => _explicitNullValueFeature; set { _explicitNullValueFeature = value; AdditionalData?.Remove("feature"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("feature"); else _explicitNullProperties?.Remove("feature"); } }

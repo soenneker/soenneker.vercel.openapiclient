@@ -24,16 +24,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("projectId") is { } nullNodeProjectId && nullNodeProjectId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectId = null;
             if (parseNode.GetChildNode("projectName") is null) { _explicitNullValueProjectName = default!; _explicitNullProperties?.Remove("projectName"); }
             else if (parseNode.GetChildNode("projectName") is { } nullNodeProjectName && nullNodeProjectName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectName = null;
-            if (parseNode.GetChildNode("pullingTeamId") is null) { _explicitNullValuePullingTeamId = default!; _explicitNullProperties?.Remove("pullingTeamId"); }
-            else if (parseNode.GetChildNode("pullingTeamId") is { } nullNodePullingTeamId && nullNodePullingTeamId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PullingTeamId = null;
             if (parseNode.GetChildNode("reference") is null) { _explicitNullValueReference = default!; _explicitNullProperties?.Remove("reference"); }
             else if (parseNode.GetChildNode("reference") is { } nullNodeReference && nullNodeReference.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Reference = null;
             if (parseNode.GetChildNode("repositoryName") is null) { _explicitNullValueRepositoryName = default!; _explicitNullProperties?.Remove("repositoryName"); }
             else if (parseNode.GetChildNode("repositoryName") is { } nullNodeRepositoryName && nullNodeRepositoryName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositoryName = null;
-            if (parseNode.GetChildNode("repositoryOwnerTeamId") is null) { _explicitNullValueRepositoryOwnerTeamId = default!; _explicitNullProperties?.Remove("repositoryOwnerTeamId"); }
-            else if (parseNode.GetChildNode("repositoryOwnerTeamId") is { } nullNodeRepositoryOwnerTeamId && nullNodeRepositoryOwnerTeamId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositoryOwnerTeamId = null;
-            if (parseNode.GetChildNode("repositoryProjectId") is null) { _explicitNullValueRepositoryProjectId = default!; _explicitNullProperties?.Remove("repositoryProjectId"); }
-            else if (parseNode.GetChildNode("repositoryProjectId") is { } nullNodeRepositoryProjectId && nullNodeRepositoryProjectId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RepositoryProjectId = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -68,16 +62,6 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public string ProjectName { get => _explicitNullValueProjectName; set { _explicitNullValueProjectName = value; AdditionalData?.Remove("projectName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectName"); else _explicitNullProperties?.Remove("projectName"); } }
         private string _explicitNullValueProjectName = default!;
 #endif
-        /// <summary>The pullingTeamId property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PullingTeamId { get => _explicitNullValuePullingTeamId; set { _explicitNullValuePullingTeamId = value; AdditionalData?.Remove("pullingTeamId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pullingTeamId"); else _explicitNullProperties?.Remove("pullingTeamId"); } }
-        private string? _explicitNullValuePullingTeamId = default!;
-#nullable restore
-#else
-        public string PullingTeamId { get => _explicitNullValuePullingTeamId; set { _explicitNullValuePullingTeamId = value; AdditionalData?.Remove("pullingTeamId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pullingTeamId"); else _explicitNullProperties?.Remove("pullingTeamId"); } }
-        private string _explicitNullValuePullingTeamId = default!;
-#endif
         /// <summary>The reference property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -97,26 +81,6 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 #else
         public string RepositoryName { get => _explicitNullValueRepositoryName; set { _explicitNullValueRepositoryName = value; AdditionalData?.Remove("repositoryName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repositoryName"); else _explicitNullProperties?.Remove("repositoryName"); } }
         private string _explicitNullValueRepositoryName = default!;
-#endif
-        /// <summary>The repositoryOwnerTeamId property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? RepositoryOwnerTeamId { get => _explicitNullValueRepositoryOwnerTeamId; set { _explicitNullValueRepositoryOwnerTeamId = value; AdditionalData?.Remove("repositoryOwnerTeamId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repositoryOwnerTeamId"); else _explicitNullProperties?.Remove("repositoryOwnerTeamId"); } }
-        private string? _explicitNullValueRepositoryOwnerTeamId = default!;
-#nullable restore
-#else
-        public string RepositoryOwnerTeamId { get => _explicitNullValueRepositoryOwnerTeamId; set { _explicitNullValueRepositoryOwnerTeamId = value; AdditionalData?.Remove("repositoryOwnerTeamId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repositoryOwnerTeamId"); else _explicitNullProperties?.Remove("repositoryOwnerTeamId"); } }
-        private string _explicitNullValueRepositoryOwnerTeamId = default!;
-#endif
-        /// <summary>The repositoryProjectId property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? RepositoryProjectId { get => _explicitNullValueRepositoryProjectId; set { _explicitNullValueRepositoryProjectId = value; AdditionalData?.Remove("repositoryProjectId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repositoryProjectId"); else _explicitNullProperties?.Remove("repositoryProjectId"); } }
-        private string? _explicitNullValueRepositoryProjectId = default!;
-#nullable restore
-#else
-        public string RepositoryProjectId { get => _explicitNullValueRepositoryProjectId; set { _explicitNullValueRepositoryProjectId = value; AdditionalData?.Remove("repositoryProjectId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("repositoryProjectId"); else _explicitNullProperties?.Remove("repositoryProjectId"); } }
-        private string _explicitNullValueRepositoryProjectId = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf572"/> and sets the default values.
@@ -141,16 +105,13 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "digest", n => { Digest = n.GetStringValue(); } },
                 { "projectId", n => { ProjectId = n.GetStringValue(); } },
                 { "projectName", n => { ProjectName = n.GetStringValue(); } },
-                { "pullingTeamId", n => { PullingTeamId = n.GetStringValue(); } },
                 { "reference", n => { Reference = n.GetStringValue(); } },
                 { "repositoryName", n => { RepositoryName = n.GetStringValue(); } },
-                { "repositoryOwnerTeamId", n => { RepositoryOwnerTeamId = n.GetStringValue(); } },
-                { "repositoryProjectId", n => { RepositoryProjectId = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -163,11 +124,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteStringValue("digest", Digest);
             writer.WriteStringValue("projectId", ProjectId);
             writer.WriteStringValue("projectName", ProjectName);
-            writer.WriteStringValue("pullingTeamId", PullingTeamId);
             writer.WriteStringValue("reference", Reference);
             writer.WriteStringValue("repositoryName", RepositoryName);
-            writer.WriteStringValue("repositoryOwnerTeamId", RepositoryOwnerTeamId);
-            writer.WriteStringValue("repositoryProjectId", RepositoryProjectId);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

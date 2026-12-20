@@ -278125,6 +278125,12 @@
           },
           "410": {
             "description": "Invalid API version."
+          },
+          "500": {
+            "description": ""
+          },
+          "503": {
+            "description": ""
           }
         },
         "parameters": [
@@ -312018,6 +312024,47 @@
                 "properties": {
                   "blockedUntil": {
                     "type": "number",
+                    "description": "When the pause ends unless the team resumes it, in epoch milliseconds."
+                  },
+                  "budgetId": {
+                    "type": "string",
+                    "description": "The budget that paused the product."
+                  },
+                  "budgetScope": {
+                    "type": "string",
+                    "enum": [
+                      "organization",
+                      "product",
+                      "product_group",
+                      "project",
+                      "team"
+                    ]
+                  },
+                  "budgetScopeId": {
+                    "type": "string",
+                    "description": "The budget's product group slug."
+                  },
+                  "feature": {
+                    "type": "string",
+                    "description": "The feature block that holds the pause, such as `sandbox`."
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Stored because Activity clients can't resolve product names."
+                  }
+                },
+                "required": [
+                  "blockedUntil",
+                  "budgetId",
+                  "feature"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
+                  "blockedUntil": {
+                    "type": "number",
                     "description": "When the pause would have ended on its own, in epoch milliseconds."
                   },
                   "budgetId": {
@@ -316803,6 +316850,7 @@
               "privatelink-endpoint-deleted",
               "privatelink-endpoint-reconciled",
               "privatelink-endpoint-updated",
+              "product-paused",
               "product-resumed",
               "production-branch-updated",
               "project-add-alias",
@@ -317962,6 +318010,7 @@
               "privatelink-endpoint-deleted",
               "privatelink-endpoint-reconciled",
               "privatelink-endpoint-updated",
+              "product-paused",
               "product-resumed",
               "production-branch-updated",
               "project-add-alias",
@@ -318879,6 +318928,7 @@
                 "privatelink-endpoint-deleted",
                 "privatelink-endpoint-reconciled",
                 "privatelink-endpoint-updated",
+                "product-paused",
                 "product-resumed",
                 "production-branch-updated",
                 "project-add-alias",
