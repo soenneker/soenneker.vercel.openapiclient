@@ -17,11 +17,13 @@ namespace Soenneker.Vercel.OpenApiClient.V2.Observability
     public partial class ObservabilityRequestBuilder : BaseRequestBuilder
     {
         /// <summary>The query property</summary>
+        [Obsolete("")]
         public global::Soenneker.Vercel.OpenApiClient.V2.Observability.Query.QueryRequestBuilder Query
         {
             get => new global::Soenneker.Vercel.OpenApiClient.V2.Observability.Query.QueryRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The schema property</summary>
+        [Obsolete("")]
         public global::Soenneker.Vercel.OpenApiClient.V2.Observability.Schema.SchemaRequestBuilder Schema
         {
             get => new global::Soenneker.Vercel.OpenApiClient.V2.Observability.Schema.SchemaRequestBuilder(PathParameters, RequestAdapter);

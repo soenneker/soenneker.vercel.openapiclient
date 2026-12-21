@@ -11,6 +11,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         ActixWeb,
         #pragma warning restore CS1591
+        [EnumMember(Value = "adonisjs")]
+        #pragma warning disable CS1591
+        Adonisjs,
+        #pragma warning restore CS1591
         [EnumMember(Value = "angular")]
         #pragma warning disable CS1591
         Angular,

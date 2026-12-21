@@ -18,6 +18,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("buildMachine") is null) { _explicitNullValueBuildMachine = default!; _explicitNullProperties?.Remove("buildMachine"); }
+            else if (parseNode.GetChildNode("buildMachine") is { } nullNodeBuildMachine && nullNodeBuildMachine.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BuildMachine = null;
             if (parseNode.GetChildNode("buildMachineElasticLastUpdated") is null) { _explicitNullValueBuildMachineElasticLastUpdated = default!; _explicitNullProperties?.Remove("buildMachineElasticLastUpdated"); }
             else if (parseNode.GetChildNode("buildMachineElasticLastUpdated") is { } nullNodeBuildMachineElasticLastUpdated && nullNodeBuildMachineElasticLastUpdated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BuildMachineElasticLastUpdated = null;
             if (parseNode.GetChildNode("buildMachineElasticReason") is null) { _explicitNullValueBuildMachineElasticReason = default!; _explicitNullProperties?.Remove("buildMachineElasticReason"); }
@@ -52,6 +54,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The buildMachine property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseResourceConfigBuildMachine? BuildMachine { get => _explicitNullValueBuildMachine; set { _explicitNullValueBuildMachine = value; AdditionalData?.Remove("buildMachine"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("buildMachine"); else _explicitNullProperties?.Remove("buildMachine"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseResourceConfigBuildMachine? _explicitNullValueBuildMachine = default!;
+#nullable restore
+#else
+        public global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseResourceConfigBuildMachine BuildMachine { get => _explicitNullValueBuildMachine; set { _explicitNullValueBuildMachine = value; AdditionalData?.Remove("buildMachine"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("buildMachine"); else _explicitNullProperties?.Remove("buildMachine"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseResourceConfigBuildMachine _explicitNullValueBuildMachine = default!;
+#endif
         /// <summary>The buildMachineElasticLastUpdated property</summary>
         public double? BuildMachineElasticLastUpdated { get => _explicitNullValueBuildMachineElasticLastUpdated; set { _explicitNullValueBuildMachineElasticLastUpdated = value; AdditionalData?.Remove("buildMachineElasticLastUpdated"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("buildMachineElasticLastUpdated"); else _explicitNullProperties?.Remove("buildMachineElasticLastUpdated"); } }
         private double? _explicitNullValueBuildMachineElasticLastUpdated = default!;
@@ -148,8 +160,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(16)
             {
+                { "buildMachine", n => { BuildMachine = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseResourceConfigBuildMachine>(global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseResourceConfigBuildMachine.CreateFromDiscriminatorValue); } },
                 { "buildMachineElasticLastUpdated", n => { BuildMachineElasticLastUpdated = n.GetDoubleValue(); } },
                 { "buildMachineElasticReason", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseResourceConfigBuildMachineElasticReason>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueBuildMachineElasticReason = default; _explicitNullProperties?.Remove("buildMachineElasticReason"); AdditionalData["buildMachineElasticReason"] = unknown; } else { BuildMachineElasticReason = parsed; AdditionalData.Remove("buildMachineElasticReason"); } } },
                 { "buildMachineElasticTransition", n => { BuildMachineElasticTransition = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseResourceConfigBuildMachineElasticTransition>(global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseResourceConfigBuildMachineElasticTransition.CreateFromDiscriminatorValue); } },
@@ -174,6 +187,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseResourceConfigBuildMachine>("buildMachine", BuildMachine);
             writer.WriteDoubleValue("buildMachineElasticLastUpdated", BuildMachineElasticLastUpdated);
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseResourceConfigBuildMachineElasticReason>("buildMachineElasticReason", BuildMachineElasticReason);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.CreateProject200ResponseResourceConfigBuildMachineElasticTransition>("buildMachineElasticTransition", BuildMachineElasticTransition);

@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Vercel.OpenApiClient.V1.Observability.Manage;
+using Soenneker.Vercel.OpenApiClient.V1.Observability.Metrics;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -19,6 +20,11 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Observability
         public global::Soenneker.Vercel.OpenApiClient.V1.Observability.Manage.ManageRequestBuilder Manage
         {
             get => new global::Soenneker.Vercel.OpenApiClient.V1.Observability.Manage.ManageRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The metrics property</summary>
+        public global::Soenneker.Vercel.OpenApiClient.V1.Observability.Metrics.MetricsRequestBuilder Metrics
+        {
+            get => new global::Soenneker.Vercel.OpenApiClient.V1.Observability.Metrics.MetricsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.V1.Observability.ObservabilityRequestBuilder"/> and sets the default values.

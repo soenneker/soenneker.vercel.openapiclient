@@ -251,6 +251,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         Nestjs,
         #pragma warning restore CS1591
+        [EnumMember(Value = "adonisjs")]
+        #pragma warning disable CS1591
+        Adonisjs,
+        #pragma warning restore CS1591
         [EnumMember(Value = "elysia")]
         #pragma warning disable CS1591
         Elysia,

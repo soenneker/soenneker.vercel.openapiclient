@@ -8,8 +8,9 @@ using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
     /// <summary>
-    /// Deployment Protection Trusted Sources
+    /// Deprecated. Use `PATCH /v1/projects/{idOrName}/trusted-sources` instead.
     /// </summary>
+    [Obsolete("")]
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class UpdateProjectRequestTrustedSources : IParsable
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {

@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
+    /// <summary>
+    /// TLD-specific contact information. Required when the [Get contact info schema](https://vercel.com/docs/rest-api/reference/endpoints/domains-registrar/get-contact-info-schema) endpoint returns fields for the domain. This is an object keyed by TLD without the leading dot (for example `ca` for `example.ca`), with one entry for each TLD in the request that requires additional fields. Each entry holds the field values for that TLD as strings and must include every field that endpoint marks as required, including fields that are also standard contact fields such as `firstName` or `email`: values are not copied from the top-level contact information. Fields nested under an option are required only when that option is selected. The request fails with `additional_contact_info_required` when the entry for a TLD is missing, and with `invalid_additional_contact_info` when a field in the entry is missing or invalid. The example shows an entry for a `.ca` domain.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class BuySingleDomainRequestContactInformationAdditional : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;

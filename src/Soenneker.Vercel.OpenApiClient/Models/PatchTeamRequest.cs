@@ -97,7 +97,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public global::Soenneker.Vercel.OpenApiClient.Models.PatchTeamRequestDefaultDeploymentProtection DefaultDeploymentProtection { get => _explicitNullValueDefaultDeploymentProtection; set { _explicitNullValueDefaultDeploymentProtection = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("defaultDeploymentProtection"); else _explicitNullProperties?.Remove("defaultDeploymentProtection"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.PatchTeamRequestDefaultDeploymentProtection _explicitNullValueDefaultDeploymentProtection = default!;
 #endif
-        /// <summary>The defaultExpirationSettings property</summary>
+        /// <summary>Deprecated. Use /v1/settings/deployment-retention instead.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Vercel.OpenApiClient.Models.PatchTeamRequestDefaultExpirationSettings? DefaultExpirationSettings { get => _explicitNullValueDefaultExpirationSettings; set { _explicitNullValueDefaultExpirationSettings = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("defaultExpirationSettings"); else _explicitNullProperties?.Remove("defaultExpirationSettings"); } }

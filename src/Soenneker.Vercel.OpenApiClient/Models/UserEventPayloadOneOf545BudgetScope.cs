@@ -16,10 +16,6 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         Product,
         #pragma warning restore CS1591
-        [EnumMember(Value = "product_group")]
-        #pragma warning disable CS1591
-        ProductGroup,
-        #pragma warning restore CS1591
         [EnumMember(Value = "project")]
         #pragma warning disable CS1591
         Project,

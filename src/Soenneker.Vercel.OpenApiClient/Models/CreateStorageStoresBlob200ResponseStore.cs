@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
     /// <summary>
-    /// OpenApiStoreFields for a Blob store. Not a type parameter on OpenApiStoreFields, since the generator can&apos;t read those (see above).
+    /// The newly created Blob store.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CreateStorageStoresBlob200ResponseStore : IAdditionalDataHolder, IParsable

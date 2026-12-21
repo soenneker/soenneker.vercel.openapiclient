@@ -19,6 +19,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("envVarEnvironments") is null) { _explicitNullValueEnvVarEnvironments = default!; _explicitNullProperties?.Remove("envVarEnvironments"); }
             else if (parseNode.GetChildNode("envVarEnvironments") is { } nullNodeEnvVarEnvironments && nullNodeEnvVarEnvironments.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnvVarEnvironments = null;
+            if (parseNode.GetChildNode("envVarPrefix") is null) { _explicitNullValueEnvVarPrefix = default!; _explicitNullProperties?.Remove("envVarPrefix"); }
+            else if (parseNode.GetChildNode("envVarPrefix") is { } nullNodeEnvVarPrefix && nullNodeEnvVarPrefix.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnvVarPrefix = null;
             if (parseNode.GetChildNode("makeEnvVarsSensitive") is null) { _explicitNullValueMakeEnvVarsSensitive = default!; _explicitNullProperties?.Remove("makeEnvVarsSensitive"); }
             else if (parseNode.GetChildNode("makeEnvVarsSensitive") is { } nullNodeMakeEnvVarsSensitive && nullNodeMakeEnvVarsSensitive.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MakeEnvVarsSensitive = null;
             if (parseNode.GetChildNode("projectId") is null) { _explicitNullValueProjectId = default!; _explicitNullProperties?.Remove("projectId"); }
@@ -36,6 +38,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 #else
         public List<string> EnvVarEnvironments { get => _explicitNullValueEnvVarEnvironments; set { _explicitNullValueEnvVarEnvironments = value; AdditionalData?.Remove("envVarEnvironments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("envVarEnvironments"); else _explicitNullProperties?.Remove("envVarEnvironments"); } }
         private List<string> _explicitNullValueEnvVarEnvironments = default!;
+#endif
+        /// <summary>Custom prefix for this connection’s environment variables. For example, `MY_APP` produces `MY_APP_DATABASE_URL`. Use uppercase letters, digits and single underscores between words. Start with a letter. Omit the field or pass `null` or an empty string to keep provider defaults. If a name is reserved, retry with a different prefix on the same resource.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EnvVarPrefix { get => _explicitNullValueEnvVarPrefix; set { _explicitNullValueEnvVarPrefix = value; AdditionalData?.Remove("envVarPrefix"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("envVarPrefix"); else _explicitNullProperties?.Remove("envVarPrefix"); } }
+        private string? _explicitNullValueEnvVarPrefix = default!;
+#nullable restore
+#else
+        public string EnvVarPrefix { get => _explicitNullValueEnvVarPrefix; set { _explicitNullValueEnvVarPrefix = value; AdditionalData?.Remove("envVarPrefix"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("envVarPrefix"); else _explicitNullProperties?.Remove("envVarPrefix"); } }
+        private string _explicitNullValueEnvVarPrefix = default!;
 #endif
         /// <summary>When `true`, every environment variable added by this connection is created as `sensitive`, so its value cannot be read after creation. Sensitive environment variables cannot target `development`, so the request fails if `envVarEnvironments` includes `development`.</summary>
         public bool? MakeEnvVarsSensitive { get => _explicitNullValueMakeEnvVarsSensitive; set { _explicitNullValueMakeEnvVarsSensitive = value; AdditionalData?.Remove("makeEnvVarsSensitive"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("makeEnvVarsSensitive"); else _explicitNullProperties?.Remove("makeEnvVarsSensitive"); } }
@@ -73,9 +85,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "envVarEnvironments", n => { EnvVarEnvironments = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "envVarPrefix", n => { EnvVarPrefix = n.GetStringValue(); } },
                 { "makeEnvVarsSensitive", n => { MakeEnvVarsSensitive = n.GetBoolValue(); } },
                 { "projectId", n => { ProjectId = n.GetStringValue(); } },
             };
@@ -88,6 +101,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("envVarEnvironments", EnvVarEnvironments);
+            writer.WriteStringValue("envVarPrefix", EnvVarPrefix);
             writer.WriteBoolValue("makeEnvVarsSensitive", MakeEnvVarsSensitive);
             writer.WriteStringValue("projectId", ProjectId);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

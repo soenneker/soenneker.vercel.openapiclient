@@ -18,6 +18,7 @@ using Soenneker.Vercel.OpenApiClient.V1.Projects.Item.RollingRelease;
 using Soenneker.Vercel.OpenApiClient.V1.Projects.Item.Routes;
 using Soenneker.Vercel.OpenApiClient.V1.Projects.Item.SharedConnectLinks;
 using Soenneker.Vercel.OpenApiClient.V1.Projects.Item.Token;
+using Soenneker.Vercel.OpenApiClient.V1.Projects.Item.TrustedSources;
 using Soenneker.Vercel.OpenApiClient.V1.Projects.Item.Unpause;
 using System.Collections.Generic;
 using System.IO;
@@ -110,6 +111,11 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Projects.Item
         public global::Soenneker.Vercel.OpenApiClient.V1.Projects.Item.Token.TokenRequestBuilder Token
         {
             get => new global::Soenneker.Vercel.OpenApiClient.V1.Projects.Item.Token.TokenRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The trustedSources property</summary>
+        public global::Soenneker.Vercel.OpenApiClient.V1.Projects.Item.TrustedSources.TrustedSourcesRequestBuilder TrustedSources
+        {
+            get => new global::Soenneker.Vercel.OpenApiClient.V1.Projects.Item.TrustedSources.TrustedSourcesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The unpause property</summary>
         public global::Soenneker.Vercel.OpenApiClient.V1.Projects.Item.Unpause.UnpauseRequestBuilder Unpause

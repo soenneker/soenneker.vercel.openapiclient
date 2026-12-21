@@ -18,6 +18,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("buildMachine") is null) { _explicitNullValueBuildMachine = default!; _explicitNullProperties?.Remove("buildMachine"); }
+            else if (parseNode.GetChildNode("buildMachine") is { } nullNodeBuildMachine && nullNodeBuildMachine.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BuildMachine = null;
             if (parseNode.GetChildNode("buildMachineElasticLastUpdated") is null) { _explicitNullValueBuildMachineElasticLastUpdated = default!; _explicitNullProperties?.Remove("buildMachineElasticLastUpdated"); }
             else if (parseNode.GetChildNode("buildMachineElasticLastUpdated") is { } nullNodeBuildMachineElasticLastUpdated && nullNodeBuildMachineElasticLastUpdated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BuildMachineElasticLastUpdated = null;
             if (parseNode.GetChildNode("buildMachineElasticReason") is null) { _explicitNullValueBuildMachineElasticReason = default!; _explicitNullProperties?.Remove("buildMachineElasticReason"); }
@@ -48,6 +50,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("isNSNBDisabled") is { } nullNodeIsNSNBDisabled && nullNodeIsNSNBDisabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsNSNBDisabled = null;
         }
 
+        /// <summary>The buildMachine property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateProjectRequestResourceConfigBuildMachine? BuildMachine { get => _explicitNullValueBuildMachine; set { _explicitNullValueBuildMachine = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("buildMachine"); else _explicitNullProperties?.Remove("buildMachine"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UpdateProjectRequestResourceConfigBuildMachine? _explicitNullValueBuildMachine = default!;
+#nullable restore
+#else
+        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateProjectRequestResourceConfigBuildMachine BuildMachine { get => _explicitNullValueBuildMachine; set { _explicitNullValueBuildMachine = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("buildMachine"); else _explicitNullProperties?.Remove("buildMachine"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UpdateProjectRequestResourceConfigBuildMachine _explicitNullValueBuildMachine = default!;
+#endif
         /// <summary>The buildMachineElasticLastUpdated property</summary>
         public double? BuildMachineElasticLastUpdated { get => _explicitNullValueBuildMachineElasticLastUpdated; set { _explicitNullValueBuildMachineElasticLastUpdated = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("buildMachineElasticLastUpdated"); else _explicitNullProperties?.Remove("buildMachineElasticLastUpdated"); } }
         private double? _explicitNullValueBuildMachineElasticLastUpdated = default!;
@@ -127,8 +139,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
+                { "buildMachine", n => { BuildMachine = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateProjectRequestResourceConfigBuildMachine>(global::Soenneker.Vercel.OpenApiClient.Models.UpdateProjectRequestResourceConfigBuildMachine.CreateFromDiscriminatorValue); } },
                 { "buildMachineElasticLastUpdated", n => { BuildMachineElasticLastUpdated = n.GetDoubleValue(); } },
                 { "buildMachineElasticReason", n => { BuildMachineElasticReason = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateProjectRequestResourceConfigBuildMachineElasticReason>(); } },
                 { "buildMachineElasticTransition", n => { BuildMachineElasticTransition = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateProjectRequestResourceConfigBuildMachineElasticTransition>(global::Soenneker.Vercel.OpenApiClient.Models.UpdateProjectRequestResourceConfigBuildMachineElasticTransition.CreateFromDiscriminatorValue); } },
@@ -152,6 +165,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateProjectRequestResourceConfigBuildMachine>("buildMachine", BuildMachine);
             writer.WriteDoubleValue("buildMachineElasticLastUpdated", BuildMachineElasticLastUpdated);
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateProjectRequestResourceConfigBuildMachineElasticReason>("buildMachineElasticReason", BuildMachineElasticReason);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateProjectRequestResourceConfigBuildMachineElasticTransition>("buildMachineElasticTransition", BuildMachineElasticTransition);

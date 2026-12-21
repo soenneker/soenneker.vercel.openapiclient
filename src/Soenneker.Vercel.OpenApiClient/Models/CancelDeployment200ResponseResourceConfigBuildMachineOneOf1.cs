@@ -17,6 +17,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("architecture") is null) { _explicitNullValueArchitecture = default!; _explicitNullProperties?.Remove("architecture"); }
+            else if (parseNode.GetChildNode("architecture") is { } nullNodeArchitecture && nullNodeArchitecture.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Architecture = null;
             if (parseNode.GetChildNode("cores") is null) { _explicitNullValueCores = default!; _explicitNullProperties?.Remove("cores"); }
             else if (parseNode.GetChildNode("cores") is { } nullNodeCores && nullNodeCores.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Cores = null;
             if (parseNode.GetChildNode("defaultPurchaseType") is null) { _explicitNullValueDefaultPurchaseType = default!; _explicitNullProperties?.Remove("defaultPurchaseType"); }
@@ -33,6 +35,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Only `arm64` is recorded, from the project&apos;s `resourceConfig.buildMachine.architecture`. Absent means x86_64.</summary>
+        public global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseResourceConfigBuildMachineOneOf1Architecture? Architecture { get => _explicitNullValueArchitecture; set { _explicitNullValueArchitecture = value; AdditionalData?.Remove("architecture"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("architecture"); else _explicitNullProperties?.Remove("architecture"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseResourceConfigBuildMachineOneOf1Architecture? _explicitNullValueArchitecture = default!;
         /// <summary>Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.</summary>
         public double? Cores { get => _explicitNullValueCores; set { _explicitNullValueCores = value; AdditionalData?.Remove("cores"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cores"); else _explicitNullProperties?.Remove("cores"); } }
         private double? _explicitNullValueCores = default!;
@@ -74,8 +79,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
+                { "architecture", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseResourceConfigBuildMachineOneOf1Architecture>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueArchitecture = default; _explicitNullProperties?.Remove("architecture"); AdditionalData["architecture"] = unknown; } else { Architecture = parsed; AdditionalData.Remove("architecture"); } } },
                 { "cores", n => { Cores = n.GetDoubleValue(); } },
                 { "defaultPurchaseType", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseResourceConfigBuildMachineOneOf1DefaultPurchaseType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDefaultPurchaseType = default; _explicitNullProperties?.Remove("defaultPurchaseType"); AdditionalData["defaultPurchaseType"] = unknown; } else { DefaultPurchaseType = parsed; AdditionalData.Remove("defaultPurchaseType"); } } },
                 { "machineSelectionType", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.ElasticMachineSelectionType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueMachineSelectionType = default; _explicitNullProperties?.Remove("machineSelectionType"); AdditionalData["machineSelectionType"] = unknown; } else { MachineSelectionType = parsed; AdditionalData.Remove("machineSelectionType"); } } },
@@ -91,6 +97,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseResourceConfigBuildMachineOneOf1Architecture>("architecture", Architecture);
             writer.WriteDoubleValue("cores", Cores);
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.CancelDeployment200ResponseResourceConfigBuildMachineOneOf1DefaultPurchaseType>("defaultPurchaseType", DefaultPurchaseType);
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.ElasticMachineSelectionType>("machineSelectionType", MachineSelectionType);

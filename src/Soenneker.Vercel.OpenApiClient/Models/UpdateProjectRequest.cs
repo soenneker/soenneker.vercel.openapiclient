@@ -442,7 +442,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public global::Soenneker.Vercel.OpenApiClient.Models.UpdateProjectRequestTrustedIps TrustedIps { get => _explicitNullValueTrustedIps; set { _explicitNullValueTrustedIps = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trustedIps"); else _explicitNullProperties?.Remove("trustedIps"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.UpdateProjectRequestTrustedIps _explicitNullValueTrustedIps = default!;
 #endif
-        /// <summary>Deployment Protection Trusted Sources</summary>
+        /// <summary>Deprecated. Use `PATCH /v1/projects/{idOrName}/trusted-sources` instead.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Vercel.OpenApiClient.Models.UpdateProjectRequestTrustedSources? TrustedSources { get => _explicitNullValueTrustedSources; set { _explicitNullValueTrustedSources = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("trustedSources"); else _explicitNullProperties?.Remove("trustedSources"); } }

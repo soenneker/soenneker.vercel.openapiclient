@@ -411,7 +411,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public global::Soenneker.Vercel.OpenApiClient.Models.UpdateProject200ResponseDefaultResourceConfig DefaultResourceConfig { get => _explicitNullValueDefaultResourceConfig; set { _explicitNullValueDefaultResourceConfig = value; AdditionalData?.Remove("defaultResourceConfig"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("defaultResourceConfig"); else _explicitNullProperties?.Remove("defaultResourceConfig"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.UpdateProject200ResponseDefaultResourceConfig _explicitNullValueDefaultResourceConfig = default!;
 #endif
-        /// <summary>Retention policies for deployments. These are enforced at the project level, but we also maintain an instance of this at the team level as a default policy that gets applied to new projects.</summary>
+        /// <summary>Deprecated. Use /v1/settings/deployment-retention instead.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Vercel.OpenApiClient.Models.UpdateProject200ResponseDeploymentExpiration? DeploymentExpiration { get => _explicitNullValueDeploymentExpiration; set { _explicitNullValueDeploymentExpiration = value; AdditionalData?.Remove("deploymentExpiration"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("deploymentExpiration"); else _explicitNullProperties?.Remove("deploymentExpiration"); } }

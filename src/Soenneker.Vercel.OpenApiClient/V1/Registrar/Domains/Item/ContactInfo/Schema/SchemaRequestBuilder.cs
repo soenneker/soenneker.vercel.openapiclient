@@ -34,7 +34,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Registrar.Domains.Item.ContactInfo.S
         {
         }
         /// <summary>
-        /// Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain.
+        /// Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain. When buying the domain, send the values in `contactInformation.additional`, keyed by the TLD without the leading dot.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Vercel.OpenApiClient.Models.GetContactInfoSchema200ResponseSchema"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Registrar.Domains.Item.ContactInfo.S
             return await RequestAdapter.SendAsync<global::Soenneker.Vercel.OpenApiClient.Models.GetContactInfoSchema200ResponseSchema>(requestInfo, global::Soenneker.Vercel.OpenApiClient.Models.GetContactInfoSchema200ResponseSchema.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain.
+        /// Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain. When buying the domain, send the values in `contactInformation.additional`, keyed by the TLD without the leading dot.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -95,7 +95,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Registrar.Domains.Item.ContactInfo.S
             return new global::Soenneker.Vercel.OpenApiClient.V1.Registrar.Domains.Item.ContactInfo.Schema.SchemaRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain.
+        /// Some TLDs require additional contact information. Use this endpoint to get the schema for the tld-specific contact information for a domain. When buying the domain, send the values in `contactInformation.additional`, keyed by the TLD without the leading dot.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SchemaRequestBuilderGetQueryParameters 

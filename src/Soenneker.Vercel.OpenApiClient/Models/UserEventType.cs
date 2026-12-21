@@ -447,6 +447,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         AlertGroupInvestigationCompleted,
         #pragma warning restore CS1591
+        [EnumMember(Value = "alert-group-investigation-requested")]
+        #pragma warning disable CS1591
+        AlertGroupInvestigationRequested,
+        #pragma warning restore CS1591
         [EnumMember(Value = "alert-group-mute-updated")]
         #pragma warning disable CS1591
         AlertGroupMuteUpdated,
@@ -2183,6 +2187,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         ProjectBuildLogsAndSourceProtectionUpdated,
         #pragma warning restore CS1591
+        [EnumMember(Value = "project-build-machine-architecture-updated")]
+        #pragma warning disable CS1591
+        ProjectBuildMachineArchitectureUpdated,
+        #pragma warning restore CS1591
         [EnumMember(Value = "project-build-machine-updated")]
         #pragma warning disable CS1591
         ProjectBuildMachineUpdated,
@@ -3642,6 +3650,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "workflow-deployment-key-accessed")]
         #pragma warning disable CS1591
         WorkflowDeploymentKeyAccessed,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "workflow-run-reenqueued")]
+        #pragma warning disable CS1591
+        WorkflowRunReenqueued,
         #pragma warning restore CS1591
         [EnumMember(Value = "xaa-updated")]
         #pragma warning disable CS1591

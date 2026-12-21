@@ -21,6 +21,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("claimedAt") is { } nullNodeClaimedAt && nullNodeClaimedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ClaimedAt = null;
             if (parseNode.GetChildNode("completedAt") is null) { _explicitNullValueCompletedAt = default!; _explicitNullProperties?.Remove("completedAt"); }
             else if (parseNode.GetChildNode("completedAt") is { } nullNodeCompletedAt && nullNodeCompletedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CompletedAt = null;
+            if (parseNode.GetChildNode("envVarWarning") is null) { _explicitNullValueEnvVarWarning = default!; _explicitNullProperties?.Remove("envVarWarning"); }
+            else if (parseNode.GetChildNode("envVarWarning") is { } nullNodeEnvVarWarning && nullNodeEnvVarWarning.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EnvVarWarning = null;
             if (parseNode.GetChildNode("skippedAt") is null) { _explicitNullValueSkippedAt = default!; _explicitNullProperties?.Remove("skippedAt"); }
             else if (parseNode.GetChildNode("skippedAt") is { } nullNodeSkippedAt && nullNodeSkippedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SkippedAt = null;
             if (parseNode.GetChildNode("skippedBy") is null) { _explicitNullValueSkippedBy = default!; _explicitNullProperties?.Remove("skippedBy"); }
@@ -39,6 +41,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <summary>The completedAt property</summary>
         public double? CompletedAt { get => _explicitNullValueCompletedAt; set { _explicitNullValueCompletedAt = value; AdditionalData?.Remove("completedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("completedAt"); else _explicitNullProperties?.Remove("completedAt"); } }
         private double? _explicitNullValueCompletedAt = default!;
+        /// <summary>Customer-facing guidance for the first resource variable or action override skipped during integration provisioning due to a reserved or invalid name. This warning alone does not fail the build. Omit names, prefixes, and values.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EnvVarWarning { get => _explicitNullValueEnvVarWarning; set { _explicitNullValueEnvVarWarning = value; AdditionalData?.Remove("envVarWarning"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("envVarWarning"); else _explicitNullProperties?.Remove("envVarWarning"); } }
+        private string? _explicitNullValueEnvVarWarning = default!;
+#nullable restore
+#else
+        public string EnvVarWarning { get => _explicitNullValueEnvVarWarning; set { _explicitNullValueEnvVarWarning = value; AdditionalData?.Remove("envVarWarning"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("envVarWarning"); else _explicitNullProperties?.Remove("envVarWarning"); } }
+        private string _explicitNullValueEnvVarWarning = default!;
+#endif
         /// <summary>The skippedAt property</summary>
         public double? SkippedAt { get => _explicitNullValueSkippedAt; set { _explicitNullValueSkippedAt = value; AdditionalData?.Remove("skippedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skippedAt"); else _explicitNullProperties?.Remove("skippedAt"); } }
         private double? _explicitNullValueSkippedAt = default!;
@@ -81,10 +93,11 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "claimedAt", n => { ClaimedAt = n.GetDoubleValue(); } },
                 { "completedAt", n => { CompletedAt = n.GetDoubleValue(); } },
+                { "envVarWarning", n => { EnvVarWarning = n.GetStringValue(); } },
                 { "skippedAt", n => { SkippedAt = n.GetDoubleValue(); } },
                 { "skippedBy", n => { SkippedBy = n.GetStringValue(); } },
                 { "startedAt", n => { StartedAt = n.GetDoubleValue(); } },
@@ -100,6 +113,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("claimedAt", ClaimedAt);
             writer.WriteDoubleValue("completedAt", CompletedAt);
+            writer.WriteStringValue("envVarWarning", EnvVarWarning);
             writer.WriteDoubleValue("skippedAt", SkippedAt);
             writer.WriteStringValue("skippedBy", SkippedBy);
             writer.WriteDoubleValue("startedAt", StartedAt);
