@@ -104,7 +104,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public string LeakedUrl { get => _explicitNullValueLeakedUrl; set { _explicitNullValueLeakedUrl = value; AdditionalData?.Remove("leakedUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("leakedUrl"); else _explicitNullProperties?.Remove("leakedUrl"); } }
         private string _explicitNullValueLeakedUrl = default!;
 #endif
-        /// <summary>Generic metadata attached to the API key.The accepted shape depends on the key&apos;s `purpose` and is validated when the key is created. For `ai-gateway` keys this carries `environment` and `spendAttribution`.</summary>
+        /// <summary>Generic metadata attached to the API key.The accepted shape depends on the key&apos;s `purpose` and is validated when the key is created. For `ai-gateway` keys this carries `environment` and `spendAttribution`, plus `budgetGroupId` when the key is bound to a budget group: the ID of a budget group in the key&apos;s team. Once group budgets are on for the team, the key&apos;s spend counts toward that group&apos;s budget, in addition to its other budgets.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Vercel.OpenApiClient.Models.ApiKeyMetadataProperty? Metadata { get => _explicitNullValueMetadata; set { _explicitNullValueMetadata = value; AdditionalData?.Remove("metadata"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metadata"); else _explicitNullProperties?.Remove("metadata"); } }

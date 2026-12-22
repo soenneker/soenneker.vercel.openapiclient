@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
-    /// <summary>Only `arm64` is recorded, from the project&apos;s `resourceConfig.buildMachine.architecture`. Absent means x86_64.</summary>
+    /// <summary>Recorded on every deployment created since December 2026, from the project&apos;s `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum GetDeployment200ResponseOneOf2ResourceConfigBuildMachineOneOf1Architecture
     {

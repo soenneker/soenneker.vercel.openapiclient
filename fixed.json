@@ -802,7 +802,7 @@
           "observability"
         ],
         "summary": "List metrics",
-        "description": "Returns the system metrics available to a team and the custom metrics recently observed for its projects.\n\nEach metric includes its identifier, description, unit, supported aggregations and dimensions for use with \u0060POST /v1/observability/metrics\u0060. Query access is checked separately.\n\nResults are paginated and searchable by metric ID. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier \u0060activeSince\u0060 includes older activity.",
+        "description": "Returns the system metrics available to a team and the custom metrics recently observed for its projects.\n\nEach metric includes its identifier, description, unit, supported aggregations and dimensions for use with \u0060POST /v1/observability/metrics\u0060. Query access is checked separately.\n\nResults are paginated and searchable by metric ID or system metric description. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier \u0060activeSince\u0060 includes older activity.",
         "operationId": "ListObservabilityMetrics",
         "parameters": [
           {
@@ -834,7 +834,7 @@
           {
             "name": "search",
             "in": "query",
-            "description": "Case-insensitive substring of the metric ID, not its description.",
+            "description": "Case-insensitive substring matching metric IDs, plus descriptions for system metrics (custom metrics match by ID only).",
             "schema": {
               "maxLength": 100,
               "minLength": 1,
@@ -24181,6 +24181,98 @@
         ]
       }
     },
+    "/v1/integrations/resources/{resource}/token": {
+      "post": {
+        "tags": [
+          "integrations"
+        ],
+        "summary": "Mint an integration resource token",
+        "description": "Mint a short-lived, resource-scoped OIDC token. With a deployment\u0027s or project\u0027s \u0060VERCEL_OIDC_TOKEN\u0060, the token is for that project\u0027s environment, and the resource must be connected to it. The resource is addressed by id or by the URL-encoded \u0060{product-alias}[/{prefix}]\u0060. With a user\u0027s Vercel token, the token is for that team member, and no project is involved. A member may mint when they may reveal the resource\u0027s secrets, and minting is a sensitive action that may require a step-up challenge. The token names no environment, and \u0060act\u0060 identifies the member as Marketplace SSO does: \u0060sub\u0060 is \u0060account:{opaque account id}:user:{opaque member id}\u0060 and \u0060user_role\u0060 is \u0060ADMIN\u0060 or \u0060USER\u0060. The resource is addressed by id, or by the URL-encoded \u0060{product-alias}/{name}\u0060 or \u0060{product-alias}/{provider resource id}\u0060, since names and provider resource ids can repeat across products. Tokens expire after 15 minutes.",
+        "operationId": "MintIntegrationResourceToken",
+        "parameters": [
+          {
+            "name": "resource",
+            "in": "path",
+            "description": "A resource id, or the URL-encoded \u0060{product-alias}[/{prefix}]\u0060 of the resource of that product connected to the project with that env var prefix (no prefix selects the connection without one). Minting with a user token takes a resource id, or the URL-encoded \u0060{product-alias}/{name}\u0060 or \u0060{product-alias}/{provider resource id}\u0060 of a resource of that product, instead.",
+            "required": true,
+            "schema": {
+              "maxLength": 256,
+              "type": "string",
+              "description": "A resource id, or the URL-encoded \u0060{product-alias}[/{prefix}]\u0060 of the resource of that product connected to the project with that env var prefix (no prefix selects the connection without one). Minting with a user token takes a resource id, or the URL-encoded \u0060{product-alias}/{name}\u0060 or \u0060{product-alias}/{provider resource id}\u0060 of a resource of that product, instead."
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "description": "One of the roles the resource defines. Defaults to the resource\u2019s default role.",
+            "schema": {
+              "maxLength": 32,
+              "type": "string",
+              "description": "One of the roles the resource defines. Defaults to the resource\u2019s default role."
+            }
+          },
+          {
+            "name": "teamId",
+            "in": "query",
+            "description": "The Team identifier to perform the request on behalf of.",
+            "schema": {
+              "type": "string",
+              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            }
+          },
+          {
+            "name": "slug",
+            "in": "query",
+            "description": "The Team slug to perform the request on behalf of.",
+            "schema": {
+              "type": "string",
+              "example": "my-team-url-slug"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The resource token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MintIntegrationResourceToken200Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "One of the provided values in the request query is invalid."
+          },
+          "401": {
+            "description": "The request is not authorized."
+          },
+          "403": {
+            "description": "403 response"
+          },
+          "404": {
+            "description": "404 response"
+          },
+          "409": {
+            "description": "409 response"
+          },
+          "410": {
+            "description": "410 response"
+          },
+          "429": {
+            "description": "429 response"
+          },
+          "503": {
+            "description": "503 response"
+          }
+        },
+        "security": [
+          {
+            "bearerToken": []
+          }
+        ]
+      }
+    },
     "/v1/integrations/integration/{integrationIdOrSlug}/products/{productIdOrSlug}/plans": {
       "get": {
         "tags": [
@@ -47045,6 +47137,9 @@
               }
             }
           },
+          "402": {
+            "description": "402 response"
+          },
           "403": {
             "description": "403 response",
             "content": {
@@ -47872,6 +47967,9 @@
               }
             }
           },
+          "402": {
+            "description": "402 response"
+          },
           "403": {
             "description": "403 response",
             "content": {
@@ -47907,6 +48005,240 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RetryVercelCiInvocation500Response"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerToken": []
+          }
+        ]
+      }
+    },
+    "/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/cancel": {
+      "post": {
+        "tags": [
+          "vercel-ci"
+        ],
+        "summary": "Cancel an in-progress Vercel CI invocation attempt",
+        "description": "Cancel Invocation No new work starts. Work that is already running finishes and keeps its result.",
+        "operationId": "CancelVercelCiInvocation",
+        "parameters": [
+          {
+            "name": "invocationId",
+            "in": "path",
+            "description": "Invocation ID, with or without the \u0060invo1_\u0060 prefix (for example, the ID from a \u0060vercel.com/\u003Cteam\u003E/~/ci/\u003Cid\u003E\u0060 URL).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Invocation ID, with or without the \u0060invo1_\u0060 prefix (for example, the ID from a \u0060vercel.com/\u003Cteam\u003E/~/ci/\u003Cid\u003E\u0060 URL)."
+            }
+          },
+          {
+            "name": "attempt",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[1-9][0-9]*$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "slug",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "example": "my-team-url-slug"
+            }
+          },
+          {
+            "name": "teamId",
+            "in": "query",
+            "description": "The Team identifier to perform the request on behalf of.",
+            "schema": {
+              "type": "string",
+              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The cancel request is recorded. \u0060cancellation.mode\u0060 is \u0060stop\u0060 when the run was already stopping.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancelVercelCiInvocation200Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "One of the provided values in the request query is invalid."
+          },
+          "401": {
+            "description": "The request is not authorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancelVercelCiInvocation401Response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancelVercelCiInvocation403Response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404 response"
+          },
+          "409": {
+            "description": "409 response"
+          },
+          "410": {
+            "description": "410 response"
+          },
+          "429": {
+            "description": "429 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancelVercelCiInvocation429Response"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "500 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancelVercelCiInvocation500Response"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerToken": []
+          }
+        ]
+      }
+    },
+    "/v1/vercel-ci/invocations/{invocationId}/attempts/{attempt}/stop": {
+      "post": {
+        "tags": [
+          "vercel-ci"
+        ],
+        "summary": "Stop an in-progress Vercel CI invocation attempt",
+        "description": "Stop Invocation No new work starts, and commands that are running are interrupted.",
+        "operationId": "StopVercelCiInvocation",
+        "parameters": [
+          {
+            "name": "invocationId",
+            "in": "path",
+            "description": "Invocation ID, with or without the \u0060invo1_\u0060 prefix (for example, the ID from a \u0060vercel.com/\u003Cteam\u003E/~/ci/\u003Cid\u003E\u0060 URL).",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Invocation ID, with or without the \u0060invo1_\u0060 prefix (for example, the ID from a \u0060vercel.com/\u003Cteam\u003E/~/ci/\u003Cid\u003E\u0060 URL)."
+            }
+          },
+          {
+            "name": "attempt",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^[1-9][0-9]*$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "slug",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "example": "my-team-url-slug"
+            }
+          },
+          {
+            "name": "teamId",
+            "in": "query",
+            "description": "The Team identifier to perform the request on behalf of.",
+            "schema": {
+              "type": "string",
+              "example": "team_1a2b3c4d5e6f7g8h9i0j1k2l"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The stop request is recorded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StopVercelCiInvocation200Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "One of the provided values in the request query is invalid."
+          },
+          "401": {
+            "description": "The request is not authorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StopVercelCiInvocation401Response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StopVercelCiInvocation403Response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404 response"
+          },
+          "409": {
+            "description": "409 response"
+          },
+          "410": {
+            "description": "410 response"
+          },
+          "429": {
+            "description": "429 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StopVercelCiInvocation429Response"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "500 response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StopVercelCiInvocation500Response"
                 }
               }
             }
@@ -58236,10 +58568,10 @@
             "$ref": "#/components/schemas/UserEventPayloadOneOf286"
           },
           {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf287"
+            "$ref": "#/components/schemas/DeploymentCheckUpdatedPayload"
           },
           {
-            "$ref": "#/components/schemas/DeploymentCheckUpdatedPayload"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf288"
           },
           {
             "$ref": "#/components/schemas/UserEventPayloadOneOf289"
@@ -66364,19 +66696,6 @@
       },
       "UserEventPayloadOneOf284": {
         "required": [
-          "blockedUntil"
-        ],
-        "type": "object",
-        "properties": {
-          "blockedUntil": {
-            "type": "number",
-            "description": "When the pause would have ended on its own, in epoch milliseconds."
-          }
-        },
-        "description": "The payload of the event, if requested."
-      },
-      "UserEventPayloadOneOf285": {
-        "required": [
           "cadence",
           "projectIds",
           "team"
@@ -66384,7 +66703,7 @@
         "type": "object",
         "properties": {
           "cadence": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf285Cadence"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf284Cadence"
           },
           "projectIds": {
             "type": "array",
@@ -66393,15 +66712,15 @@
             }
           },
           "scope": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf285Scope"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf284Scope"
           },
           "team": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf285Team"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf284Team"
           }
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf286": {
+      "UserEventPayloadOneOf285": {
         "required": [
           "next",
           "previous",
@@ -66410,18 +66729,18 @@
         "type": "object",
         "properties": {
           "next": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf286Next"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf285Next"
           },
           "previous": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf286Previous"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf285Previous"
           },
           "scope": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf286Scope"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf285Scope"
           }
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf287": {
+      "UserEventPayloadOneOf286": {
         "required": [
           "checkId",
           "checkName",
@@ -66445,7 +66764,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf289": {
+      "UserEventPayloadOneOf288": {
         "required": [
           "deployment",
           "deploymentId",
@@ -66454,7 +66773,7 @@
         "type": "object",
         "properties": {
           "deployment": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf289Deployment"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf288Deployment"
           },
           "deploymentId": {
             "type": "string"
@@ -66468,7 +66787,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf290": {
+      "UserEventPayloadOneOf289": {
         "required": [
           "actorAccountId",
           "actorLogin",
@@ -66508,7 +66827,7 @@
             "description": "Sanitized code, never a raw error message."
           },
           "failureStage": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf290FailureStage"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf289FailureStage"
           },
           "installationId": {
             "type": "string",
@@ -66516,10 +66835,10 @@
             "nullable": true
           },
           "outcome": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf290Outcome"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf289Outcome"
           },
           "provider": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf290Provider"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf289Provider"
           },
           "resultCommitSha": {
             "type": "string",
@@ -66535,12 +66854,12 @@
             "nullable": true
           },
           "usedAppToken": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf290UsedAppToken"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf289UsedAppToken"
           }
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf291": {
+      "UserEventPayloadOneOf290": {
         "required": [
           "claimed",
           "externalId",
@@ -66550,7 +66869,7 @@
         "type": "object",
         "properties": {
           "claimed": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf291Claimed"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf290Claimed"
           },
           "externalId": {
             "type": "string"
@@ -66564,7 +66883,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf292": {
+      "UserEventPayloadOneOf291": {
         "required": [
           "enabled",
           "repositoryId"
@@ -66572,7 +66891,7 @@
         "type": "object",
         "properties": {
           "enabled": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf292Enabled"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf291Enabled"
           },
           "organizationId": {
             "type": "string"
@@ -66586,7 +66905,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf293": {
+      "UserEventPayloadOneOf292": {
         "required": [
           "commitSha",
           "invocationId",
@@ -66614,7 +66933,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf294": {
+      "UserEventPayloadOneOf293": {
         "required": [
           "attempt",
           "invocationId",
@@ -66631,7 +66950,7 @@
             "type": "string"
           },
           "mode": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf294Mode"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf293Mode"
           },
           "organizationId": {
             "type": "string"
@@ -66642,7 +66961,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf295": {
+      "UserEventPayloadOneOf294": {
         "required": [
           "analysisId",
           "commitSha",
@@ -66666,7 +66985,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf296": {
+      "UserEventPayloadOneOf295": {
         "required": [
           "actorAccountId",
           "actorLogin",
@@ -66698,7 +67017,7 @@
             "type": "string"
           },
           "isAuthor": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf296IsAuthor"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf295IsAuthor"
           },
           "prNumber": {
             "type": "number"
@@ -66713,7 +67032,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf297": {
+      "UserEventPayloadOneOf296": {
         "required": [
           "gitOwnerName",
           "gitRepositoryName",
@@ -66729,15 +67048,15 @@
             "type": "string"
           },
           "next": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf297Next"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf296Next"
           },
           "previous": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf297Previous"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf296Previous"
           }
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf298": {
+      "UserEventPayloadOneOf297": {
         "required": [
           "boardId",
           "grantId",
@@ -66757,7 +67076,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf299": {
+      "UserEventPayloadOneOf298": {
         "required": [
           "boardId",
           "operationId"
@@ -66773,7 +67092,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf300": {
+      "UserEventPayloadOneOf299": {
         "type": "object",
         "properties": {
           "boardId": {
@@ -66791,7 +67110,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf301": {
+      "UserEventPayloadOneOf300": {
         "required": [
           "boardId",
           "fields",
@@ -66822,7 +67141,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf302": {
+      "UserEventPayloadOneOf301": {
         "required": [
           "boardId",
           "environment",
@@ -66853,7 +67172,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf303": {
+      "UserEventPayloadOneOf302": {
         "required": [
           "boardId",
           "channelId",
@@ -66873,7 +67192,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf304": {
+      "UserEventPayloadOneOf303": {
         "required": [
           "boardId",
           "channelId",
@@ -66908,7 +67227,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf305": {
+      "UserEventPayloadOneOf304": {
         "required": [
           "boardId",
           "channelId",
@@ -66935,7 +67254,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf306": {
+      "UserEventPayloadOneOf305": {
         "required": [
           "boardId",
           "channelId",
@@ -66970,7 +67289,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf307": {
+      "UserEventPayloadOneOf306": {
         "required": [
           "boardId",
           "operationId",
@@ -66985,12 +67304,12 @@
             "type": "string"
           },
           "visibility": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf307Visibility"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf306Visibility"
           }
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf308": {
+      "UserEventPayloadOneOf307": {
         "required": [
           "boardId",
           "environments",
@@ -67017,7 +67336,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf309": {
+      "UserEventPayloadOneOf308": {
         "required": [
           "boardId",
           "operationId",
@@ -67037,7 +67356,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf310": {
+      "UserEventPayloadOneOf309": {
         "required": [
           "operationId",
           "schemaId"
@@ -67053,6 +67372,21 @@
         },
         "description": "The payload of the event, if requested."
       },
+      "UserEventPayloadOneOf310": {
+        "required": [
+          "accessPolicy"
+        ],
+        "type": "object",
+        "properties": {
+          "accessPolicy": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf310AccessPolicy"
+          },
+          "parentAccessPolicy": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf310ParentAccessPolicy"
+          }
+        },
+        "description": "The payload of the event, if requested."
+      },
       "UserEventPayloadOneOf311": {
         "required": [
           "accessPolicy"
@@ -67062,8 +67396,17 @@
           "accessPolicy": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf311AccessPolicy"
           },
+          "changes": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf311Changes"
+          },
           "parentAccessPolicy": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf311ParentAccessPolicy"
+          },
+          "previousName": {
+            "type": "string"
+          },
+          "previousParentAccessPolicy": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf311PreviousParentAccessPolicy"
           }
         },
         "description": "The payload of the event, if requested."
@@ -67076,35 +67419,11 @@
         "properties": {
           "accessPolicy": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf312AccessPolicy"
-          },
-          "changes": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf312Changes"
-          },
-          "parentAccessPolicy": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf312ParentAccessPolicy"
-          },
-          "previousName": {
-            "type": "string"
-          },
-          "previousParentAccessPolicy": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf312PreviousParentAccessPolicy"
           }
         },
         "description": "The payload of the event, if requested."
       },
       "UserEventPayloadOneOf313": {
-        "required": [
-          "accessPolicy"
-        ],
-        "type": "object",
-        "properties": {
-          "accessPolicy": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf313AccessPolicy"
-          }
-        },
-        "description": "The payload of the event, if requested."
-      },
-      "UserEventPayloadOneOf314": {
         "required": [
           "accessPolicy",
           "member"
@@ -67112,10 +67431,34 @@
         "type": "object",
         "properties": {
           "accessPolicy": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf314AccessPolicy"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf313AccessPolicy"
           },
           "member": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf314Member"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf313Member"
+          }
+        },
+        "description": "The payload of the event, if requested."
+      },
+      "UserEventPayloadOneOf314": {
+        "required": [
+          "apiKey"
+        ],
+        "type": "object",
+        "properties": {
+          "accessPolicy": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf314AccessPolicy"
+          },
+          "apiKey": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf314ApiKey"
+          },
+          "budget": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf314Budget"
+          },
+          "bypassAll": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf314BypassAll"
+          },
+          "zdrExemption": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf314ZdrExemption"
           }
         },
         "description": "The payload of the event, if requested."
@@ -67126,37 +67469,13 @@
         ],
         "type": "object",
         "properties": {
-          "accessPolicy": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf315AccessPolicy"
-          },
           "apiKey": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf315ApiKey"
-          },
-          "budget": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf315Budget"
-          },
-          "bypassAll": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf315BypassAll"
-          },
-          "zdrExemption": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf315ZdrExemption"
           }
         },
         "description": "The payload of the event, if requested."
       },
       "UserEventPayloadOneOf316": {
-        "required": [
-          "apiKey"
-        ],
-        "type": "object",
-        "properties": {
-          "apiKey": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf316ApiKey"
-          }
-        },
-        "description": "The payload of the event, if requested."
-      },
-      "UserEventPayloadOneOf317": {
         "required": [
           "apiKey",
           "change"
@@ -67164,40 +67483,52 @@
         "type": "object",
         "properties": {
           "apiKey": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf317ApiKey"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf316ApiKey"
           },
           "budget": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf317Budget"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf316Budget"
           },
           "change": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf317Change"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf316Change"
           },
           "justification": {
             "type": "string"
           },
           "previousBudget": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf317PreviousBudget"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf316PreviousBudget"
           }
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf318": {
+      "UserEventPayloadOneOf317": {
         "required": [
           "change"
         ],
         "type": "object",
         "properties": {
           "change": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf318Change"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf317Change"
           },
           "commitment": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf318Commitment"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf317Commitment"
           },
           "previous": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf318Previous"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf317Previous"
           },
           "settings": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf318Settings"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf317Settings"
+          }
+        },
+        "description": "The payload of the event, if requested."
+      },
+      "UserEventPayloadOneOf318": {
+        "required": [
+          "autoRouter"
+        ],
+        "type": "object",
+        "properties": {
+          "autoRouter": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf318AutoRouter"
           }
         },
         "description": "The payload of the event, if requested."
@@ -67210,29 +67541,17 @@
         "properties": {
           "autoRouter": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf319AutoRouter"
-          }
-        },
-        "description": "The payload of the event, if requested."
-      },
-      "UserEventPayloadOneOf320": {
-        "required": [
-          "autoRouter"
-        ],
-        "type": "object",
-        "properties": {
-          "autoRouter": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf320AutoRouter"
           },
           "changedFields": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf320ChangedFieldsItem"
+              "$ref": "#/components/schemas/UserEventPayloadOneOf319ChangedFieldsItem"
             }
           }
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf321": {
+      "UserEventPayloadOneOf320": {
         "required": [
           "change",
           "scopeType"
@@ -67240,19 +67559,31 @@
         "type": "object",
         "properties": {
           "budget": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf321Budget"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf320Budget"
           },
           "change": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf321Change"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf320Change"
           },
           "justification": {
             "type": "string"
           },
           "previousBudget": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf321PreviousBudget"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf320PreviousBudget"
           },
           "scopeType": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf321ScopeType"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf320ScopeType"
+          }
+        },
+        "description": "The payload of the event, if requested."
+      },
+      "UserEventPayloadOneOf321": {
+        "required": [
+          "credential"
+        ],
+        "type": "object",
+        "properties": {
+          "credential": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf321Credential"
           }
         },
         "description": "The payload of the event, if requested."
@@ -67263,6 +67594,9 @@
         ],
         "type": "object",
         "properties": {
+          "changes": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf322Changes"
+          },
           "credential": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf322Credential"
           }
@@ -67270,21 +67604,6 @@
         "description": "The payload of the event, if requested."
       },
       "UserEventPayloadOneOf323": {
-        "required": [
-          "credential"
-        ],
-        "type": "object",
-        "properties": {
-          "changes": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf323Changes"
-          },
-          "credential": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf323Credential"
-          }
-        },
-        "description": "The payload of the event, if requested."
-      },
-      "UserEventPayloadOneOf324": {
         "required": [
           "added",
           "changed",
@@ -67306,7 +67625,7 @@
             }
           },
           "credential": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf324Credential"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf323Credential"
           },
           "removed": {
             "type": "array",
@@ -67317,19 +67636,19 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf325": {
+      "UserEventPayloadOneOf324": {
         "required": [
           "enabled"
         ],
         "type": "object",
         "properties": {
           "enabled": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf325Enabled"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf324Enabled"
           }
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf326": {
+      "UserEventPayloadOneOf325": {
         "required": [
           "amount",
           "purchaseIntentId"
@@ -67345,7 +67664,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf327": {
+      "UserEventPayloadOneOf326": {
         "required": [
           "moderationPolicyCount",
           "piiRedaction",
@@ -67359,7 +67678,7 @@
             "type": "number"
           },
           "piiRedaction": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf327PiiRedaction"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf326PiiRedaction"
           },
           "policiesAdded": {
             "type": "array",
@@ -67382,7 +67701,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf328": {
+      "UserEventPayloadOneOf327": {
         "required": [
           "countries"
         ],
@@ -67397,7 +67716,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf329": {
+      "UserEventPayloadOneOf328": {
         "required": [
           "enabled",
           "mode"
@@ -67405,10 +67724,29 @@
         "type": "object",
         "properties": {
           "enabled": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf329Enabled"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf328Enabled"
           },
           "mode": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf329Mode"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf328Mode"
+          },
+          "via": {
+            "$ref": "#/components/schemas/McpVia"
+          }
+        },
+        "description": "The payload of the event, if requested."
+      },
+      "UserEventPayloadOneOf329": {
+        "required": [
+          "kind",
+          "previousKind"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf329Kind"
+          },
+          "previousKind": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf329PreviousKind"
           },
           "via": {
             "$ref": "#/components/schemas/McpVia"
@@ -67417,25 +67755,6 @@
         "description": "The payload of the event, if requested."
       },
       "UserEventPayloadOneOf330": {
-        "required": [
-          "kind",
-          "previousKind"
-        ],
-        "type": "object",
-        "properties": {
-          "kind": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf330Kind"
-          },
-          "previousKind": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf330PreviousKind"
-          },
-          "via": {
-            "$ref": "#/components/schemas/McpVia"
-          }
-        },
-        "description": "The payload of the event, if requested."
-      },
-      "UserEventPayloadOneOf331": {
         "required": [
           "endpointOrigin"
         ],
@@ -67447,7 +67766,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf332": {
+      "UserEventPayloadOneOf331": {
         "required": [
           "endpointOrigin",
           "host"
@@ -67463,14 +67782,14 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf333": {
+      "UserEventPayloadOneOf332": {
         "type": "object",
         "properties": {
           "failureMode": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf333FailureMode"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf332FailureMode"
           },
           "mode": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf333Mode"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf332Mode"
           },
           "rolloutPercent": {
             "type": "number"
@@ -67484,7 +67803,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf334": {
+      "UserEventPayloadOneOf333": {
         "type": "object",
         "properties": {
           "previousSecretGracePeriodHours": {
@@ -67493,7 +67812,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf335": {
+      "UserEventPayloadOneOf334": {
         "required": [
           "headerNames"
         ],
@@ -67508,7 +67827,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf336": {
+      "UserEventPayloadOneOf335": {
         "required": [
           "regions"
         ],
@@ -67523,7 +67842,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf337": {
+      "UserEventPayloadOneOf336": {
         "required": [
           "added",
           "removed"
@@ -67545,7 +67864,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf338": {
+      "UserEventPayloadOneOf337": {
         "required": [
           "locked",
           "unlocked"
@@ -67573,6 +67892,18 @@
         },
         "description": "The payload of the event, if requested."
       },
+      "UserEventPayloadOneOf338": {
+        "required": [
+          "privateModel"
+        ],
+        "type": "object",
+        "properties": {
+          "privateModel": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf338PrivateModel"
+          }
+        },
+        "description": "The payload of the event, if requested."
+      },
       "UserEventPayloadOneOf339": {
         "required": [
           "privateModel"
@@ -67587,24 +67918,24 @@
       },
       "UserEventPayloadOneOf340": {
         "required": [
-          "privateModel"
+          "privateProvider"
         ],
         "type": "object",
         "properties": {
-          "privateModel": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf340PrivateModel"
+          "privateProvider": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf340PrivateProvider"
           }
         },
         "description": "The payload of the event, if requested."
       },
       "UserEventPayloadOneOf341": {
         "required": [
-          "privateProvider"
+          "router"
         ],
         "type": "object",
         "properties": {
-          "privateProvider": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf341PrivateProvider"
+          "router": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf341Router"
           }
         },
         "description": "The payload of the event, if requested."
@@ -67615,6 +67946,12 @@
         ],
         "type": "object",
         "properties": {
+          "changedFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserEventPayloadOneOf342ChangedFieldsItem"
+            }
+          },
           "router": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf342Router"
           }
@@ -67623,18 +67960,12 @@
       },
       "UserEventPayloadOneOf343": {
         "required": [
-          "router"
+          "rule"
         ],
         "type": "object",
         "properties": {
-          "changedFields": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf343ChangedFieldsItem"
-            }
-          },
-          "router": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf343Router"
+          "rule": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf343Rule"
           }
         },
         "description": "The payload of the event, if requested."
@@ -67645,6 +67976,18 @@
         ],
         "type": "object",
         "properties": {
+          "changedFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserEventPayloadOneOf344ChangedFieldsItem"
+            }
+          },
+          "enabled": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf344Enabled"
+          },
+          "previousRewriteModel": {
+            "type": "string"
+          },
           "rule": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf344Rule"
           }
@@ -67652,30 +67995,6 @@
         "description": "The payload of the event, if requested."
       },
       "UserEventPayloadOneOf345": {
-        "required": [
-          "rule"
-        ],
-        "type": "object",
-        "properties": {
-          "changedFields": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf345ChangedFieldsItem"
-            }
-          },
-          "enabled": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf345Enabled"
-          },
-          "previousRewriteModel": {
-            "type": "string"
-          },
-          "rule": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf345Rule"
-          }
-        },
-        "description": "The payload of the event, if requested."
-      },
-      "UserEventPayloadOneOf346": {
         "required": [
           "change",
           "scopeType"
@@ -67690,16 +68009,16 @@
             "type": "string"
           },
           "budget": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf346Budget"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf345Budget"
           },
           "change": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf346Change"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf345Change"
           },
           "justification": {
             "type": "string"
           },
           "previousBudget": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf346PreviousBudget"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf345PreviousBudget"
           },
           "projectId": {
             "type": "string",
@@ -67709,7 +68028,7 @@
             "type": "string"
           },
           "scopeType": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf346ScopeType"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf345ScopeType"
           },
           "userId": {
             "type": "string",
@@ -67721,19 +68040,19 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf347": {
+      "UserEventPayloadOneOf346": {
         "required": [
           "retention"
         ],
         "type": "object",
         "properties": {
           "retention": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf347Retention"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf346Retention"
           }
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf348": {
+      "UserEventPayloadOneOf347": {
         "required": [
           "retention"
         ],
@@ -67748,19 +68067,19 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf349": {
+      "UserEventPayloadOneOf348": {
         "required": [
           "virtualModelConfig"
         ],
         "type": "object",
         "properties": {
           "virtualModelConfig": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf349VirtualModelConfig"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf348VirtualModelConfig"
           }
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf350": {
+      "UserEventPayloadOneOf349": {
         "required": [
           "virtualModelConfig"
         ],
@@ -67769,16 +68088,16 @@
           "changedFields": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf350ChangedFieldsItem"
+              "$ref": "#/components/schemas/UserEventPayloadOneOf349ChangedFieldsItem"
             }
           },
           "virtualModelConfig": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf350VirtualModelConfig"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf349VirtualModelConfig"
           }
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf351": {
+      "UserEventPayloadOneOf350": {
         "required": [
           "name",
           "ownerId"
@@ -67794,7 +68113,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf352": {
+      "UserEventPayloadOneOf351": {
         "required": [
           "databaseId",
           "environment",
@@ -67829,7 +68148,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf353": {
+      "UserEventPayloadOneOf352": {
         "required": [
           "databaseId",
           "environment",
@@ -67861,7 +68180,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf354": {
+      "UserEventPayloadOneOf353": {
         "required": [
           "databaseId",
           "environment",
@@ -67903,7 +68222,7 @@
           "queries": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf354QueriesItem"
+              "$ref": "#/components/schemas/UserEventPayloadOneOf353QueriesItem"
             },
             "description": "Each statement\u0027s command tag and row count. Query text and results are never recorded."
           },
@@ -67911,24 +68230,63 @@
             "type": "number"
           },
           "queryType": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf354QueryType"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf353QueryType"
           },
           "readonly": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf354Readonly"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf353Readonly"
           },
           "rolledBack": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf354RolledBack"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf353RolledBack"
           }
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf355": {
+      "UserEventPayloadOneOf354": {
         "required": [
           "next",
           "previous"
         ],
         "type": "object",
         "properties": {
+          "next": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf354Next"
+          },
+          "previous": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf354Previous"
+          }
+        },
+        "description": "The payload of the event, if requested."
+      },
+      "UserEventPayloadOneOf355": {
+        "required": [
+          "databaseId",
+          "environment",
+          "next",
+          "previous",
+          "projectId",
+          "projectName",
+          "region"
+        ],
+        "type": "object",
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "databaseId": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
           "next": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf355Next"
           },
@@ -75367,13 +75725,13 @@
           }
         ]
       },
-      "UserEventPayloadOneOf318Previous": {
+      "UserEventPayloadOneOf317Previous": {
         "oneOf": [
           {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf318PreviousOneOf1"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf317PreviousOneOf1"
           },
           {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf318PreviousOneOf2"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf317PreviousOneOf2"
           }
         ]
       },
@@ -76104,7 +76462,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf318PreviousOneOf1": {
+      "UserEventPayloadOneOf317PreviousOneOf1": {
         "required": [
           "maximumMonthlySpend",
           "minimumBalance",
@@ -76124,7 +76482,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf318PreviousOneOf2": {
+      "UserEventPayloadOneOf317PreviousOneOf2": {
         "required": [
           "deferredInvoiceTargetBalance",
           "maximumMonthlySpend"
@@ -79959,7 +80317,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf285Team": {
+      "UserEventPayloadOneOf284Team": {
         "required": [
           "id"
         ],
@@ -79973,7 +80331,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf286Next": {
+      "UserEventPayloadOneOf285Next": {
         "required": [
           "enabled",
           "issuerUrls"
@@ -79981,7 +80339,7 @@
         "type": "object",
         "properties": {
           "enabled": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf286NextEnabled"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf285NextEnabled"
           },
           "issuerUrls": {
             "type": "array",
@@ -79991,7 +80349,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf286Previous": {
+      "UserEventPayloadOneOf285Previous": {
         "required": [
           "enabled",
           "issuerUrls"
@@ -79999,7 +80357,7 @@
         "type": "object",
         "properties": {
           "enabled": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf286PreviousEnabled"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf285PreviousEnabled"
           },
           "issuerUrls": {
             "type": "array",
@@ -80009,7 +80367,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf289Deployment": {
+      "UserEventPayloadOneOf288Deployment": {
         "required": [
           "id",
           "meta",
@@ -80022,7 +80380,7 @@
             "type": "string"
           },
           "meta": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf289DeploymentMetaProperty"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf288DeploymentMetaProperty"
           },
           "name": {
             "type": "string"
@@ -80032,7 +80390,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf297Next": {
+      "UserEventPayloadOneOf296Next": {
         "required": [
           "autoAddReviewers",
           "enabled"
@@ -80040,14 +80398,14 @@
         "type": "object",
         "properties": {
           "autoAddReviewers": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf297NextAutoAddReviewers"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf296NextAutoAddReviewers"
           },
           "enabled": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf297NextEnabled"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf296NextEnabled"
           }
         }
       },
-      "UserEventPayloadOneOf297Previous": {
+      "UserEventPayloadOneOf296Previous": {
         "required": [
           "autoAddReviewers",
           "enabled"
@@ -80055,10 +80413,40 @@
         "type": "object",
         "properties": {
           "autoAddReviewers": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf297PreviousAutoAddReviewers"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf296PreviousAutoAddReviewers"
           },
           "enabled": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf297PreviousEnabled"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf296PreviousEnabled"
+          }
+        }
+      },
+      "UserEventPayloadOneOf310AccessPolicy": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "UserEventPayloadOneOf310ParentAccessPolicy": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
           }
         }
       },
@@ -80077,7 +80465,49 @@
           }
         }
       },
+      "UserEventPayloadOneOf311Changes": {
+        "type": "object",
+        "properties": {
+          "addedRestrictions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "descriptionChanged": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf311ChangesDescriptionChanged"
+          },
+          "removedRestrictions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "updatedRestrictions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "UserEventPayloadOneOf311ParentAccessPolicy": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "nullable": true
+      },
+      "UserEventPayloadOneOf311PreviousParentAccessPolicy": {
         "required": [
           "id",
           "name"
@@ -80107,72 +80537,32 @@
           }
         }
       },
-      "UserEventPayloadOneOf312Changes": {
-        "type": "object",
-        "properties": {
-          "addedRestrictions": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "descriptionChanged": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf312ChangesDescriptionChanged"
-          },
-          "removedRestrictions": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "updatedRestrictions": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
-      "UserEventPayloadOneOf312ParentAccessPolicy": {
-        "required": [
-          "id",
-          "name"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          }
-        },
-        "nullable": true
-      },
-      "UserEventPayloadOneOf312PreviousParentAccessPolicy": {
-        "required": [
-          "id",
-          "name"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          }
-        }
-      },
       "UserEventPayloadOneOf313AccessPolicy": {
         "required": [
-          "id",
-          "name"
+          "id"
         ],
         "type": "object",
         "properties": {
           "id": {
             "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "UserEventPayloadOneOf313Member": {
+        "required": [
+          "id",
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf313MemberKind"
           },
           "name": {
             "type": "string"
@@ -80191,40 +80581,51 @@
           "name": {
             "type": "string"
           }
-        }
-      },
-      "UserEventPayloadOneOf314Member": {
-        "required": [
-          "id",
-          "kind"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "kind": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf314MemberKind"
-          },
-          "name": {
-            "type": "string"
-          }
-        }
-      },
-      "UserEventPayloadOneOf315AccessPolicy": {
-        "required": [
-          "id"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          }
         },
         "description": "Access policy bound to the key at creation."
+      },
+      "UserEventPayloadOneOf314ApiKey": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "UserEventPayloadOneOf314Budget": {
+        "required": [
+          "limitAmount",
+          "refreshPeriod"
+        ],
+        "type": "object",
+        "properties": {
+          "alertThresholds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "expiresAt": {
+            "type": "number",
+            "description": "When the budget lapses to the scope\u0027s default, in ms since the epoch."
+          },
+          "limitAmount": {
+            "type": "number",
+            "description": "Spend cap, in dollars."
+          },
+          "refreshPeriod": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf314BudgetRefreshPeriod"
+          }
+        },
+        "description": "Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from \u0060@api/pubsub-types\u0060) because \u0060@api/pubsub-types\u0060 already depends on \u0060@api/events\u0060; importing it here would create a circular dependency. Must stay structurally aligned with \u0060APIKeyBudget\u0060 in \u0060@api/pubsub-types/event-payloads/api-keys\u0060.",
+        "nullable": true
       },
       "UserEventPayloadOneOf315ApiKey": {
         "required": [
@@ -80241,34 +80642,6 @@
           }
         }
       },
-      "UserEventPayloadOneOf315Budget": {
-        "required": [
-          "limitAmount",
-          "refreshPeriod"
-        ],
-        "type": "object",
-        "properties": {
-          "alertThresholds": {
-            "type": "array",
-            "items": {
-              "type": "number"
-            }
-          },
-          "expiresAt": {
-            "type": "number",
-            "description": "When the budget lapses to the scope\u0027s default, in ms since the epoch."
-          },
-          "limitAmount": {
-            "type": "number",
-            "description": "Spend cap, in dollars."
-          },
-          "refreshPeriod": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf315BudgetRefreshPeriod"
-          }
-        },
-        "description": "Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from \u0060@api/pubsub-types\u0060) because \u0060@api/pubsub-types\u0060 already depends on \u0060@api/events\u0060; importing it here would create a circular dependency. Must stay structurally aligned with \u0060APIKeyBudget\u0060 in \u0060@api/pubsub-types/event-payloads/api-keys\u0060.",
-        "nullable": true
-      },
       "UserEventPayloadOneOf316ApiKey": {
         "required": [
           "id",
@@ -80284,22 +80657,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf317ApiKey": {
-        "required": [
-          "id",
-          "name"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          }
-        }
-      },
-      "UserEventPayloadOneOf317Budget": {
+      "UserEventPayloadOneOf316Budget": {
         "required": [
           "limitAmount",
           "refreshPeriod"
@@ -80321,13 +80679,13 @@
             "description": "Spend cap, in dollars."
           },
           "refreshPeriod": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf317BudgetRefreshPeriod"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf316BudgetRefreshPeriod"
           }
         },
         "description": "Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from \u0060@api/pubsub-types\u0060) because \u0060@api/pubsub-types\u0060 already depends on \u0060@api/events\u0060; importing it here would create a circular dependency. Must stay structurally aligned with \u0060APIKeyBudget\u0060 in \u0060@api/pubsub-types/event-payloads/api-keys\u0060.",
         "nullable": true
       },
-      "UserEventPayloadOneOf317PreviousBudget": {
+      "UserEventPayloadOneOf316PreviousBudget": {
         "required": [
           "limitAmount",
           "refreshPeriod"
@@ -80349,13 +80707,13 @@
             "description": "Spend cap, in dollars."
           },
           "refreshPeriod": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf317PreviousBudgetRefreshPeriod"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf316PreviousBudgetRefreshPeriod"
           }
         },
         "description": "Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from \u0060@api/pubsub-types\u0060) because \u0060@api/pubsub-types\u0060 already depends on \u0060@api/events\u0060; importing it here would create a circular dependency. Must stay structurally aligned with \u0060APIKeyBudget\u0060 in \u0060@api/pubsub-types/event-payloads/api-keys\u0060.",
         "nullable": true
       },
-      "UserEventPayloadOneOf318Commitment": {
+      "UserEventPayloadOneOf317Commitment": {
         "required": [
           "deferredInvoiceTargetBalance",
           "maximumMonthlySpend"
@@ -80371,7 +80729,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf318Settings": {
+      "UserEventPayloadOneOf317Settings": {
         "required": [
           "maximumMonthlySpend",
           "minimumBalance",
@@ -80391,6 +80749,20 @@
           }
         }
       },
+      "UserEventPayloadOneOf318AutoRouter": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "memberCount": {
+            "type": "number"
+          }
+        }
+      },
       "UserEventPayloadOneOf319AutoRouter": {
         "required": [
           "id"
@@ -80405,21 +80777,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf320AutoRouter": {
-        "required": [
-          "id"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "memberCount": {
-            "type": "number"
-          }
-        }
-      },
-      "UserEventPayloadOneOf321Budget": {
+      "UserEventPayloadOneOf320Budget": {
         "required": [
           "limitAmount",
           "refreshPeriod"
@@ -80441,19 +80799,19 @@
             "description": "Spend cap, in dollars."
           },
           "refreshPeriod": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf321BudgetRefreshPeriod"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf320BudgetRefreshPeriod"
           },
           "appliesTo": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf321BudgetAppliesToItem"
+              "$ref": "#/components/schemas/UserEventPayloadOneOf320BudgetAppliesToItem"
             }
           }
         },
         "description": "\u0060api-key\u0060 defaults may cover only some key spend attributions.",
         "nullable": true
       },
-      "UserEventPayloadOneOf321PreviousBudget": {
+      "UserEventPayloadOneOf320PreviousBudget": {
         "required": [
           "limitAmount",
           "refreshPeriod"
@@ -80475,19 +80833,19 @@
             "description": "Spend cap, in dollars."
           },
           "refreshPeriod": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf321PreviousBudgetRefreshPeriod"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf320PreviousBudgetRefreshPeriod"
           },
           "appliesTo": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf321PreviousBudgetAppliesToItem"
+              "$ref": "#/components/schemas/UserEventPayloadOneOf320PreviousBudgetAppliesToItem"
             }
           }
         },
         "description": "\u0060api-key\u0060 defaults may cover only some key spend attributions.",
         "nullable": true
       },
-      "UserEventPayloadOneOf322Credential": {
+      "UserEventPayloadOneOf321Credential": {
         "required": [
           "id",
           "name",
@@ -80506,20 +80864,39 @@
           }
         }
       },
-      "UserEventPayloadOneOf323Changes": {
+      "UserEventPayloadOneOf322Changes": {
         "type": "object",
         "properties": {
           "active": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf323ChangesActive"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf322ChangesActive"
           },
           "keyReplaced": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf323ChangesKeyReplaced"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf322ChangesKeyReplaced"
           },
           "previousName": {
             "type": "string"
           },
           "zeroDataRetention": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf323ChangesZeroDataRetention"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf322ChangesZeroDataRetention"
+          }
+        }
+      },
+      "UserEventPayloadOneOf322Credential": {
+        "required": [
+          "id",
+          "name",
+          "providerSlug"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "providerSlug": {
+            "type": "string"
           }
         }
       },
@@ -80542,26 +80919,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf324Credential": {
-        "required": [
-          "id",
-          "name",
-          "providerSlug"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "providerSlug": {
-            "type": "string"
-          }
-        }
-      },
-      "UserEventPayloadOneOf327PiiRedaction": {
+      "UserEventPayloadOneOf326PiiRedaction": {
         "required": [
           "from",
           "to"
@@ -80569,14 +80927,14 @@
         "type": "object",
         "properties": {
           "from": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf327PiiRedactionFrom"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf326PiiRedactionFrom"
           },
           "to": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf327PiiRedactionTo"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf326PiiRedactionTo"
           }
         }
       },
-      "UserEventPayloadOneOf339PrivateModel": {
+      "UserEventPayloadOneOf338PrivateModel": {
         "required": [
           "providerSlug",
           "slug"
@@ -80591,7 +80949,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf340PrivateModel": {
+      "UserEventPayloadOneOf339PrivateModel": {
         "required": [
           "slug"
         ],
@@ -80602,7 +80960,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf341PrivateProvider": {
+      "UserEventPayloadOneOf340PrivateProvider": {
         "required": [
           "slug"
         ],
@@ -80610,6 +80968,23 @@
         "properties": {
           "slug": {
             "type": "string"
+          }
+        }
+      },
+      "UserEventPayloadOneOf341Router": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "memberCount": {
+            "type": "number"
           }
         }
       },
@@ -80630,20 +81005,24 @@
           }
         }
       },
-      "UserEventPayloadOneOf343Router": {
+      "UserEventPayloadOneOf343Rule": {
         "required": [
-          "id"
+          "id",
+          "type"
         ],
         "type": "object",
         "properties": {
-          "displayName": {
-            "type": "string"
-          },
           "id": {
             "type": "string"
           },
-          "memberCount": {
-            "type": "number"
+          "model": {
+            "type": "string"
+          },
+          "rewriteModel": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
           }
         }
       },
@@ -80668,28 +81047,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf345Rule": {
-        "required": [
-          "id",
-          "type"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "model": {
-            "type": "string"
-          },
-          "rewriteModel": {
-            "type": "string"
-          },
-          "type": {
-            "type": "string"
-          }
-        }
-      },
-      "UserEventPayloadOneOf346Budget": {
+      "UserEventPayloadOneOf345Budget": {
         "required": [
           "limitAmount",
           "refreshPeriod"
@@ -80711,13 +81069,13 @@
             "description": "Spend cap, in dollars."
           },
           "refreshPeriod": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf346BudgetRefreshPeriod"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf345BudgetRefreshPeriod"
           }
         },
         "description": "Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from \u0060@api/pubsub-types\u0060) because \u0060@api/pubsub-types\u0060 already depends on \u0060@api/events\u0060; importing it here would create a circular dependency. Must stay structurally aligned with \u0060APIKeyBudget\u0060 in \u0060@api/pubsub-types/event-payloads/api-keys\u0060.",
         "nullable": true
       },
-      "UserEventPayloadOneOf346PreviousBudget": {
+      "UserEventPayloadOneOf345PreviousBudget": {
         "required": [
           "limitAmount",
           "refreshPeriod"
@@ -80739,13 +81097,13 @@
             "description": "Spend cap, in dollars."
           },
           "refreshPeriod": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf346PreviousBudgetRefreshPeriod"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf345PreviousBudgetRefreshPeriod"
           }
         },
         "description": "Spend budget on an AI Gateway API key, scope, or budget default, as surfaced in activity messages. Defined locally (rather than imported from \u0060@api/pubsub-types\u0060) because \u0060@api/pubsub-types\u0060 already depends on \u0060@api/events\u0060; importing it here would create a circular dependency. Must stay structurally aligned with \u0060APIKeyBudget\u0060 in \u0060@api/pubsub-types/event-payloads/api-keys\u0060.",
         "nullable": true
       },
-      "UserEventPayloadOneOf347Retention": {
+      "UserEventPayloadOneOf346Retention": {
         "required": [
           "ceilingMode",
           "defaultMode"
@@ -80756,13 +81114,30 @@
             "type": "number"
           },
           "ceilingMode": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf347RetentionCeilingMode"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf346RetentionCeilingMode"
           },
           "defaultDays": {
             "type": "number"
           },
           "defaultMode": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf347RetentionDefaultMode"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf346RetentionDefaultMode"
+          }
+        }
+      },
+      "UserEventPayloadOneOf348VirtualModelConfig": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "modelSlug": {
+            "type": "string"
           }
         }
       },
@@ -80783,24 +81158,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf350VirtualModelConfig": {
-        "required": [
-          "id"
-        ],
-        "type": "object",
-        "properties": {
-          "displayName": {
-            "type": "string"
-          },
-          "id": {
-            "type": "string"
-          },
-          "modelSlug": {
-            "type": "string"
-          }
-        }
-      },
-      "UserEventPayloadOneOf354QueriesItem": {
+      "UserEventPayloadOneOf353QueriesItem": {
         "required": [
           "command"
         ],
@@ -80816,7 +81174,7 @@
         },
         "description": "Each statement\u0027s command tag and row count. Query text and results are never recorded."
       },
-      "UserEventPayloadOneOf355Next": {
+      "UserEventPayloadOneOf354Next": {
         "required": [
           "poolTier"
         ],
@@ -80828,7 +81186,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf355Previous": {
+      "UserEventPayloadOneOf354Previous": {
         "required": [
           "poolTier"
         ],
@@ -80837,6 +81195,28 @@
           "poolTier": {
             "type": "string",
             "nullable": true
+          }
+        }
+      },
+      "UserEventPayloadOneOf355Next": {
+        "required": [
+          "connections"
+        ],
+        "type": "object",
+        "properties": {
+          "connections": {
+            "type": "number"
+          }
+        }
+      },
+      "UserEventPayloadOneOf355Previous": {
+        "required": [
+          "connections"
+        ],
+        "type": "object",
+        "properties": {
+          "connections": {
+            "type": "number"
           }
         }
       },
@@ -94351,6 +94731,32 @@
           }
         ]
       },
+      "MintIntegrationResourceToken200Response": {
+        "required": [
+          "expiresAt",
+          "expiresIn",
+          "token",
+          "tokenType"
+        ],
+        "type": "object",
+        "properties": {
+          "expiresAt": {
+            "type": "number",
+            "description": "When the token expires, in milliseconds since the Unix epoch."
+          },
+          "expiresIn": {
+            "type": "number",
+            "description": "Seconds until the token expires."
+          },
+          "token": {
+            "type": "string",
+            "description": "The signed JWT to send to the resource\u0027s provider."
+          },
+          "tokenType": {
+            "$ref": "#/components/schemas/BearerTokenType"
+          }
+        }
+      },
       "GetBillingPlans200Response": {
         "required": [
           "plans"
@@ -105609,6 +106015,132 @@
         "properties": {
           "error": {
             "$ref": "#/components/schemas/RetryVercelCiInvocation500ResponseError"
+          }
+        }
+      },
+      "CancelVercelCiInvocation200Response": {
+        "required": [
+          "invocationId",
+          "attempt",
+          "cancellation"
+        ],
+        "type": "object",
+        "properties": {
+          "invocationId": {
+            "type": "string"
+          },
+          "attempt": {
+            "type": "number"
+          },
+          "cancellation": {
+            "$ref": "#/components/schemas/CancelVercelCiInvocation200ResponseCancellation"
+          }
+        }
+      },
+      "CancelVercelCiInvocation401Response": {
+        "required": [
+          "error"
+        ],
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/CancelVercelCiInvocation401ResponseError"
+          }
+        }
+      },
+      "CancelVercelCiInvocation403Response": {
+        "required": [
+          "error"
+        ],
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/CancelVercelCiInvocation403ResponseError"
+          }
+        }
+      },
+      "CancelVercelCiInvocation429Response": {
+        "required": [
+          "error"
+        ],
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/CancelVercelCiInvocation429ResponseError"
+          }
+        }
+      },
+      "CancelVercelCiInvocation500Response": {
+        "required": [
+          "error"
+        ],
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/CancelVercelCiInvocation500ResponseError"
+          }
+        }
+      },
+      "StopVercelCiInvocation200Response": {
+        "required": [
+          "invocationId",
+          "attempt",
+          "cancellation"
+        ],
+        "type": "object",
+        "properties": {
+          "invocationId": {
+            "type": "string"
+          },
+          "attempt": {
+            "type": "number"
+          },
+          "cancellation": {
+            "$ref": "#/components/schemas/StopVercelCiInvocation200ResponseCancellation"
+          }
+        }
+      },
+      "StopVercelCiInvocation401Response": {
+        "required": [
+          "error"
+        ],
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/StopVercelCiInvocation401ResponseError"
+          }
+        }
+      },
+      "StopVercelCiInvocation403Response": {
+        "required": [
+          "error"
+        ],
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/StopVercelCiInvocation403ResponseError"
+          }
+        }
+      },
+      "StopVercelCiInvocation429Response": {
+        "required": [
+          "error"
+        ],
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/StopVercelCiInvocation429ResponseError"
+          }
+        }
+      },
+      "StopVercelCiInvocation500Response": {
+        "required": [
+          "error"
+        ],
+        "type": "object",
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/StopVercelCiInvocation500ResponseError"
           }
         }
       },
@@ -121482,6 +122014,50 @@
           },
           {
             "$ref": "#/components/schemas/GetVercelCiInvocation200ResponseInvocationCancellationRaisedToStopRaisedByAnyOf2"
+          }
+        ],
+        "description": "The team user who asked, or \u0060{ \u0022staff\u0022: true }\u0060 when Vercel staff asked."
+      },
+      "CancelVercelCiInvocation200ResponseCancellationRequestedBy": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/CancelVercelCiInvocation200ResponseCancellationRequestedByAnyOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CancelVercelCiInvocation200ResponseCancellationRequestedByAnyOf2"
+          }
+        ],
+        "description": "The team user who asked, or \u0060{ \u0022staff\u0022: true }\u0060 when Vercel staff asked."
+      },
+      "CancelVercelCiInvocation200ResponseCancellationRaisedToStopRaisedBy": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/CancelVercelCiInvocation200ResponseCancellationRaisedToStopRaisedByAnyOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CancelVercelCiInvocation200ResponseCancellationRaisedToStopRaisedByAnyOf2"
+          }
+        ],
+        "description": "The team user who asked, or \u0060{ \u0022staff\u0022: true }\u0060 when Vercel staff asked."
+      },
+      "StopVercelCiInvocation200ResponseCancellationRequestedBy": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/StopVercelCiInvocation200ResponseCancellationRequestedByAnyOf1"
+          },
+          {
+            "$ref": "#/components/schemas/StopVercelCiInvocation200ResponseCancellationRequestedByAnyOf2"
+          }
+        ],
+        "description": "The team user who asked, or \u0060{ \u0022staff\u0022: true }\u0060 when Vercel staff asked."
+      },
+      "StopVercelCiInvocation200ResponseCancellationRaisedToStopRaisedBy": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/StopVercelCiInvocation200ResponseCancellationRaisedToStopRaisedByAnyOf1"
+          },
+          {
+            "$ref": "#/components/schemas/StopVercelCiInvocation200ResponseCancellationRaisedToStopRaisedByAnyOf2"
           }
         ],
         "description": "The team user who asked, or \u0060{ \u0022staff\u0022: true }\u0060 when Vercel staff asked."
@@ -141242,6 +141818,94 @@
         }
       },
       "GetVercelCiInvocation200ResponseInvocationCancellationRaisedToStopRaisedByAnyOf2": {
+        "required": [
+          "staff"
+        ],
+        "type": "object",
+        "properties": {
+          "staff": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CancelVercelCiInvocation200ResponseCancellationRequestedByAnyOf1": {
+        "required": [
+          "userId"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string"
+          }
+        }
+      },
+      "CancelVercelCiInvocation200ResponseCancellationRequestedByAnyOf2": {
+        "required": [
+          "staff"
+        ],
+        "type": "object",
+        "properties": {
+          "staff": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CancelVercelCiInvocation200ResponseCancellationRaisedToStopRaisedByAnyOf1": {
+        "required": [
+          "userId"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string"
+          }
+        }
+      },
+      "CancelVercelCiInvocation200ResponseCancellationRaisedToStopRaisedByAnyOf2": {
+        "required": [
+          "staff"
+        ],
+        "type": "object",
+        "properties": {
+          "staff": {
+            "type": "boolean"
+          }
+        }
+      },
+      "StopVercelCiInvocation200ResponseCancellationRequestedByAnyOf1": {
+        "required": [
+          "userId"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string"
+          }
+        }
+      },
+      "StopVercelCiInvocation200ResponseCancellationRequestedByAnyOf2": {
+        "required": [
+          "staff"
+        ],
+        "type": "object",
+        "properties": {
+          "staff": {
+            "type": "boolean"
+          }
+        }
+      },
+      "StopVercelCiInvocation200ResponseCancellationRaisedToStopRaisedByAnyOf1": {
+        "required": [
+          "userId"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string"
+          }
+        }
+      },
+      "StopVercelCiInvocation200ResponseCancellationRaisedToStopRaisedByAnyOf2": {
         "required": [
           "staff"
         ],
@@ -169671,7 +170335,7 @@
       },
       "ApiKeyMetadataProperty": {
         "type": "object",
-        "description": "Generic metadata attached to the API key.\n\nThe accepted shape depends on the key\u0027s \u0060purpose\u0060 and is validated when the key is created. For \u0060ai-gateway\u0060 keys this carries \u0060environment\u0060 and \u0060spendAttribution\u0060."
+        "description": "Generic metadata attached to the API key.\n\nThe accepted shape depends on the key\u0027s \u0060purpose\u0060 and is validated when the key is created. For \u0060ai-gateway\u0060 keys this carries \u0060environment\u0060 and \u0060spendAttribution\u0060, plus \u0060budgetGroupId\u0060 when the key is bound to a budget group: the ID of a budget group in the key\u0027s team. Once group budgets are on for the team, the key\u0027s spend counts toward that group\u0027s budget, in addition to its other budgets."
       },
       "NamedSandboxMountsProperty": {
         "type": "object",
@@ -169884,7 +170548,7 @@
           "type": "string"
         }
       },
-      "UserEventPayloadOneOf289DeploymentMetaProperty": {
+      "UserEventPayloadOneOf288DeploymentMetaProperty": {
         "type": "object",
         "additionalProperties": {
           "type": "string"
@@ -173201,7 +173865,7 @@
             "$ref": "#/components/schemas/Value24HWindow"
           }
         },
-        "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): \u0060failing\u0060 when more than 5 deliveries failed and they are at least 1% of all finished deliveries, \u0060healthy\u0060 otherwise, and \u0060unknown\u0060 when no delivery finished in the window."
+        "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): \u0060failing\u0060 when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, \u0060healthy\u0060 otherwise, and \u0060unknown\u0060 when no delivery finished in the window."
       },
       "GetDrain200ResponseFilterV2": {
         "required": [
@@ -175314,7 +175978,7 @@
       },
       "CreateApiKeysRequestMetadata": {
         "type": "object",
-        "description": "Optional generic metadata for the API key. The accepted shape depends on the key\u0027s \u0060purpose\u0060 and is validated on creation; for \u0060ai-gateway\u0060 keys this accepts \u0060environment\u0060."
+        "description": "Optional generic metadata for the API key. The accepted shape depends on the key\u0027s \u0060purpose\u0060 and is validated on creation; for \u0060ai-gateway\u0060 keys this accepts \u0060environment\u0060 and \u0060budgetGroupId\u0060. \u0060budgetGroupId\u0060 is the ID of a budget group in the key\u0027s team (\u0060grp_\u0060 followed by a 26-character ULID). Once group budgets are on for the team, the key\u0027s spend counts toward that group\u0027s budget, in addition to the key\u0027s other budgets. A change to a key\u0027s group can take a few minutes to apply. Setting it requires permission to manage AI Gateway budgets, the group must exist and not be archived, and it can\u0027t be set when \u0060exchange\u0060 is true."
       },
       "CreateApiKeys401ResponseError": {
         "required": [
@@ -204195,6 +204859,190 @@
           }
         }
       },
+      "CancelVercelCiInvocation200ResponseCancellation": {
+        "required": [
+          "mode",
+          "requestedAt",
+          "requestedBy"
+        ],
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "description": "\u0022cancel\u0022 starts no new work and lets work that is already running finish. \u0022stop\u0022 also interrupts the work that is running."
+          },
+          "requestedAt": {
+            "type": "number"
+          },
+          "requestedBy": {
+            "$ref": "#/components/schemas/CancelVercelCiInvocation200ResponseCancellationRequestedBy"
+          },
+          "raisedToStop": {
+            "$ref": "#/components/schemas/CancelVercelCiInvocation200ResponseCancellationRaisedToStop"
+          }
+        },
+        "description": "Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped."
+      },
+      "CancelVercelCiInvocation401ResponseError": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "CancelVercelCiInvocation403ResponseError": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "CancelVercelCiInvocation429ResponseError": {
+        "required": [
+          "code",
+          "name",
+          "message",
+          "limit"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          }
+        }
+      },
+      "CancelVercelCiInvocation500ResponseError": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "StopVercelCiInvocation200ResponseCancellation": {
+        "required": [
+          "mode",
+          "requestedAt",
+          "requestedBy"
+        ],
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "description": "\u0022cancel\u0022 starts no new work and lets work that is already running finish. \u0022stop\u0022 also interrupts the work that is running."
+          },
+          "requestedAt": {
+            "type": "number"
+          },
+          "requestedBy": {
+            "$ref": "#/components/schemas/StopVercelCiInvocation200ResponseCancellationRequestedBy"
+          },
+          "raisedToStop": {
+            "$ref": "#/components/schemas/StopVercelCiInvocation200ResponseCancellationRaisedToStop"
+          }
+        },
+        "description": "Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped."
+      },
+      "StopVercelCiInvocation401ResponseError": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "StopVercelCiInvocation403ResponseError": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "StopVercelCiInvocation429ResponseError": {
+        "required": [
+          "code",
+          "name",
+          "message",
+          "limit"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          }
+        }
+      },
+      "StopVercelCiInvocation500ResponseError": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
       "ListVercelCiJobDefinitions200ResponseJobDefinitionsItem": {
         "required": [
           "invocationId",
@@ -209444,7 +210292,7 @@
             "$ref": "#/components/schemas/Value24HWindow"
           }
         },
-        "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): \u0060failing\u0060 when more than 5 deliveries failed and they are at least 1% of all finished deliveries, \u0060healthy\u0060 otherwise, and \u0060unknown\u0060 when no delivery finished in the window."
+        "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): \u0060failing\u0060 when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, \u0060healthy\u0060 otherwise, and \u0060unknown\u0060 when no delivery finished in the window."
       },
       "CreateDrain200ResponseOneOf1FilterV2": {
         "required": [
@@ -209550,7 +210398,7 @@
             "$ref": "#/components/schemas/Value24HWindow"
           }
         },
-        "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): \u0060failing\u0060 when more than 5 deliveries failed and they are at least 1% of all finished deliveries, \u0060healthy\u0060 otherwise, and \u0060unknown\u0060 when no delivery finished in the window."
+        "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): \u0060failing\u0060 when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, \u0060healthy\u0060 otherwise, and \u0060unknown\u0060 when no delivery finished in the window."
       },
       "CreateDrain200ResponseOneOf2FilterV2": {
         "required": [
@@ -209656,7 +210504,7 @@
             "$ref": "#/components/schemas/Value24HWindow"
           }
         },
-        "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): \u0060failing\u0060 when more than 5 deliveries failed and they are at least 1% of all finished deliveries, \u0060healthy\u0060 otherwise, and \u0060unknown\u0060 when no delivery finished in the window."
+        "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): \u0060failing\u0060 when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, \u0060healthy\u0060 otherwise, and \u0060unknown\u0060 when no delivery finished in the window."
       },
       "UpdateDrain200ResponseOneOf1FilterV2": {
         "required": [
@@ -209762,7 +210610,7 @@
             "$ref": "#/components/schemas/Value24HWindow"
           }
         },
-        "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): \u0060failing\u0060 when more than 5 deliveries failed and they are at least 1% of all finished deliveries, \u0060healthy\u0060 otherwise, and \u0060unknown\u0060 when no delivery finished in the window."
+        "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): \u0060failing\u0060 when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, \u0060healthy\u0060 otherwise, and \u0060unknown\u0060 when no delivery finished in the window."
       },
       "UpdateDrain200ResponseOneOf2FilterV2": {
         "required": [
@@ -246263,6 +247111,38 @@
         },
         "description": "Who asked to end the invocation early, when, and how. Present from the moment of the request, so an invocation that has it and is still in progress is being canceled or stopped."
       },
+      "CancelVercelCiInvocation200ResponseCancellationRaisedToStop": {
+        "required": [
+          "raisedAt",
+          "raisedBy"
+        ],
+        "type": "object",
+        "properties": {
+          "raisedAt": {
+            "type": "number"
+          },
+          "raisedBy": {
+            "$ref": "#/components/schemas/CancelVercelCiInvocation200ResponseCancellationRaisedToStopRaisedBy"
+          }
+        },
+        "description": "Present when the invocation was canceled first and stopped later. \u0060requestedAt\u0060 and \u0060requestedBy\u0060 then describe the cancel."
+      },
+      "StopVercelCiInvocation200ResponseCancellationRaisedToStop": {
+        "required": [
+          "raisedAt",
+          "raisedBy"
+        ],
+        "type": "object",
+        "properties": {
+          "raisedAt": {
+            "type": "number"
+          },
+          "raisedBy": {
+            "$ref": "#/components/schemas/StopVercelCiInvocation200ResponseCancellationRaisedToStopRaisedBy"
+          }
+        },
+        "description": "Present when the invocation was canceled first and stopped later. \u0060requestedAt\u0060 and \u0060requestedBy\u0060 then describe the cancel."
+      },
       "ListVercelCiJobRuns200ResponseJobRunsItemStarted": {
         "required": [
           "startedAt"
@@ -255212,7 +256092,7 @@
             "$ref": "#/components/schemas/Value24HWindow"
           }
         },
-        "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): \u0060failing\u0060 when more than 5 deliveries failed and they are at least 1% of all finished deliveries, \u0060healthy\u0060 otherwise, and \u0060unknown\u0060 when no delivery finished in the window."
+        "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): \u0060failing\u0060 when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, \u0060healthy\u0060 otherwise, and \u0060unknown\u0060 when no delivery finished in the window."
       },
       "GetDrains200ResponseDrainsOneOf1ItemFilterV2": {
         "required": [
@@ -255318,7 +256198,7 @@
             "$ref": "#/components/schemas/Value24HWindow"
           }
         },
-        "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): \u0060failing\u0060 when more than 5 deliveries failed and they are at least 1% of all finished deliveries, \u0060healthy\u0060 otherwise, and \u0060unknown\u0060 when no delivery finished in the window."
+        "description": "Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): \u0060failing\u0060 when every finished delivery failed, or when more than 5 deliveries failed and they are at least 1% of all finished deliveries, \u0060healthy\u0060 otherwise, and \u0060unknown\u0060 when no delivery finished in the window."
       },
       "GetDrains200ResponseDrainsOneOf2ItemFilterV2": {
         "required": [
@@ -268622,6 +269502,9 @@
           "name": {
             "type": "string"
           },
+          "oidcResourceTokens": {
+            "$ref": "#/components/schemas/CreateIntegrationStoreDirect200ResponseStoreProductIntegrationOidcResourceTokens"
+          },
           "slug": {
             "type": "string"
           },
@@ -277971,6 +278854,17 @@
           }
         }
       },
+      "CreateIntegrationStoreDirect200ResponseStoreProductIntegrationOidcResourceTokens": {
+        "required": [
+          "beta"
+        ],
+        "type": "object",
+        "properties": {
+          "beta": {
+            "$ref": "#/components/schemas/CreateIntegrationStoreDirect200ResponseStoreProductIntegrationOidcResourceTokensBeta"
+          }
+        }
+      },
       "CreateIntegrationStoreDirect200ResponseStoreProtocolSettingsAuthenticationAppUrlsItem": {
         "required": [
           "target",
@@ -285444,10 +286338,10 @@
           "vercel-app-uninstalled",
           "vercel-ci-repository-github-runners-updated",
           "vercel-ci-repository-settings-updated",
-          "vercel-ci-resumed",
           "vercel-ci-run-approved",
           "vercel-ci-run-canceled",
           "vercel-ci-task-analysis-created",
+          "vercel-postgres-connection-limit-changed",
           "vercel-postgres-database-created",
           "vercel-postgres-database-deleted",
           "vercel-postgres-database-token-created",
@@ -289036,10 +289930,6 @@
               "name": "VercelCiRepositorySettingsUpdated"
             },
             {
-              "value": "vercel-ci-resumed",
-              "name": "VercelCiResumed"
-            },
-            {
               "value": "vercel-ci-run-approved",
               "name": "VercelCiRunApproved"
             },
@@ -289050,6 +289940,10 @@
             {
               "value": "vercel-ci-task-analysis-created",
               "name": "VercelCiTaskAnalysisCreated"
+            },
+            {
+              "value": "vercel-postgres-connection-limit-changed",
+              "name": "VercelPostgresConnectionLimitChanged"
             },
             {
               "value": "vercel-postgres-database-created",
@@ -290158,10 +291052,10 @@
           "vercel-app-uninstalled",
           "vercel-ci-repository-github-runners-updated",
           "vercel-ci-repository-settings-updated",
-          "vercel-ci-resumed",
           "vercel-ci-run-approved",
           "vercel-ci-run-canceled",
           "vercel-ci-task-analysis-created",
+          "vercel-postgres-connection-limit-changed",
           "vercel-postgres-database-created",
           "vercel-postgres-database-deleted",
           "vercel-postgres-database-token-created",
@@ -293750,10 +294644,6 @@
               "name": "VercelCiRepositorySettingsUpdated"
             },
             {
-              "value": "vercel-ci-resumed",
-              "name": "VercelCiResumed"
-            },
-            {
               "value": "vercel-ci-run-approved",
               "name": "VercelCiRunApproved"
             },
@@ -293764,6 +294654,10 @@
             {
               "value": "vercel-ci-task-analysis-created",
               "name": "VercelCiTaskAnalysisCreated"
+            },
+            {
+              "value": "vercel-postgres-connection-limit-changed",
+              "name": "VercelPostgresConnectionLimitChanged"
             },
             {
               "value": "vercel-postgres-database-created",
@@ -294736,10 +295630,10 @@
           "vercel-app-uninstalled",
           "vercel-ci-repository-github-runners-updated",
           "vercel-ci-repository-settings-updated",
-          "vercel-ci-resumed",
           "vercel-ci-run-approved",
           "vercel-ci-run-canceled",
           "vercel-ci-task-analysis-created",
+          "vercel-postgres-connection-limit-changed",
           "vercel-postgres-database-created",
           "vercel-postgres-database-deleted",
           "vercel-postgres-database-token-created",
@@ -298327,10 +299221,6 @@
               "name": "VercelCiRepositorySettingsUpdated"
             },
             {
-              "value": "vercel-ci-resumed",
-              "name": "VercelCiResumed"
-            },
-            {
               "value": "vercel-ci-run-approved",
               "name": "VercelCiRunApproved"
             },
@@ -298341,6 +299231,10 @@
             {
               "value": "vercel-ci-task-analysis-created",
               "name": "VercelCiTaskAnalysisCreated"
+            },
+            {
+              "value": "vercel-postgres-connection-limit-changed",
+              "name": "VercelPostgresConnectionLimitChanged"
             },
             {
               "value": "vercel-postgres-database-created",
@@ -303648,14 +304542,14 @@
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf285Cadence": {
+      "UserEventPayloadOneOf284Cadence": {
         "enum": [
           "monthly",
           "weekly"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf285Cadence",
+          "name": "UserEventPayloadOneOf284Cadence",
           "modelAsString": false,
           "values": [
             {
@@ -303669,14 +304563,14 @@
           ]
         }
       },
-      "UserEventPayloadOneOf285Scope": {
+      "UserEventPayloadOneOf284Scope": {
         "enum": [
           "all",
           "selected"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf285Scope",
+          "name": "UserEventPayloadOneOf284Scope",
           "modelAsString": false,
           "values": [
             {
@@ -303690,14 +304584,14 @@
           ]
         }
       },
-      "UserEventPayloadOneOf286Scope": {
+      "UserEventPayloadOneOf285Scope": {
         "enum": [
           "organization",
           "team"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf286Scope",
+          "name": "UserEventPayloadOneOf285Scope",
           "modelAsString": false,
           "values": [
             {
@@ -303711,7 +304605,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf290FailureStage": {
+      "UserEventPayloadOneOf289FailureStage": {
         "enum": [
           "authorization",
           "push",
@@ -303722,7 +304616,7 @@
         "type": "string",
         "description": "Mirrors \u0060PushFailureStage\u0060 in \u0060api-git-providers\u0060.",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf290FailureStage",
+          "name": "UserEventPayloadOneOf289FailureStage",
           "modelAsString": false,
           "values": [
             {
@@ -303748,14 +304642,14 @@
           ]
         }
       },
-      "UserEventPayloadOneOf290Outcome": {
+      "UserEventPayloadOneOf289Outcome": {
         "enum": [
           "failure",
           "success"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf290Outcome",
+          "name": "UserEventPayloadOneOf289Outcome",
           "modelAsString": false,
           "values": [
             {
@@ -303769,7 +304663,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf290Provider": {
+      "UserEventPayloadOneOf289Provider": {
         "enum": [
           "bitbucket",
           "cursor-origin",
@@ -303778,7 +304672,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf290Provider",
+          "name": "UserEventPayloadOneOf289Provider",
           "modelAsString": false,
           "values": [
             {
@@ -303800,35 +304694,35 @@
           ]
         }
       },
-      "UserEventPayloadOneOf290UsedAppToken": {
+      "UserEventPayloadOneOf289UsedAppToken": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf291Claimed": {
+      "UserEventPayloadOneOf290Claimed": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf292Enabled": {
+      "UserEventPayloadOneOf291Enabled": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf294Mode": {
+      "UserEventPayloadOneOf293Mode": {
         "enum": [
           "cancel",
           "stop"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf294Mode",
+          "name": "UserEventPayloadOneOf293Mode",
           "modelAsString": false,
           "values": [
             {
@@ -303842,7 +304736,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf296IsAuthor": {
+      "UserEventPayloadOneOf295IsAuthor": {
         "enum": [
           false,
           true
@@ -303850,14 +304744,14 @@
         "type": "boolean",
         "description": "The actor opted in on their own pull request instead of approving it."
       },
-      "UserEventPayloadOneOf307Visibility": {
+      "UserEventPayloadOneOf306Visibility": {
         "enum": [
           "private",
           "team"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf307Visibility",
+          "name": "UserEventPayloadOneOf306Visibility",
           "modelAsString": false,
           "values": [
             {
@@ -303871,7 +304765,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf315BypassAll": {
+      "UserEventPayloadOneOf314BypassAll": {
         "enum": [
           false,
           true
@@ -303879,7 +304773,7 @@
         "type": "boolean",
         "description": "True when the key was created to bypass all of the team\u0027s restrictions (the ZDR-only model restriction and the provider/model allowlist)."
       },
-      "UserEventPayloadOneOf315ZdrExemption": {
+      "UserEventPayloadOneOf314ZdrExemption": {
         "enum": [
           false,
           true
@@ -303887,7 +304781,7 @@
         "type": "boolean",
         "description": "True when the key was created with a ZDR exemption."
       },
-      "UserEventPayloadOneOf317Change": {
+      "UserEventPayloadOneOf316Change": {
         "enum": [
           "disable",
           "enable",
@@ -303896,7 +304790,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf317Change",
+          "name": "UserEventPayloadOneOf316Change",
           "modelAsString": false,
           "values": [
             {
@@ -303918,7 +304812,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf318Change": {
+      "UserEventPayloadOneOf317Change": {
         "enum": [
           "disable",
           "disable-commitment",
@@ -303929,7 +304823,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf318Change",
+          "name": "UserEventPayloadOneOf317Change",
           "modelAsString": false,
           "values": [
             {
@@ -303959,7 +304853,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf320ChangedFieldsItem": {
+      "UserEventPayloadOneOf319ChangedFieldsItem": {
         "enum": [
           "decisionModel",
           "models",
@@ -303968,7 +304862,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf320ChangedFieldsItem",
+          "name": "UserEventPayloadOneOf319ChangedFieldsItem",
           "modelAsString": false,
           "values": [
             {
@@ -303990,7 +304884,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf321Change": {
+      "UserEventPayloadOneOf320Change": {
         "enum": [
           "disable",
           "enable",
@@ -303999,7 +304893,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf321Change",
+          "name": "UserEventPayloadOneOf320Change",
           "modelAsString": false,
           "values": [
             {
@@ -304021,7 +304915,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf321ScopeType": {
+      "UserEventPayloadOneOf320ScopeType": {
         "enum": [
           "api-key",
           "app",
@@ -304031,7 +304925,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf321ScopeType",
+          "name": "UserEventPayloadOneOf320ScopeType",
           "modelAsString": false,
           "values": [
             {
@@ -304057,28 +304951,28 @@
           ]
         }
       },
-      "UserEventPayloadOneOf325Enabled": {
+      "UserEventPayloadOneOf324Enabled": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf329Enabled": {
+      "UserEventPayloadOneOf328Enabled": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf329Mode": {
+      "UserEventPayloadOneOf328Mode": {
         "enum": [
           "enforce",
           "shadow"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf329Mode",
+          "name": "UserEventPayloadOneOf328Mode",
           "modelAsString": false,
           "values": [
             {
@@ -304108,14 +305002,14 @@
           ]
         }
       },
-      "UserEventPayloadOneOf330Kind": {
+      "UserEventPayloadOneOf329Kind": {
         "enum": [
           "custom",
           "vercel"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf330Kind",
+          "name": "UserEventPayloadOneOf329Kind",
           "modelAsString": false,
           "values": [
             {
@@ -304129,7 +305023,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf330PreviousKind": {
+      "UserEventPayloadOneOf329PreviousKind": {
         "description": "\u0060null\u0060 when there was no config before: a set-up, not a switch.",
         "anyOf": [
           {
@@ -304140,7 +305034,7 @@
             "type": "string",
             "description": "\u0060null\u0060 when there was no config before: a set-up, not a switch.",
             "x-ms-enum": {
-              "name": "UserEventPayloadOneOf330PreviousKind",
+              "name": "UserEventPayloadOneOf329PreviousKind",
               "modelAsString": false,
               "values": [
                 {
@@ -304159,14 +305053,14 @@
           }
         ]
       },
-      "UserEventPayloadOneOf333FailureMode": {
+      "UserEventPayloadOneOf332FailureMode": {
         "enum": [
           "closed",
           "open"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf333FailureMode",
+          "name": "UserEventPayloadOneOf332FailureMode",
           "modelAsString": false,
           "values": [
             {
@@ -304180,14 +305074,14 @@
           ]
         }
       },
-      "UserEventPayloadOneOf333Mode": {
+      "UserEventPayloadOneOf332Mode": {
         "enum": [
           "enforce",
           "shadow"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf333Mode",
+          "name": "UserEventPayloadOneOf332Mode",
           "modelAsString": false,
           "values": [
             {
@@ -304201,7 +305095,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf343ChangedFieldsItem": {
+      "UserEventPayloadOneOf342ChangedFieldsItem": {
         "enum": [
           "allowFallbackFromFast",
           "baseUrl",
@@ -304231,7 +305125,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf343ChangedFieldsItem",
+          "name": "UserEventPayloadOneOf342ChangedFieldsItem",
           "modelAsString": false,
           "values": [
             {
@@ -304337,7 +305231,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf345ChangedFieldsItem": {
+      "UserEventPayloadOneOf344ChangedFieldsItem": {
         "enum": [
           "description",
           "enabled",
@@ -304346,7 +305240,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf345ChangedFieldsItem",
+          "name": "UserEventPayloadOneOf344ChangedFieldsItem",
           "modelAsString": false,
           "values": [
             {
@@ -304368,14 +305262,14 @@
           ]
         }
       },
-      "UserEventPayloadOneOf345Enabled": {
+      "UserEventPayloadOneOf344Enabled": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf346Change": {
+      "UserEventPayloadOneOf345Change": {
         "enum": [
           "disable",
           "enable",
@@ -304384,7 +305278,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf346Change",
+          "name": "UserEventPayloadOneOf345Change",
           "modelAsString": false,
           "values": [
             {
@@ -304406,7 +305300,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf346ScopeType": {
+      "UserEventPayloadOneOf345ScopeType": {
         "enum": [
           "app",
           "project",
@@ -304415,7 +305309,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf346ScopeType",
+          "name": "UserEventPayloadOneOf345ScopeType",
           "modelAsString": false,
           "values": [
             {
@@ -304437,7 +305331,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf350ChangedFieldsItem": {
+      "UserEventPayloadOneOf349ChangedFieldsItem": {
         "enum": [
           "allowFallbackFromFast",
           "baseUrl",
@@ -304467,7 +305361,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf350ChangedFieldsItem",
+          "name": "UserEventPayloadOneOf349ChangedFieldsItem",
           "modelAsString": false,
           "values": [
             {
@@ -304573,7 +305467,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf354QueryType": {
+      "UserEventPayloadOneOf353QueryType": {
         "enum": [
           "data-edit",
           "data-view",
@@ -304582,7 +305476,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf354QueryType",
+          "name": "UserEventPayloadOneOf353QueryType",
           "modelAsString": false,
           "values": [
             {
@@ -304604,14 +305498,14 @@
           ]
         }
       },
-      "UserEventPayloadOneOf354Readonly": {
+      "UserEventPayloadOneOf353Readonly": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf354RolledBack": {
+      "UserEventPayloadOneOf353RolledBack": {
         "enum": [
           false,
           true
@@ -315369,56 +316263,56 @@
           ]
         }
       },
-      "UserEventPayloadOneOf286NextEnabled": {
+      "UserEventPayloadOneOf285NextEnabled": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf286PreviousEnabled": {
+      "UserEventPayloadOneOf285PreviousEnabled": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf297NextAutoAddReviewers": {
+      "UserEventPayloadOneOf296NextAutoAddReviewers": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf297NextEnabled": {
+      "UserEventPayloadOneOf296NextEnabled": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf297PreviousAutoAddReviewers": {
+      "UserEventPayloadOneOf296PreviousAutoAddReviewers": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf297PreviousEnabled": {
+      "UserEventPayloadOneOf296PreviousEnabled": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf312ChangesDescriptionChanged": {
+      "UserEventPayloadOneOf311ChangesDescriptionChanged": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf314MemberKind": {
+      "UserEventPayloadOneOf313MemberKind": {
         "enum": [
           "api-key",
           "iam-access-group",
@@ -315428,7 +316322,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf314MemberKind",
+          "name": "UserEventPayloadOneOf313MemberKind",
           "modelAsString": false,
           "values": [
             {
@@ -315454,7 +316348,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf315BudgetRefreshPeriod": {
+      "UserEventPayloadOneOf314BudgetRefreshPeriod": {
         "enum": [
           "daily",
           "monthly",
@@ -315463,7 +316357,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf315BudgetRefreshPeriod",
+          "name": "UserEventPayloadOneOf314BudgetRefreshPeriod",
           "modelAsString": false,
           "values": [
             {
@@ -315485,7 +316379,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf317BudgetRefreshPeriod": {
+      "UserEventPayloadOneOf316BudgetRefreshPeriod": {
         "enum": [
           "daily",
           "monthly",
@@ -315494,7 +316388,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf317BudgetRefreshPeriod",
+          "name": "UserEventPayloadOneOf316BudgetRefreshPeriod",
           "modelAsString": false,
           "values": [
             {
@@ -315516,7 +316410,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf317PreviousBudgetRefreshPeriod": {
+      "UserEventPayloadOneOf316PreviousBudgetRefreshPeriod": {
         "enum": [
           "daily",
           "monthly",
@@ -315525,7 +316419,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf317PreviousBudgetRefreshPeriod",
+          "name": "UserEventPayloadOneOf316PreviousBudgetRefreshPeriod",
           "modelAsString": false,
           "values": [
             {
@@ -315547,7 +316441,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf321BudgetRefreshPeriod": {
+      "UserEventPayloadOneOf320BudgetRefreshPeriod": {
         "enum": [
           "daily",
           "monthly",
@@ -315556,7 +316450,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf321BudgetRefreshPeriod",
+          "name": "UserEventPayloadOneOf320BudgetRefreshPeriod",
           "modelAsString": false,
           "values": [
             {
@@ -315578,14 +316472,14 @@
           ]
         }
       },
-      "UserEventPayloadOneOf321BudgetAppliesToItem": {
+      "UserEventPayloadOneOf320BudgetAppliesToItem": {
         "enum": [
           "team",
           "user"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf321BudgetAppliesToItem",
+          "name": "UserEventPayloadOneOf320BudgetAppliesToItem",
           "modelAsString": false,
           "values": [
             {
@@ -315599,7 +316493,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf321PreviousBudgetRefreshPeriod": {
+      "UserEventPayloadOneOf320PreviousBudgetRefreshPeriod": {
         "enum": [
           "daily",
           "monthly",
@@ -315608,7 +316502,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf321PreviousBudgetRefreshPeriod",
+          "name": "UserEventPayloadOneOf320PreviousBudgetRefreshPeriod",
           "modelAsString": false,
           "values": [
             {
@@ -315630,14 +316524,14 @@
           ]
         }
       },
-      "UserEventPayloadOneOf321PreviousBudgetAppliesToItem": {
+      "UserEventPayloadOneOf320PreviousBudgetAppliesToItem": {
         "enum": [
           "team",
           "user"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf321PreviousBudgetAppliesToItem",
+          "name": "UserEventPayloadOneOf320PreviousBudgetAppliesToItem",
           "modelAsString": false,
           "values": [
             {
@@ -315651,42 +316545,42 @@
           ]
         }
       },
-      "UserEventPayloadOneOf323ChangesActive": {
+      "UserEventPayloadOneOf322ChangesActive": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf323ChangesKeyReplaced": {
+      "UserEventPayloadOneOf322ChangesKeyReplaced": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf323ChangesZeroDataRetention": {
+      "UserEventPayloadOneOf322ChangesZeroDataRetention": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf327PiiRedactionFrom": {
+      "UserEventPayloadOneOf326PiiRedactionFrom": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf327PiiRedactionTo": {
+      "UserEventPayloadOneOf326PiiRedactionTo": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf346BudgetRefreshPeriod": {
+      "UserEventPayloadOneOf345BudgetRefreshPeriod": {
         "enum": [
           "daily",
           "monthly",
@@ -315695,7 +316589,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf346BudgetRefreshPeriod",
+          "name": "UserEventPayloadOneOf345BudgetRefreshPeriod",
           "modelAsString": false,
           "values": [
             {
@@ -315717,7 +316611,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf346PreviousBudgetRefreshPeriod": {
+      "UserEventPayloadOneOf345PreviousBudgetRefreshPeriod": {
         "enum": [
           "daily",
           "monthly",
@@ -315726,7 +316620,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf346PreviousBudgetRefreshPeriod",
+          "name": "UserEventPayloadOneOf345PreviousBudgetRefreshPeriod",
           "modelAsString": false,
           "values": [
             {
@@ -315748,14 +316642,14 @@
           ]
         }
       },
-      "UserEventPayloadOneOf347RetentionCeilingMode": {
+      "UserEventPayloadOneOf346RetentionCeilingMode": {
         "enum": [
           "days",
           "until-requested"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf347RetentionCeilingMode",
+          "name": "UserEventPayloadOneOf346RetentionCeilingMode",
           "modelAsString": false,
           "values": [
             {
@@ -315769,14 +316663,14 @@
           ]
         }
       },
-      "UserEventPayloadOneOf347RetentionDefaultMode": {
+      "UserEventPayloadOneOf346RetentionDefaultMode": {
         "enum": [
           "days",
           "until-requested"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf347RetentionDefaultMode",
+          "name": "UserEventPayloadOneOf346RetentionDefaultMode",
           "modelAsString": false,
           "values": [
             {
@@ -324718,6 +325612,22 @@
             {
               "value": "server",
               "name": "Server"
+            }
+          ]
+        }
+      },
+      "BearerTokenType": {
+        "enum": [
+          "bearer"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "BearerTokenType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "bearer",
+              "name": "Bearer"
             }
           ]
         }
@@ -345991,7 +346901,7 @@
           "x86_64"
         ],
         "type": "string",
-        "description": "Only \u0060arm64\u0060 is recorded, from the project\u0027s \u0060resourceConfig.buildMachine.architecture\u0060. Absent means x86_64.",
+        "description": "Recorded on every deployment created since December 2026, from the project\u0027s \u0060resourceConfig.buildMachine.architecture\u0060. Absent on older deployments, which means x86_64.",
         "x-ms-enum": {
           "name": "CancelDeployment200ResponseResourceConfigBuildMachineOneOf1Architecture",
           "modelAsString": false,
@@ -346136,7 +347046,7 @@
           "x86_64"
         ],
         "type": "string",
-        "description": "Only \u0060arm64\u0060 is recorded, from the project\u0027s \u0060resourceConfig.buildMachine.architecture\u0060. Absent means x86_64.",
+        "description": "Recorded on every deployment created since December 2026, from the project\u0027s \u0060resourceConfig.buildMachine.architecture\u0060. Absent on older deployments, which means x86_64.",
         "x-ms-enum": {
           "name": "CancelDeployment200ResponseResourceConfigBuildMachineOneOf2Architecture",
           "modelAsString": false,
@@ -355191,7 +356101,7 @@
           "x86_64"
         ],
         "type": "string",
-        "description": "Only \u0060arm64\u0060 is recorded, from the project\u0027s \u0060resourceConfig.buildMachine.architecture\u0060. Absent means x86_64.",
+        "description": "Recorded on every deployment created since December 2026, from the project\u0027s \u0060resourceConfig.buildMachine.architecture\u0060. Absent on older deployments, which means x86_64.",
         "x-ms-enum": {
           "name": "GetDeployment200ResponseOneOf2ResourceConfigBuildMachineOneOf1Architecture",
           "modelAsString": false,
@@ -355319,7 +356229,7 @@
           "x86_64"
         ],
         "type": "string",
-        "description": "Only \u0060arm64\u0060 is recorded, from the project\u0027s \u0060resourceConfig.buildMachine.architecture\u0060. Absent means x86_64.",
+        "description": "Recorded on every deployment created since December 2026, from the project\u0027s \u0060resourceConfig.buildMachine.architecture\u0060. Absent on older deployments, which means x86_64.",
         "x-ms-enum": {
           "name": "GetDeployment200ResponseOneOf2ResourceConfigBuildMachineOneOf2Architecture",
           "modelAsString": false,
@@ -355913,7 +356823,7 @@
           "x86_64"
         ],
         "type": "string",
-        "description": "Only \u0060arm64\u0060 is recorded, from the project\u0027s \u0060resourceConfig.buildMachine.architecture\u0060. Absent means x86_64.",
+        "description": "Recorded on every deployment created since December 2026, from the project\u0027s \u0060resourceConfig.buildMachine.architecture\u0060. Absent on older deployments, which means x86_64.",
         "x-ms-enum": {
           "name": "CreateDeployment200ResponseOneOf2ResourceConfigBuildMachineOneOf1Architecture",
           "modelAsString": false,
@@ -356041,7 +356951,7 @@
           "x86_64"
         ],
         "type": "string",
-        "description": "Only \u0060arm64\u0060 is recorded, from the project\u0027s \u0060resourceConfig.buildMachine.architecture\u0060. Absent means x86_64.",
+        "description": "Recorded on every deployment created since December 2026, from the project\u0027s \u0060resourceConfig.buildMachine.architecture\u0060. Absent on older deployments, which means x86_64.",
         "x-ms-enum": {
           "name": "CreateDeployment200ResponseOneOf2ResourceConfigBuildMachineOneOf2Architecture",
           "modelAsString": false,
@@ -457831,6 +458741,12 @@
         ],
         "type": "boolean"
       },
+      "CreateIntegrationStoreDirect200ResponseStoreProductIntegrationOidcResourceTokensBeta": {
+        "enum": [
+          true
+        ],
+        "type": "boolean"
+      },
       "CreateIntegrationStoreDirect200ResponseStoreProtocolSettingsAuthenticationAppUrlsItemTarget": {
         "enum": [
           "development",
@@ -506445,7 +507361,7 @@
     },
     "ApiKeyMetadata": {
       "type": "object",
-      "description": "Generic metadata attached to the API key.\n\nThe accepted shape depends on the key\u0027s \u0060purpose\u0060 and is validated when the key is created. For \u0060ai-gateway\u0060 keys this carries \u0060environment\u0060 and \u0060spendAttribution\u0060."
+      "description": "Generic metadata attached to the API key.\n\nThe accepted shape depends on the key\u0027s \u0060purpose\u0060 and is validated when the key is created. For \u0060ai-gateway\u0060 keys this carries \u0060environment\u0060 and \u0060spendAttribution\u0060, plus \u0060budgetGroupId\u0060 when the key is bound to a budget group: the ID of a budget group in the key\u0027s team. Once group budgets are on for the team, the key\u0027s spend counts toward that group\u0027s budget, in addition to its other budgets."
     },
     "NamedSandboxMounts": {
       "type": "object",
@@ -508075,7 +508991,7 @@
         "type": "string"
       }
     },
-    "UserEventPayloadOneOf289DeploymentMeta": {
+    "UserEventPayloadOneOf288DeploymentMeta": {
       "type": "object",
       "additionalProperties": {
         "type": "string"

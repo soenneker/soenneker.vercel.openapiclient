@@ -35,7 +35,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Only `arm64` is recorded, from the project&apos;s `resourceConfig.buildMachine.architecture`. Absent means x86_64.</summary>
+        /// <summary>Recorded on every deployment created since December 2026, from the project&apos;s `resourceConfig.buildMachine.architecture`. Absent on older deployments, which means x86_64.</summary>
         public global::Soenneker.Vercel.OpenApiClient.Models.GetDeployment200ResponseOneOf2ResourceConfigBuildMachineOneOf2Architecture? Architecture { get => _explicitNullValueArchitecture; set { _explicitNullValueArchitecture = value; AdditionalData?.Remove("architecture"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("architecture"); else _explicitNullProperties?.Remove("architecture"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.GetDeployment200ResponseOneOf2ResourceConfigBuildMachineOneOf2Architecture? _explicitNullValueArchitecture = default!;
         /// <summary>Build cores. Deployment creation sets the requested value; dispatch replaces it with the cores assigned by routing.</summary>

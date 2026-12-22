@@ -8,6 +8,7 @@ using Soenneker.Vercel.OpenApiClient.V1.Integrations.GitNamespaces;
 using Soenneker.Vercel.OpenApiClient.V1.Integrations.Installations;
 using Soenneker.Vercel.OpenApiClient.V1.Integrations.Integration;
 using Soenneker.Vercel.OpenApiClient.V1.Integrations.LogDrains;
+using Soenneker.Vercel.OpenApiClient.V1.Integrations.Resources;
 using Soenneker.Vercel.OpenApiClient.V1.Integrations.SearchRepo;
 using Soenneker.Vercel.OpenApiClient.V1.Integrations.Sso;
 using System.Collections.Generic;
@@ -51,6 +52,11 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Integrations
         public global::Soenneker.Vercel.OpenApiClient.V1.Integrations.LogDrains.LogDrainsRequestBuilder LogDrains
         {
             get => new global::Soenneker.Vercel.OpenApiClient.V1.Integrations.LogDrains.LogDrainsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The resources property</summary>
+        public global::Soenneker.Vercel.OpenApiClient.V1.Integrations.Resources.ResourcesRequestBuilder Resources
+        {
+            get => new global::Soenneker.Vercel.OpenApiClient.V1.Integrations.Resources.ResourcesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The searchRepo property</summary>
         public global::Soenneker.Vercel.OpenApiClient.V1.Integrations.SearchRepo.SearchRepoRequestBuilder SearchRepo

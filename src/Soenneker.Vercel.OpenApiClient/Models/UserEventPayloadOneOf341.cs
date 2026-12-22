@@ -18,21 +18,21 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("privateProvider") is null) { _explicitNullValuePrivateProvider = default!; _explicitNullProperties?.Remove("privateProvider"); }
-            else if (parseNode.GetChildNode("privateProvider") is { } nullNodePrivateProvider && nullNodePrivateProvider.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PrivateProvider = null;
+            if (parseNode.GetChildNode("router") is null) { _explicitNullValueRouter = default!; _explicitNullProperties?.Remove("router"); }
+            else if (parseNode.GetChildNode("router") is { } nullNodeRouter && nullNodeRouter.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Router = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The privateProvider property</summary>
+        /// <summary>The router property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf341PrivateProvider? PrivateProvider { get => _explicitNullValuePrivateProvider; set { _explicitNullValuePrivateProvider = value; AdditionalData?.Remove("privateProvider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("privateProvider"); else _explicitNullProperties?.Remove("privateProvider"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf341PrivateProvider? _explicitNullValuePrivateProvider = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf341Router? Router { get => _explicitNullValueRouter; set { _explicitNullValueRouter = value; AdditionalData?.Remove("router"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("router"); else _explicitNullProperties?.Remove("router"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf341Router? _explicitNullValueRouter = default!;
 #nullable restore
 #else
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf341PrivateProvider PrivateProvider { get => _explicitNullValuePrivateProvider; set { _explicitNullValuePrivateProvider = value; AdditionalData?.Remove("privateProvider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("privateProvider"); else _explicitNullProperties?.Remove("privateProvider"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf341PrivateProvider _explicitNullValuePrivateProvider = default!;
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf341Router Router { get => _explicitNullValueRouter; set { _explicitNullValueRouter = value; AdditionalData?.Remove("router"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("router"); else _explicitNullProperties?.Remove("router"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf341Router _explicitNullValueRouter = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf341"/> and sets the default values.
@@ -59,7 +59,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "privateProvider", n => { PrivateProvider = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf341PrivateProvider>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf341PrivateProvider.CreateFromDiscriminatorValue); } },
+                { "router", n => { Router = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf341Router>(global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf341Router.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -69,7 +69,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf341PrivateProvider>("privateProvider", PrivateProvider);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf341Router>("router", Router);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

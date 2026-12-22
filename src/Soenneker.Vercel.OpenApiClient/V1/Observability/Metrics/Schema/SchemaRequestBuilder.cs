@@ -34,7 +34,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Observability.Metrics.Schema
         {
         }
         /// <summary>
-        /// Returns the system metrics available to a team and the custom metrics recently observed for its projects.Each metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately.Results are paginated and searchable by metric ID. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.
+        /// Returns the system metrics available to a team and the custom metrics recently observed for its projects.Each metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately.Results are paginated and searchable by metric ID or system metric description. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Vercel.OpenApiClient.Models.ListObservabilityMetrics200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -77,7 +77,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Observability.Metrics.Schema
             return await RequestAdapter.SendAsync<global::Soenneker.Vercel.OpenApiClient.Models.ListObservabilityMetrics200Response>(requestInfo, global::Soenneker.Vercel.OpenApiClient.Models.ListObservabilityMetrics200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the system metrics available to a team and the custom metrics recently observed for its projects.Each metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately.Results are paginated and searchable by metric ID. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.
+        /// Returns the system metrics available to a team and the custom metrics recently observed for its projects.Each metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately.Results are paginated and searchable by metric ID or system metric description. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -105,7 +105,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Observability.Metrics.Schema
             return new global::Soenneker.Vercel.OpenApiClient.V1.Observability.Metrics.Schema.SchemaRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns the system metrics available to a team and the custom metrics recently observed for its projects.Each metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately.Results are paginated and searchable by metric ID. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.
+        /// Returns the system metrics available to a team and the custom metrics recently observed for its projects.Each metric includes its identifier, description, unit, supported aggregations and dimensions for use with `POST /v1/observability/metrics`. Query access is checked separately.Results are paginated and searchable by metric ID or system metric description. Project and activity filters apply only to custom metrics. A custom metric can have historical data but no activity in the default 24-hour window. An earlier `activeSince` includes older activity.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SchemaRequestBuilderGetQueryParameters 
@@ -139,7 +139,7 @@ namespace Soenneker.Vercel.OpenApiClient.V1.Observability.Metrics.Schema
             [QueryParameter("projectId")]
             public string[] ProjectId { get; set; }
 #endif
-            /// <summary>Case-insensitive substring of the metric ID, not its description.</summary>
+            /// <summary>Case-insensitive substring matching metric IDs, plus descriptions for system metrics (custom metrics match by ID only).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("search")]

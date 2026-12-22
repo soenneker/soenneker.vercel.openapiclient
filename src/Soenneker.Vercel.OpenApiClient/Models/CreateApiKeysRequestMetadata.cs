@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Vercel.OpenApiClient.Models
 {
     /// <summary>
-    /// Optional generic metadata for the API key. The accepted shape depends on the key&apos;s `purpose` and is validated on creation; for `ai-gateway` keys this accepts `environment`.
+    /// Optional generic metadata for the API key. The accepted shape depends on the key&apos;s `purpose` and is validated on creation; for `ai-gateway` keys this accepts `environment` and `budgetGroupId`. `budgetGroupId` is the ID of a budget group in the key&apos;s team (`grp_` followed by a 26-character ULID). Once group budgets are on for the team, the key&apos;s spend counts toward that group&apos;s budget, in addition to the key&apos;s other budgets. A change to a key&apos;s group can take a few minutes to apply. Setting it requires permission to manage AI Gateway budgets, the group must exist and not be archived, and it can&apos;t be set when `exchange` is true.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CreateApiKeysRequestMetadata : IAdditionalDataHolder, IParsable

@@ -3567,10 +3567,6 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         VercelCiRepositorySettingsUpdated,
         #pragma warning restore CS1591
-        [EnumMember(Value = "vercel-ci-resumed")]
-        #pragma warning disable CS1591
-        VercelCiResumed,
-        #pragma warning restore CS1591
         [EnumMember(Value = "vercel-ci-run-approved")]
         #pragma warning disable CS1591
         VercelCiRunApproved,
@@ -3582,6 +3578,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         [EnumMember(Value = "vercel-ci-task-analysis-created")]
         #pragma warning disable CS1591
         VercelCiTaskAnalysisCreated,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "vercel-postgres-connection-limit-changed")]
+        #pragma warning disable CS1591
+        VercelPostgresConnectionLimitChanged,
         #pragma warning restore CS1591
         [EnumMember(Value = "vercel-postgres-database-created")]
         #pragma warning disable CS1591

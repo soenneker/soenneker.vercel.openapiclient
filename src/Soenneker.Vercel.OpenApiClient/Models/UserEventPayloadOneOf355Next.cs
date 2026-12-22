@@ -17,22 +17,15 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("poolTier") is null) { _explicitNullValuePoolTier = default!; _explicitNullProperties?.Remove("poolTier"); }
-            else if (parseNode.GetChildNode("poolTier") is { } nullNodePoolTier && nullNodePoolTier.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PoolTier = null;
+            if (parseNode.GetChildNode("connections") is null) { _explicitNullValueConnections = default!; _explicitNullProperties?.Remove("connections"); }
+            else if (parseNode.GetChildNode("connections") is { } nullNodeConnections && nullNodeConnections.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Connections = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The poolTier property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PoolTier { get => _explicitNullValuePoolTier; set { _explicitNullValuePoolTier = value; AdditionalData?.Remove("poolTier"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("poolTier"); else _explicitNullProperties?.Remove("poolTier"); } }
-        private string? _explicitNullValuePoolTier = default!;
-#nullable restore
-#else
-        public string PoolTier { get => _explicitNullValuePoolTier; set { _explicitNullValuePoolTier = value; AdditionalData?.Remove("poolTier"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("poolTier"); else _explicitNullProperties?.Remove("poolTier"); } }
-        private string _explicitNullValuePoolTier = default!;
-#endif
+        /// <summary>The connections property</summary>
+        public double? Connections { get => _explicitNullValueConnections; set { _explicitNullValueConnections = value; AdditionalData?.Remove("connections"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connections"); else _explicitNullProperties?.Remove("connections"); } }
+        private double? _explicitNullValueConnections = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf355Next"/> and sets the default values.
         /// </summary>
@@ -58,7 +51,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "poolTier", n => { PoolTier = n.GetStringValue(); } },
+                { "connections", n => { Connections = n.GetDoubleValue(); } },
             };
         }
         /// <summary>
@@ -68,7 +61,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("poolTier", PoolTier);
+            writer.WriteDoubleValue("connections", Connections);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

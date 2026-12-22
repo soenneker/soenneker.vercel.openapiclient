@@ -4,9 +4,11 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Vercel.OpenApiClient.Models;
+using Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations.Item.Attempts.Item.Cancel;
 using Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations.Item.Attempts.Item.JobDefinitions;
 using Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations.Item.Attempts.Item.Logs;
 using Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations.Item.Attempts.Item.Retry;
+using Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations.Item.Attempts.Item.Stop;
 using Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations.Item.Attempts.Item.TaskLogs;
 using System.Collections.Generic;
 using System.IO;
@@ -21,6 +23,11 @@ namespace Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations.Item.Attempts.I
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithAttemptItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The cancel property</summary>
+        public global::Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations.Item.Attempts.Item.Cancel.CancelRequestBuilder Cancel
+        {
+            get => new global::Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations.Item.Attempts.Item.Cancel.CancelRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The jobDefinitions property</summary>
         public global::Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations.Item.Attempts.Item.JobDefinitions.JobDefinitionsRequestBuilder JobDefinitions
         {
@@ -35,6 +42,11 @@ namespace Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations.Item.Attempts.I
         public global::Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations.Item.Attempts.Item.Retry.RetryRequestBuilder Retry
         {
             get => new global::Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations.Item.Attempts.Item.Retry.RetryRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The stop property</summary>
+        public global::Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations.Item.Attempts.Item.Stop.StopRequestBuilder Stop
+        {
+            get => new global::Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations.Item.Attempts.Item.Stop.StopRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The taskLogs property</summary>
         public global::Soenneker.Vercel.OpenApiClient.V1.VercelCi.Invocations.Item.Attempts.Item.TaskLogs.TaskLogsRequestBuilder TaskLogs

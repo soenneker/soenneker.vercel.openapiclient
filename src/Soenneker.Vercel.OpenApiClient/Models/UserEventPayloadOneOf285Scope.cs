@@ -8,13 +8,13 @@ namespace Soenneker.Vercel.OpenApiClient.Models
     public enum UserEventPayloadOneOf285Scope
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "all")]
+        [EnumMember(Value = "organization")]
         #pragma warning disable CS1591
-        All,
+        Organization,
         #pragma warning restore CS1591
-        [EnumMember(Value = "selected")]
+        [EnumMember(Value = "team")]
         #pragma warning disable CS1591
-        Selected,
+        Team,
         #pragma warning restore CS1591
     }
 }
