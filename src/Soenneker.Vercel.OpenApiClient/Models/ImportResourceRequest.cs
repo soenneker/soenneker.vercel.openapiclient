@@ -19,6 +19,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("billingPlan") is null) { _explicitNullValueBillingPlan = default!; _explicitNullProperties?.Remove("billingPlan"); }
             else if (parseNode.GetChildNode("billingPlan") is { } nullNodeBillingPlan && nullNodeBillingPlan.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BillingPlan = null;
+            if (parseNode.GetChildNode("callerClaims") is null) { _explicitNullValueCallerClaims = default!; _explicitNullProperties?.Remove("callerClaims"); }
+            else if (parseNode.GetChildNode("callerClaims") is { } nullNodeCallerClaims && nullNodeCallerClaims.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CallerClaims = null;
             if (parseNode.GetChildNode("customClaims") is null) { _explicitNullValueCustomClaims = default!; _explicitNullProperties?.Remove("customClaims"); }
             else if (parseNode.GetChildNode("customClaims") is { } nullNodeCustomClaims && nullNodeCustomClaims.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CustomClaims = null;
             if (parseNode.GetChildNode("extras") is null) { _explicitNullValueExtras = default!; _explicitNullProperties?.Remove("extras"); }
@@ -48,6 +50,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 #else
         public global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestBillingPlan BillingPlan { get => _explicitNullValueBillingPlan; set { _explicitNullValueBillingPlan = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("billingPlan"); else _explicitNullProperties?.Remove("billingPlan"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestBillingPlan _explicitNullValueBillingPlan = default!;
+#endif
+        /// <summary>Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestCallerClaims? CallerClaims { get => _explicitNullValueCallerClaims; set { _explicitNullValueCallerClaims = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("callerClaims"); else _explicitNullProperties?.Remove("callerClaims"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestCallerClaims? _explicitNullValueCallerClaims = default!;
+#nullable restore
+#else
+        public global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestCallerClaims CallerClaims { get => _explicitNullValueCallerClaims; set { _explicitNullValueCallerClaims = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("callerClaims"); else _explicitNullProperties?.Remove("callerClaims"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestCallerClaims _explicitNullValueCallerClaims = default!;
 #endif
         /// <summary>Custom claims embedded in the resource tokens Vercel mints for this resource.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -141,9 +153,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "billingPlan", n => { BillingPlan = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestBillingPlan>(global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestBillingPlan.CreateFromDiscriminatorValue); } },
+                { "callerClaims", n => { CallerClaims = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestCallerClaims>(global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestCallerClaims.CreateFromDiscriminatorValue); } },
                 { "customClaims", n => { CustomClaims = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestCustomClaims>(global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestCustomClaims.CreateFromDiscriminatorValue); } },
                 { "extras", n => { Extras = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestExtras>(global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestExtras.CreateFromDiscriminatorValue); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestMetadata>(global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestMetadata.CreateFromDiscriminatorValue); } },
@@ -163,6 +176,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestBillingPlan>("billingPlan", BillingPlan);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestCallerClaims>("callerClaims", CallerClaims);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestCustomClaims>("customClaims", CustomClaims);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestExtras>("extras", Extras);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.ImportResourceRequestMetadata>("metadata", Metadata);

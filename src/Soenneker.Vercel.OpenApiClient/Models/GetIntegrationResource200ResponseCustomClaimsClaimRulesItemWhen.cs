@@ -21,6 +21,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("environment") is { } nullNodeEnvironment && nullNodeEnvironment.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Environment = null;
             if (parseNode.GetChildNode("role") is null) { _explicitNullValueRole = default!; _explicitNullProperties?.Remove("role"); }
             else if (parseNode.GetChildNode("role") is { } nullNodeRole && nullNodeRole.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Role = null;
+            if (parseNode.GetChildNode("user_role") is null) { _explicitNullValueUserRole = default!; _explicitNullProperties?.Remove("user_role"); }
+            else if (parseNode.GetChildNode("user_role") is { } nullNodeUserRole && nullNodeUserRole.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UserRole = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -44,6 +46,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 #else
         public List<string> Role { get => _explicitNullValueRole; set { _explicitNullValueRole = value; AdditionalData?.Remove("role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("role"); else _explicitNullProperties?.Remove("role"); } }
         private List<string> _explicitNullValueRole = default!;
+#endif
+        /// <summary>The user_role property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCustomClaimsClaimRulesItemWhenUserRoleItem?>? UserRole { get => _explicitNullValueUserRole; set { _explicitNullValueUserRole = value; AdditionalData?.Remove("user_role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_role"); else _explicitNullProperties?.Remove("user_role"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCustomClaimsClaimRulesItemWhenUserRoleItem?>? _explicitNullValueUserRole = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCustomClaimsClaimRulesItemWhenUserRoleItem?> UserRole { get => _explicitNullValueUserRole; set { _explicitNullValueUserRole = value; AdditionalData?.Remove("user_role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("user_role"); else _explicitNullProperties?.Remove("user_role"); } }
+        private List<global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCustomClaimsClaimRulesItemWhenUserRoleItem?> _explicitNullValueUserRole = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCustomClaimsClaimRulesItemWhen"/> and sets the default values.
@@ -72,6 +84,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             {
                 { "environment", n => { Environment = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "role", n => { Role = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "user_role", n => { UserRole = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCustomClaimsClaimRulesItemWhenUserRoleItem>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -83,6 +96,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("environment", Environment);
             writer.WriteCollectionOfPrimitiveValues<string>("role", Role);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCustomClaimsClaimRulesItemWhenUserRoleItem>("user_role", UserRole);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

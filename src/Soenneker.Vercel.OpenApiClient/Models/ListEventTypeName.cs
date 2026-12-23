@@ -595,6 +595,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         AutoExposeSystemEnvs,
         #pragma warning restore CS1591
+        [EnumMember(Value = "automation-approval-changed")]
+        #pragma warning disable CS1591
+        AutomationApprovalChanged,
+        #pragma warning restore CS1591
         [EnumMember(Value = "avatar")]
         #pragma warning disable CS1591
         Avatar,

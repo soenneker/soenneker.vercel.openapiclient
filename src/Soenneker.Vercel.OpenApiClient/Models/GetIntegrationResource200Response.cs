@@ -19,6 +19,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("billingPlanId") is null) { _explicitNullValueBillingPlanId = default!; _explicitNullProperties?.Remove("billingPlanId"); }
             else if (parseNode.GetChildNode("billingPlanId") is { } nullNodeBillingPlanId && nullNodeBillingPlanId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BillingPlanId = null;
+            if (parseNode.GetChildNode("callerClaims") is null) { _explicitNullValueCallerClaims = default!; _explicitNullProperties?.Remove("callerClaims"); }
+            else if (parseNode.GetChildNode("callerClaims") is { } nullNodeCallerClaims && nullNodeCallerClaims.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CallerClaims = null;
             if (parseNode.GetChildNode("credentialTypes") is null) { _explicitNullValueCredentialTypes = default!; _explicitNullProperties?.Remove("credentialTypes"); }
             else if (parseNode.GetChildNode("credentialTypes") is { } nullNodeCredentialTypes && nullNodeCredentialTypes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CredentialTypes = null;
             if (parseNode.GetChildNode("credentialTypesSource") is null) { _explicitNullValueCredentialTypesSource = default!; _explicitNullProperties?.Remove("credentialTypesSource"); }
@@ -54,6 +56,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 #else
         public string BillingPlanId { get => _explicitNullValueBillingPlanId; set { _explicitNullValueBillingPlanId = value; AdditionalData?.Remove("billingPlanId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("billingPlanId"); else _explicitNullProperties?.Remove("billingPlanId"); } }
         private string _explicitNullValueBillingPlanId = default!;
+#endif
+        /// <summary>The rules for the claims a team member may set when minting a resource token for this resource with a user token</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCallerClaims? CallerClaims { get => _explicitNullValueCallerClaims; set { _explicitNullValueCallerClaims = value; AdditionalData?.Remove("callerClaims"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("callerClaims"); else _explicitNullProperties?.Remove("callerClaims"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCallerClaims? _explicitNullValueCallerClaims = default!;
+#nullable restore
+#else
+        public global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCallerClaims CallerClaims { get => _explicitNullValueCallerClaims; set { _explicitNullValueCallerClaims = value; AdditionalData?.Remove("callerClaims"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("callerClaims"); else _explicitNullProperties?.Remove("callerClaims"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCallerClaims _explicitNullValueCallerClaims = default!;
 #endif
         /// <summary>The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -174,9 +186,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "billingPlanId", n => { BillingPlanId = n.GetStringValue(); } },
+                { "callerClaims", n => { CallerClaims = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCallerClaims>(global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCallerClaims.CreateFromDiscriminatorValue); } },
                 { "credentialTypes", n => { CredentialTypes = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCredentialTypesItem>()?.AsList(); } },
                 { "credentialTypesSource", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCredentialTypesSource>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueCredentialTypesSource = default; _explicitNullProperties?.Remove("credentialTypesSource"); AdditionalData["credentialTypesSource"] = unknown; } else { CredentialTypesSource = parsed; AdditionalData.Remove("credentialTypesSource"); } } },
                 { "customClaims", n => { CustomClaims = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCustomClaims>(global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCustomClaims.CreateFromDiscriminatorValue); } },
@@ -198,6 +211,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("billingPlanId", BillingPlanId);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCallerClaims>("callerClaims", CallerClaims);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCredentialTypesItem>("credentialTypes", CredentialTypes);
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCredentialTypesSource>("credentialTypesSource", CredentialTypesSource);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.GetIntegrationResource200ResponseCustomClaims>("customClaims", CustomClaims);

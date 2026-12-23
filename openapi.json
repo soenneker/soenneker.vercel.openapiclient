@@ -8563,7 +8563,7 @@
                   },
                   "includeByokInQuota": {
                     "type": "boolean",
-                    "description": "Whether BYOK usage counts toward this budget."
+                    "description": "Whether BYOK usage counts toward this budget. When omitted, an existing budget keeps its setting, and a new budget, or one removed and added again, gets `false`."
                   },
                   "alertThresholds": {
                     "type": "array",
@@ -10789,6 +10789,119 @@
                                       "oneOf": [
                                         {
                                           "properties": {
+                                            "discounts": {
+                                              "items": {
+                                                "properties": {
+                                                  "appliesTo": {
+                                                    "oneOf": [
+                                                      {
+                                                        "properties": {
+                                                          "type": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                              "subscription"
+                                                            ]
+                                                          }
+                                                        },
+                                                        "required": [
+                                                          "type"
+                                                        ],
+                                                        "type": "object"
+                                                      },
+                                                      {
+                                                        "properties": {
+                                                          "productAliases": {
+                                                            "items": {
+                                                              "type": "string"
+                                                            },
+                                                            "type": "array",
+                                                            "description": "Product aliases identifying items on the selected Plan"
+                                                          },
+                                                          "type": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                              "items"
+                                                            ]
+                                                          }
+                                                        },
+                                                        "required": [
+                                                          "productAliases",
+                                                          "type"
+                                                        ],
+                                                        "type": "object"
+                                                      }
+                                                    ]
+                                                  },
+                                                  "discount": {
+                                                    "properties": {
+                                                      "percentage": {
+                                                        "type": "string",
+                                                        "description": "The percentage reduction, from 0 to 100"
+                                                      },
+                                                      "type": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                          "percentage"
+                                                        ]
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "percentage",
+                                                      "type"
+                                                    ],
+                                                    "type": "object"
+                                                  },
+                                                  "duration": {
+                                                    "oneOf": [
+                                                      {
+                                                        "properties": {
+                                                          "count": {
+                                                            "type": "number",
+                                                            "description": "The number of billing cycles, including the initial cycle"
+                                                          },
+                                                          "type": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                              "cycles"
+                                                            ]
+                                                          }
+                                                        },
+                                                        "required": [
+                                                          "count",
+                                                          "type"
+                                                        ],
+                                                        "type": "object",
+                                                        "description": "Starts at subscription activation. Finite targets must share a supported billing cadence."
+                                                      },
+                                                      {
+                                                        "properties": {
+                                                          "type": {
+                                                            "type": "string",
+                                                            "enum": [
+                                                              "forever"
+                                                            ]
+                                                          }
+                                                        },
+                                                        "required": [
+                                                          "type"
+                                                        ],
+                                                        "type": "object",
+                                                        "description": "Starts at subscription activation. Finite targets must share a supported billing cadence."
+                                                      }
+                                                    ]
+                                                  }
+                                                },
+                                                "required": [
+                                                  "appliesTo",
+                                                  "discount",
+                                                  "duration"
+                                                ],
+                                                "type": "object",
+                                                "description": "Discounts for the initial purchase and recurring billing. Requires subscription_price_write."
+                                              },
+                                              "type": "array",
+                                              "description": "Discounts for the initial purchase and recurring billing. Requires subscription_price_write."
+                                            },
                                             "fromPlan": {
                                               "properties": {
                                                 "additionalSubscriptions": {
@@ -26435,6 +26548,17 @@
                                           "type": "string"
                                         },
                                         "description": "Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`."
+                                      },
+                                      "user_role": {
+                                        "type": "array",
+                                        "minItems": 1,
+                                        "items": {
+                                          "type": "string",
+                                          "enum": [
+                                            "ADMIN",
+                                            "USER"
+                                          ]
+                                        }
                                       }
                                     },
                                     "additionalProperties": false
@@ -87644,7 +87768,7 @@
     },
     "/v1/integrations/resources/{resource}/token": {
       "post": {
-        "description": "Mint a short-lived, resource-scoped OIDC token. With a deployment's or project's `VERCEL_OIDC_TOKEN`, the token is for that project's environment, and the resource must be connected to it. The resource is addressed by id or by the URL-encoded `{product-alias}[/{prefix}]`. With a user's Vercel token, the token is for that team member, and no project is involved. A member may mint when they may reveal the resource's secrets, and minting is a sensitive action that may require a step-up challenge. The token names no environment, and `act` identifies the member as Marketplace SSO does: `sub` is `account:{opaque account id}:user:{opaque member id}` and `user_role` is `ADMIN` or `USER`. The resource is addressed by id, or by the URL-encoded `{product-alias}/{name}` or `{product-alias}/{provider resource id}`, since names and provider resource ids can repeat across products. Tokens expire after 15 minutes.",
+        "description": "Mint a short-lived, resource-scoped OIDC token. With a deployment's or project's `VERCEL_OIDC_TOKEN`, the token is for that project's environment, and the resource must be connected to it. The resource is addressed by id or by the URL-encoded `{product-alias}[/{prefix}]`. With a user's Vercel token, the token is for that team member, and no project is involved. A member may mint when they may reveal the resource's secrets, and minting is a sensitive action that may require a step-up challenge. The token names no environment, and `act` identifies the member as Marketplace SSO does: `sub` is `account:{opaque account id}:user:{opaque member id}` and `user_role` is `ADMIN` or `USER`. The resource is addressed by id, or by the URL-encoded `{product-alias}/{name}` or `{product-alias}/{provider resource id}`, since names and provider resource ids can repeat across products. A member may also set the claims the resource lets callers set, such as one that narrows the token to part of the resource. Tokens expire after 15 minutes.",
         "operationId": "mintIntegrationResourceToken",
         "security": [
           {
@@ -87693,7 +87817,7 @@
             }
           },
           "400": {
-            "description": "One of the provided values in the request query is invalid."
+            "description": "One of the provided values in the request body is invalid.\nOne of the provided values in the request query is invalid."
           },
           "401": {
             "description": "The request is not authorized."
@@ -87758,7 +87882,26 @@
               "example": "my-team-url-slug"
             }
           }
-        ]
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "claims": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "description": "Claims to set on the token, by name. Only when minting with a user token, and only the claims the resource lets callers set. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be set."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        }
       }
     },
     "/v1/integrations/integration/{integrationIdOrSlug}/products/{productIdOrSlug}/plans": {
@@ -89056,6 +89199,44 @@
                       "type": "string",
                       "description": "The ID of the billing plan the resource is subscribed to, if applicable"
                     },
+                    "callerClaims": {
+                      "properties": {
+                        "claimRules": {
+                          "items": {
+                            "properties": {
+                              "allowedClaims": {
+                                "items": {
+                                  "type": "string"
+                                },
+                                "type": "array"
+                              },
+                              "when": {
+                                "properties": {
+                                  "user_role": {
+                                    "items": {
+                                      "type": "string",
+                                      "enum": [
+                                        "ADMIN",
+                                        "USER"
+                                      ]
+                                    },
+                                    "type": "array"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            },
+                            "required": [
+                              "allowedClaims"
+                            ],
+                            "type": "object"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object",
+                      "description": "The rules for the claims a team member may set when minting a resource token for this resource with a user token"
+                    },
                     "credentialTypes": {
                       "items": {
                         "type": "string",
@@ -89120,6 +89301,16 @@
                                   "role": {
                                     "items": {
                                       "type": "string"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "user_role": {
+                                    "items": {
+                                      "type": "string",
+                                      "enum": [
+                                        "ADMIN",
+                                        "USER"
+                                      ]
                                     },
                                     "type": "array"
                                   }
@@ -89653,9 +89844,9 @@
                         "description": "Roles a deployment may request when minting a token. The selected role is emitted as the `role` claim."
                       },
                       "defaultRole": {
+                        "description": "Role used when the deployment does not request one. Required when `roles` is set.",
                         "type": "string",
-                        "maxLength": 32,
-                        "description": "Role used when the deployment does not request one. Required when `roles` is set."
+                        "maxLength": 32
                       },
                       "claimRules": {
                         "type": "array",
@@ -89686,6 +89877,17 @@
                                     "type": "string"
                                   },
                                   "description": "Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`."
+                                },
+                                "user_role": {
+                                  "type": "array",
+                                  "minItems": 1,
+                                  "items": {
+                                    "type": "string",
+                                    "enum": [
+                                      "ADMIN",
+                                      "USER"
+                                    ]
+                                  }
                                 }
                               },
                               "additionalProperties": false
@@ -89726,6 +89928,50 @@
                     },
                     "additionalProperties": false,
                     "description": "Custom claims embedded in the resource tokens Vercel mints for this resource."
+                  },
+                  "callerClaims": {
+                    "type": "object",
+                    "properties": {
+                      "claimRules": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "allowedClaims"
+                          ],
+                          "properties": {
+                            "when": {
+                              "type": "object",
+                              "properties": {
+                                "user_role": {
+                                  "type": "array",
+                                  "minItems": 1,
+                                  "items": {
+                                    "type": "string",
+                                    "enum": [
+                                      "ADMIN",
+                                      "USER"
+                                    ]
+                                  }
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            "allowedClaims": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "description": "Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed."
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "description": "Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no `when` or has a `when.user_role` that includes the team member's role on the installation."
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token."
                   }
                 },
                 "additionalProperties": false
@@ -90089,6 +90335,17 @@
                                     "type": "string"
                                   },
                                   "description": "Applies only when the token is minted for one of these environments: `production`, `preview`, `development`, or a custom environment slug. A custom environment also matches `preview`."
+                                },
+                                "user_role": {
+                                  "type": "array",
+                                  "minItems": 1,
+                                  "items": {
+                                    "type": "string",
+                                    "enum": [
+                                      "ADMIN",
+                                      "USER"
+                                    ]
+                                  }
                                 }
                               },
                               "additionalProperties": false
@@ -90129,6 +90386,50 @@
                     },
                     "additionalProperties": false,
                     "description": "Custom claims embedded in the resource tokens Vercel mints for this resource."
+                  },
+                  "callerClaims": {
+                    "type": "object",
+                    "properties": {
+                      "claimRules": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "allowedClaims"
+                          ],
+                          "properties": {
+                            "when": {
+                              "type": "object",
+                              "properties": {
+                                "user_role": {
+                                  "type": "array",
+                                  "minItems": 1,
+                                  "items": {
+                                    "type": "string",
+                                    "enum": [
+                                      "ADMIN",
+                                      "USER"
+                                    ]
+                                  }
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            "allowedClaims": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "description": "Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed."
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "description": "Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no `when` or has a `when.user_role` that includes the team member's role on the installation."
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token."
                   },
                   "credentialTypes": {
                     "description": "The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens. Can be set freely while the resource has none. After that, only to confirm a change Vercel requested with a secrets rotation, once it is complete. Without `static`, all long-lived secrets must be expired and removed, and no new ones minted or injected.",
@@ -112249,7 +112550,7 @@
         ]
       },
       "post": {
-        "description": "Create a new team under an organization, or add an existing team. In `mode: \"create\"`, pass `slug` and `name` to create a new child team. In `mode: \"create\"`, `billingPlan` is optional and defaults to `platform`. In `mode: \"link\"`, pass `teamId` or `slug` to add an existing team. In `mode: \"link\"`, `billingPlan` is required (`platform` or `enterprise`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. Both modes return the organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.",
+        "description": "Create a new team under an organization, or add an existing team. In `mode: \"create\"`, pass `slug` and `name` to create a new child team. In `mode: \"create\"`, `billingPlan` is optional and defaults to `platform`. In `mode: \"link\"`, pass `teamId` or `slug` to add an existing team. In `mode: \"link\"`, `billingPlan` is required (`platform` or `enterprise`). When the organization requires MFA, the team must already enforce MFA locally or the request fails with `409` (`team_mfa_enforcement_required`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. Both modes return the organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.",
         "operationId": "addOrganizationTeam",
         "security": [
           {
@@ -112284,7 +112585,7 @@
             "description": ""
           },
           "409": {
-            "description": ""
+            "description": "`team_mfa_enforcement_required`: The organization requires MFA and the target team does not enforce MFA locally."
           },
           "410": {
             "description": ""
@@ -206824,6 +207125,7 @@
                     "example": "node24"
                   },
                   "architecture": {
+                    "description": "The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta.",
                     "type": "string",
                     "enum": [
                       "amd64",
@@ -209451,7 +209753,7 @@
         }
       },
       "delete": {
-        "description": "Deletes a sandbox by name and stops its running session. With synchronous deletion enabled, the response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.",
+        "description": "Deletes a sandbox by name and stops its running session. The response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.",
         "operationId": "deleteSandbox",
         "security": [
           {
@@ -212828,6 +213130,7 @@
                     ]
                   },
                   "architecture": {
+                    "description": "The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta.",
                     "type": "string",
                     "enum": [
                       "amd64",
@@ -214610,6 +214913,7 @@
                     ]
                   },
                   "architecture": {
+                    "description": "The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to `amd64`. `arm64` is in beta.",
                     "type": "string",
                     "enum": [
                       "amd64",
@@ -263732,7 +264036,7 @@
     },
     "/v1/teams/{teamId}": {
       "delete": {
-        "description": "Delete a team under your account. You need to send a `DELETE` request with the desired team `id`. An optional array of reasons for deletion may also be sent. Enterprise teams can only be deleted in test billing mode and when not linked to an organization. Enterprise children of an organization cannot be deleted.",
+        "description": "Delete a team under your account. You need to send a `DELETE` request with the desired team `id`. An optional array of reasons for deletion may also be sent. Enterprise teams can only be deleted in test billing mode and when not linked to an organization. Enterprise children of an organization cannot be deleted. The root team of an organization cannot be deleted while the organization exists.",
         "operationId": "deleteTeam",
         "security": [
           {
@@ -299179,6 +299483,12 @@
               },
               {
                 "properties": {
+                  "claims": {
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "type": "object"
+                  },
                   "configurationId": {
                     "type": "string"
                   },
@@ -319165,6 +319475,31 @@
               },
               {
                 "properties": {
+                  "automationId": {
+                    "type": "string"
+                  },
+                  "outcome": {
+                    "type": "string",
+                    "enum": [
+                      "approved",
+                      "partial",
+                      "revoked"
+                    ]
+                  },
+                  "planTemplateId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "automationId",
+                  "outcome",
+                  "planTemplateId"
+                ],
+                "type": "object",
+                "description": "The payload of the event, if requested."
+              },
+              {
+                "properties": {
                   "eventId": {
                     "type": "string"
                   },
@@ -321228,6 +321563,7 @@
               "authorization-session-revoked",
               "authorize-git-deployment",
               "auto-expose-system-envs",
+              "automation-approval-changed",
               "avatar",
               "billing-settings-updated",
               "bulk-redirects-settings-updated",
@@ -322391,6 +322727,7 @@
               "authorization-session-revoked",
               "authorize-git-deployment",
               "auto-expose-system-envs",
+              "automation-approval-changed",
               "avatar",
               "billing-settings-updated",
               "bulk-redirects-settings-updated",
@@ -323312,6 +323649,7 @@
                 "authorization-session-revoked",
                 "authorize-git-deployment",
                 "auto-expose-system-envs",
+                "automation-approval-changed",
                 "avatar",
                 "billing-settings-updated",
                 "bulk-redirects-settings-updated",

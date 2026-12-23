@@ -24187,7 +24187,7 @@
           "integrations"
         ],
         "summary": "Mint an integration resource token",
-        "description": "Mint a short-lived, resource-scoped OIDC token. With a deployment\u0027s or project\u0027s \u0060VERCEL_OIDC_TOKEN\u0060, the token is for that project\u0027s environment, and the resource must be connected to it. The resource is addressed by id or by the URL-encoded \u0060{product-alias}[/{prefix}]\u0060. With a user\u0027s Vercel token, the token is for that team member, and no project is involved. A member may mint when they may reveal the resource\u0027s secrets, and minting is a sensitive action that may require a step-up challenge. The token names no environment, and \u0060act\u0060 identifies the member as Marketplace SSO does: \u0060sub\u0060 is \u0060account:{opaque account id}:user:{opaque member id}\u0060 and \u0060user_role\u0060 is \u0060ADMIN\u0060 or \u0060USER\u0060. The resource is addressed by id, or by the URL-encoded \u0060{product-alias}/{name}\u0060 or \u0060{product-alias}/{provider resource id}\u0060, since names and provider resource ids can repeat across products. Tokens expire after 15 minutes.",
+        "description": "Mint a short-lived, resource-scoped OIDC token. With a deployment\u0027s or project\u0027s \u0060VERCEL_OIDC_TOKEN\u0060, the token is for that project\u0027s environment, and the resource must be connected to it. The resource is addressed by id or by the URL-encoded \u0060{product-alias}[/{prefix}]\u0060. With a user\u0027s Vercel token, the token is for that team member, and no project is involved. A member may mint when they may reveal the resource\u0027s secrets, and minting is a sensitive action that may require a step-up challenge. The token names no environment, and \u0060act\u0060 identifies the member as Marketplace SSO does: \u0060sub\u0060 is \u0060account:{opaque account id}:user:{opaque member id}\u0060 and \u0060user_role\u0060 is \u0060ADMIN\u0060 or \u0060USER\u0060. The resource is addressed by id, or by the URL-encoded \u0060{product-alias}/{name}\u0060 or \u0060{product-alias}/{provider resource id}\u0060, since names and provider resource ids can repeat across products. A member may also set the claims the resource lets callers set, such as one that narrows the token to part of the resource. Tokens expire after 15 minutes.",
         "operationId": "MintIntegrationResourceToken",
         "parameters": [
           {
@@ -24230,6 +24230,15 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MintIntegrationResourceTokenRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "The resource token.",
@@ -24242,7 +24251,7 @@
             }
           },
           "400": {
-            "description": "One of the provided values in the request query is invalid."
+            "description": "One of the provided values in the request body is invalid.\nOne of the provided values in the request query is invalid."
           },
           "401": {
             "description": "The request is not authorized."
@@ -29034,7 +29043,7 @@
           "organizations"
         ],
         "summary": "Create or Add Team to Organization",
-        "description": "Create a new team under an organization, or add an existing team. In \u0060mode: \u0022create\u0022\u0060, pass \u0060slug\u0060 and \u0060name\u0060 to create a new child team. In \u0060mode: \u0022create\u0022\u0060, \u0060billingPlan\u0060 is optional and defaults to \u0060platform\u0060. In \u0060mode: \u0022link\u0022\u0060, pass \u0060teamId\u0060 or \u0060slug\u0060 to add an existing team. In \u0060mode: \u0022link\u0022\u0060, \u0060billingPlan\u0060 is required (\u0060platform\u0060 or \u0060enterprise\u0060). A \u0060platform\u0060 child team runs on Pro, and its usage rolls up to the organization\u0027s billing team. An \u0060enterprise\u0060 child team draws down the organization\u0027s Flex commit. The API cannot delete an \u0060enterprise\u0060 child team. Both modes return the organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.",
+        "description": "Create a new team under an organization, or add an existing team. In \u0060mode: \u0022create\u0022\u0060, pass \u0060slug\u0060 and \u0060name\u0060 to create a new child team. In \u0060mode: \u0022create\u0022\u0060, \u0060billingPlan\u0060 is optional and defaults to \u0060platform\u0060. In \u0060mode: \u0022link\u0022\u0060, pass \u0060teamId\u0060 or \u0060slug\u0060 to add an existing team. In \u0060mode: \u0022link\u0022\u0060, \u0060billingPlan\u0060 is required (\u0060platform\u0060 or \u0060enterprise\u0060). When the organization requires MFA, the team must already enforce MFA locally or the request fails with \u0060409\u0060 (\u0060team_mfa_enforcement_required\u0060). A \u0060platform\u0060 child team runs on Pro, and its usage rolls up to the organization\u0027s billing team. An \u0060enterprise\u0060 child team draws down the organization\u0027s Flex commit. The API cannot delete an \u0060enterprise\u0060 child team. Both modes return the organization-team link. This endpoint is in private beta. Contact your Vercel account team for access.",
         "operationId": "AddOrganizationTeam",
         "parameters": [
           {
@@ -29081,7 +29090,7 @@
             "description": "404 response"
           },
           "409": {
-            "description": "409 response"
+            "description": "\u0060team_mfa_enforcement_required\u0060: The organization requires MFA and the target team does not enforce MFA locally."
           },
           "410": {
             "description": "410 response"
@@ -36874,7 +36883,7 @@
           "sandboxes"
         ],
         "summary": "Delete a sandbox",
-        "description": "Deletes a sandbox by name and stops its running session. With synchronous deletion enabled, the response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.",
+        "description": "Deletes a sandbox by name and stops its running session. The response waits for the session to stop and release any attached drives, which can increase response latency. When the config item is already missing, the returned sandbox uses stored metadata and defaults. Config fields may be stale.",
         "operationId": "DeleteSandbox",
         "parameters": [
           {
@@ -43099,7 +43108,7 @@
           "teams"
         ],
         "summary": "Delete a Team",
-        "description": "Delete a team under your account. You need to send a \u0060DELETE\u0060 request with the desired team \u0060id\u0060. An optional array of reasons for deletion may also be sent. Enterprise teams can only be deleted in test billing mode and when not linked to an organization. Enterprise children of an organization cannot be deleted.",
+        "description": "Delete a team under your account. You need to send a \u0060DELETE\u0060 request with the desired team \u0060id\u0060. An optional array of reasons for deletion may also be sent. Enterprise teams can only be deleted in test billing mode and when not linked to an organization. Enterprise children of an organization cannot be deleted. The root team of an organization cannot be deleted while the organization exists.",
         "operationId": "DeleteTeam",
         "parameters": [
           {
@@ -59538,6 +59547,9 @@
           },
           {
             "$ref": "#/components/schemas/UserEventPayloadOneOf610"
+          },
+          {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf611"
           }
         ]
       },
@@ -62685,6 +62697,9 @@
         ],
         "type": "object",
         "properties": {
+          "claims": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf101ClaimsProperty"
+          },
           "configurationId": {
             "type": "string"
           },
@@ -73976,6 +73991,26 @@
       },
       "UserEventPayloadOneOf595": {
         "required": [
+          "automationId",
+          "outcome",
+          "planTemplateId"
+        ],
+        "type": "object",
+        "properties": {
+          "automationId": {
+            "type": "string"
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf595Outcome"
+          },
+          "planTemplateId": {
+            "type": "string"
+          }
+        },
+        "description": "The payload of the event, if requested."
+      },
+      "UserEventPayloadOneOf596": {
+        "required": [
           "eventId",
           "occurredAt",
           "sessionId",
@@ -74004,7 +74039,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf596": {
+      "UserEventPayloadOneOf597": {
         "required": [
           "elevatedScopeCount",
           "elevatedScopes",
@@ -74086,7 +74121,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf597": {
+      "UserEventPayloadOneOf598": {
         "required": [
           "elevatedScopeCount",
           "elevatedScopes",
@@ -74168,97 +74203,9 @@
             "description": "Scopes requested by the model-authored plan."
           },
           "outcome": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf597Outcome"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf598Outcome"
           },
           "reason": {
-            "type": "string"
-          }
-        },
-        "description": "The payload of the event, if requested."
-      },
-      "UserEventPayloadOneOf598": {
-        "required": [
-          "branchRef",
-          "deploymentId",
-          "environment",
-          "eventId",
-          "findingId",
-          "findingNumber",
-          "occurredAt",
-          "sessionId",
-          "sessionKind",
-          "severity",
-          "surface",
-          "targetId",
-          "targetKind",
-          "targetName",
-          "vulnerabilityClass"
-        ],
-        "type": "object",
-        "properties": {
-          "eventId": {
-            "type": "string"
-          },
-          "occurredAt": {
-            "type": "number"
-          },
-          "sessionId": {
-            "type": "string"
-          },
-          "sessionKind": {
-            "type": "string",
-            "description": "Currently emitted session kinds: chat, investigation."
-          },
-          "surface": {
-            "type": "string",
-            "description": "Currently emitted surfaces: dashboard, internal, slack, automation, github."
-          },
-          "branchRef": {
-            "type": "string",
-            "nullable": true
-          },
-          "commitSha": {
-            "type": "string",
-            "nullable": true
-          },
-          "deploymentId": {
-            "type": "string",
-            "description": "Null for a repository\u0027s findings and those of an undeployed commit.",
-            "nullable": true
-          },
-          "environment": {
-            "type": "string",
-            "description": "Null for a repository\u0027s findings.",
-            "nullable": true
-          },
-          "findingId": {
-            "type": "string"
-          },
-          "findingNumber": {
-            "type": "number"
-          },
-          "pullRequestNumber": {
-            "type": "number",
-            "nullable": true
-          },
-          "repository": {
-            "type": "string",
-            "description": "The GitHub repository, such as \u0060acme/app\u0060, commit, and pull request the event\u0027s review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent.",
-            "nullable": true
-          },
-          "severity": {
-            "type": "string"
-          },
-          "targetId": {
-            "type": "string"
-          },
-          "targetKind": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf598TargetKind"
-          },
-          "targetName": {
-            "type": "string"
-          },
-          "vulnerabilityClass": {
             "type": "string"
           }
         },
@@ -74267,7 +74214,6 @@
       "UserEventPayloadOneOf599": {
         "required": [
           "branchRef",
-          "closeReason",
           "deploymentId",
           "environment",
           "eventId",
@@ -74349,9 +74295,6 @@
           },
           "vulnerabilityClass": {
             "type": "string"
-          },
-          "closeReason": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf599CloseReason"
           }
         },
         "description": "The payload of the event, if requested."
@@ -74359,8 +74302,8 @@
       "UserEventPayloadOneOf600": {
         "required": [
           "branchRef",
+          "closeReason",
           "deploymentId",
-          "dismissalReason",
           "environment",
           "eventId",
           "findingId",
@@ -74442,13 +74385,105 @@
           "vulnerabilityClass": {
             "type": "string"
           },
-          "dismissalReason": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf600DismissalReason"
+          "closeReason": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf600CloseReason"
           }
         },
         "description": "The payload of the event, if requested."
       },
       "UserEventPayloadOneOf601": {
+        "required": [
+          "branchRef",
+          "deploymentId",
+          "dismissalReason",
+          "environment",
+          "eventId",
+          "findingId",
+          "findingNumber",
+          "occurredAt",
+          "sessionId",
+          "sessionKind",
+          "severity",
+          "surface",
+          "targetId",
+          "targetKind",
+          "targetName",
+          "vulnerabilityClass"
+        ],
+        "type": "object",
+        "properties": {
+          "eventId": {
+            "type": "string"
+          },
+          "occurredAt": {
+            "type": "number"
+          },
+          "sessionId": {
+            "type": "string"
+          },
+          "sessionKind": {
+            "type": "string",
+            "description": "Currently emitted session kinds: chat, investigation."
+          },
+          "surface": {
+            "type": "string",
+            "description": "Currently emitted surfaces: dashboard, internal, slack, automation, github."
+          },
+          "branchRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "commitSha": {
+            "type": "string",
+            "nullable": true
+          },
+          "deploymentId": {
+            "type": "string",
+            "description": "Null for a repository\u0027s findings and those of an undeployed commit.",
+            "nullable": true
+          },
+          "environment": {
+            "type": "string",
+            "description": "Null for a repository\u0027s findings.",
+            "nullable": true
+          },
+          "findingId": {
+            "type": "string"
+          },
+          "findingNumber": {
+            "type": "number"
+          },
+          "pullRequestNumber": {
+            "type": "number",
+            "nullable": true
+          },
+          "repository": {
+            "type": "string",
+            "description": "The GitHub repository, such as \u0060acme/app\u0060, commit, and pull request the event\u0027s review read: the one that found the finding, or for a resolution, the one that fixed it. Null for uploaded files; absent from events recorded before they were sent.",
+            "nullable": true
+          },
+          "severity": {
+            "type": "string"
+          },
+          "targetId": {
+            "type": "string"
+          },
+          "targetKind": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf601TargetKind"
+          },
+          "targetName": {
+            "type": "string"
+          },
+          "vulnerabilityClass": {
+            "type": "string"
+          },
+          "dismissalReason": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf601DismissalReason"
+          }
+        },
+        "description": "The payload of the event, if requested."
+      },
+      "UserEventPayloadOneOf602": {
         "required": [
           "branchRef",
           "deploymentId",
@@ -74529,7 +74564,7 @@
             "type": "string"
           },
           "targetKind": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf601TargetKind"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf602TargetKind"
           },
           "targetName": {
             "type": "string"
@@ -74548,12 +74583,12 @@
             "type": "string"
           },
           "outcome": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf601Outcome"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf602Outcome"
           }
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf602": {
+      "UserEventPayloadOneOf603": {
         "required": [
           "eventId",
           "occurredAt",
@@ -74577,7 +74612,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf603": {
+      "UserEventPayloadOneOf604": {
         "required": [
           "deploymentId",
           "projectId",
@@ -74600,7 +74635,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf604": {
+      "UserEventPayloadOneOf605": {
         "required": [
           "domain",
           "projectId"
@@ -74616,7 +74651,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf605": {
+      "UserEventPayloadOneOf606": {
         "required": [
           "appName",
           "atTTL",
@@ -74627,7 +74662,7 @@
         "type": "object",
         "properties": {
           "app": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf605App"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf606App"
           },
           "appName": {
             "type": "string",
@@ -74638,16 +74673,16 @@
             "description": "access_token TTL"
           },
           "authMethod": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf605AuthMethod"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf606AuthMethod"
           },
           "geolocation": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf605Geolocation"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf606Geolocation"
           },
           "grantType": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf605GrantType"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf606GrantType"
           },
           "includesRefreshToken": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf605IncludesRefreshToken"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf606IncludesRefreshToken"
           },
           "ip": {
             "type": "string",
@@ -74710,33 +74745,14 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf606": {
+      "UserEventPayloadOneOf607": {
         "required": [
           "policy"
         ],
         "type": "object",
         "properties": {
           "policy": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf606Policy"
-          },
-          "appName": {
-            "type": "string"
-          }
-        },
-        "description": "The payload of the event, if requested."
-      },
-      "UserEventPayloadOneOf607": {
-        "required": [
-          "after",
-          "before"
-        ],
-        "type": "object",
-        "properties": {
-          "after": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf607After"
-          },
-          "before": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf607Before"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf607Policy"
           },
           "appName": {
             "type": "string"
@@ -74745,6 +74761,25 @@
         "description": "The payload of the event, if requested."
       },
       "UserEventPayloadOneOf608": {
+        "required": [
+          "after",
+          "before"
+        ],
+        "type": "object",
+        "properties": {
+          "after": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf608After"
+          },
+          "before": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf608Before"
+          },
+          "appName": {
+            "type": "string"
+          }
+        },
+        "description": "The payload of the event, if requested."
+      },
+      "UserEventPayloadOneOf609": {
         "required": [
           "origin",
           "scope",
@@ -74761,20 +74796,20 @@
             "description": "Unix epoch milliseconds. Absent when the token never expires."
           },
           "geolocation": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf608Geolocation"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf609Geolocation"
           },
           "hasAuthorizationDetails": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf608HasAuthorizationDetails"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf609HasAuthorizationDetails"
           },
           "ip": {
             "type": "string",
             "nullable": true
           },
           "organizationScope": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf608OrganizationScope"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf609OrganizationScope"
           },
           "origin": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf608Origin"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf609Origin"
           },
           "projectId": {
             "type": "string",
@@ -74785,7 +74820,7 @@
             "description": "Present when \u0060scope\u0060 is \u0060\u0027project\u0027\u0060."
           },
           "projectScope": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf608ProjectScope"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf609ProjectScope"
           },
           "reqId": {
             "type": "string"
@@ -74794,7 +74829,7 @@
             "type": "string"
           },
           "scope": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf608Scope"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf609Scope"
           },
           "source": {
             "$ref": "#/components/schemas/V0Source"
@@ -74828,7 +74863,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf609": {
+      "UserEventPayloadOneOf610": {
         "required": [
           "actorTokenId",
           "tokenId",
@@ -74845,23 +74880,23 @@
             "type": "string"
           },
           "expired": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf609Expired"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf610Expired"
           },
           "geolocation": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf609Geolocation"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf610Geolocation"
           },
           "ip": {
             "type": "string",
             "nullable": true
           },
           "leaked": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf609Leaked"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf610Leaked"
           },
           "logoutSource": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf609LogoutSource"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf610LogoutSource"
           },
           "origin": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf609Origin"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf610Origin"
           },
           "reason": {
             "$ref": "#/components/schemas/LogoutReason"
@@ -74873,10 +74908,10 @@
             "type": "string"
           },
           "revoked": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf609Revoked"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf610Revoked"
           },
           "scope": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf609Scope"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf610Scope"
           },
           "source": {
             "$ref": "#/components/schemas/V0Source"
@@ -74899,7 +74934,7 @@
         },
         "description": "The payload of the event, if requested."
       },
-      "UserEventPayloadOneOf610": {
+      "UserEventPayloadOneOf611": {
         "required": [
           "actorTokenId",
           "deletedCount"
@@ -74914,7 +74949,7 @@
             "type": "number"
           },
           "geolocation": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf610Geolocation"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf611Geolocation"
           },
           "ip": {
             "type": "string",
@@ -83567,7 +83602,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf605App": {
+      "UserEventPayloadOneOf606App": {
         "required": [
           "clientAuthenticationUsed",
           "clientId",
@@ -83576,7 +83611,7 @@
         "type": "object",
         "properties": {
           "clientAuthenticationUsed": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf605AppClientAuthenticationUsed"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf606AppClientAuthenticationUsed"
           },
           "clientId": {
             "type": "string"
@@ -83588,20 +83623,20 @@
         },
         "description": "optional since entries prior to 2025-10-13 do not contain app information"
       },
-      "UserEventPayloadOneOf605Geolocation": {
+      "UserEventPayloadOneOf606Geolocation": {
         "required": [
           "country"
         ],
         "type": "object",
         "properties": {
           "city": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf605GeolocationCity"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf606GeolocationCity"
           },
           "country": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf605GeolocationCountry"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf606GeolocationCountry"
           },
           "most_specific_subdivision": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf605GeolocationMostSpecificSubdivision"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf606GeolocationMostSpecificSubdivision"
           },
           "regionName": {
             "type": "string"
@@ -83610,7 +83645,7 @@
         "description": "optional since entries prior to 2026-04-23 do not contain this field",
         "nullable": true
       },
-      "UserEventPayloadOneOf606Policy": {
+      "UserEventPayloadOneOf607Policy": {
         "required": [
           "claims",
           "clientId",
@@ -83633,7 +83668,7 @@
           "claims": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf606PolicyClaimsItem"
+              "$ref": "#/components/schemas/UserEventPayloadOneOf607PolicyClaimsItem"
             },
             "description": "Claim matchers an OIDC token must satisfy to use the policy."
           },
@@ -83663,7 +83698,7 @@
             "type": "string"
           },
           "resources": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf606PolicyResources"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf607PolicyResources"
           },
           "teamId": {
             "type": "string"
@@ -83675,7 +83710,7 @@
         },
         "description": "A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints\u0027 public response shape."
       },
-      "UserEventPayloadOneOf607After": {
+      "UserEventPayloadOneOf608After": {
         "required": [
           "claims",
           "clientId",
@@ -83698,7 +83733,7 @@
           "claims": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf607AfterClaimsItem"
+              "$ref": "#/components/schemas/UserEventPayloadOneOf608AfterClaimsItem"
             },
             "description": "Claim matchers an OIDC token must satisfy to use the policy."
           },
@@ -83728,7 +83763,7 @@
             "type": "string"
           },
           "resources": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf607AfterResources"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf608AfterResources"
           },
           "teamId": {
             "type": "string"
@@ -83740,7 +83775,7 @@
         },
         "description": "A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints\u0027 public response shape."
       },
-      "UserEventPayloadOneOf607Before": {
+      "UserEventPayloadOneOf608Before": {
         "required": [
           "claims",
           "clientId",
@@ -83763,7 +83798,7 @@
           "claims": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf607BeforeClaimsItem"
+              "$ref": "#/components/schemas/UserEventPayloadOneOf608BeforeClaimsItem"
             },
             "description": "Claim matchers an OIDC token must satisfy to use the policy."
           },
@@ -83793,7 +83828,7 @@
             "type": "string"
           },
           "resources": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf607BeforeResources"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf608BeforeResources"
           },
           "teamId": {
             "type": "string"
@@ -83804,27 +83839,6 @@
           }
         },
         "description": "A full point-in-time snapshot of an OIDC exchange policy, captured on every lifecycle event so the audit trail records exactly what the policy looked like. Mirrors the management endpoints\u0027 public response shape."
-      },
-      "UserEventPayloadOneOf608Geolocation": {
-        "required": [
-          "country"
-        ],
-        "type": "object",
-        "properties": {
-          "city": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf608GeolocationCity"
-          },
-          "country": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf608GeolocationCountry"
-          },
-          "most_specific_subdivision": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf608GeolocationMostSpecificSubdivision"
-          },
-          "regionName": {
-            "type": "string"
-          }
-        },
-        "nullable": true
       },
       "UserEventPayloadOneOf609Geolocation": {
         "required": [
@@ -83861,6 +83875,27 @@
           },
           "most_specific_subdivision": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf610GeolocationMostSpecificSubdivision"
+          },
+          "regionName": {
+            "type": "string"
+          }
+        },
+        "nullable": true
+      },
+      "UserEventPayloadOneOf611Geolocation": {
+        "required": [
+          "country"
+        ],
+        "type": "object",
+        "properties": {
+          "city": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf611GeolocationCity"
+          },
+          "country": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf611GeolocationCountry"
+          },
+          "most_specific_subdivision": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf611GeolocationMostSpecificSubdivision"
           },
           "regionName": {
             "type": "string"
@@ -86571,54 +86606,54 @@
           }
         }
       },
-      "UserEventPayloadOneOf605AppClientAuthenticationUsed": {
+      "UserEventPayloadOneOf606AppClientAuthenticationUsed": {
         "required": [
           "method"
         ],
         "type": "object",
         "properties": {
           "method": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf605AppClientAuthenticationUsedMethod"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf606AppClientAuthenticationUsedMethod"
           },
           "secretId": {
             "type": "string"
           }
         }
       },
-      "UserEventPayloadOneOf605GeolocationCity": {
+      "UserEventPayloadOneOf606GeolocationCity": {
         "required": [
           "names"
         ],
         "type": "object",
         "properties": {
           "names": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf605GeolocationCityNames"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf606GeolocationCityNames"
           }
         }
       },
-      "UserEventPayloadOneOf605GeolocationCountry": {
+      "UserEventPayloadOneOf606GeolocationCountry": {
         "required": [
           "names"
         ],
         "type": "object",
         "properties": {
           "names": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf605GeolocationCountryNames"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf606GeolocationCountryNames"
           }
         }
       },
-      "UserEventPayloadOneOf605GeolocationMostSpecificSubdivision": {
+      "UserEventPayloadOneOf606GeolocationMostSpecificSubdivision": {
         "required": [
           "names"
         ],
         "type": "object",
         "properties": {
           "names": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf605GeolocationMostSpecificSubdivisionNames"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf606GeolocationMostSpecificSubdivisionNames"
           }
         }
       },
-      "UserEventPayloadOneOf606PolicyClaimsItem": {
+      "UserEventPayloadOneOf607PolicyClaimsItem": {
         "required": [
           "name",
           "values"
@@ -86631,13 +86666,13 @@
           "values": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf606PolicyClaimsItemValuesItem"
+              "$ref": "#/components/schemas/UserEventPayloadOneOf607PolicyClaimsItemValuesItem"
             }
           }
         },
         "description": "Claim matchers an OIDC token must satisfy to use the policy."
       },
-      "UserEventPayloadOneOf606PolicyResources": {
+      "UserEventPayloadOneOf607PolicyResources": {
         "required": [
           "projectIds"
         ],
@@ -86653,7 +86688,7 @@
         "description": "Resource boundary, or \u0060null\u0060 when the policy has none.",
         "nullable": true
       },
-      "UserEventPayloadOneOf607AfterClaimsItem": {
+      "UserEventPayloadOneOf608AfterClaimsItem": {
         "required": [
           "name",
           "values"
@@ -86666,13 +86701,13 @@
           "values": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf607AfterClaimsItemValuesItem"
+              "$ref": "#/components/schemas/UserEventPayloadOneOf608AfterClaimsItemValuesItem"
             }
           }
         },
         "description": "Claim matchers an OIDC token must satisfy to use the policy."
       },
-      "UserEventPayloadOneOf607AfterResources": {
+      "UserEventPayloadOneOf608AfterResources": {
         "required": [
           "projectIds"
         ],
@@ -86688,7 +86723,7 @@
         "description": "Resource boundary, or \u0060null\u0060 when the policy has none.",
         "nullable": true
       },
-      "UserEventPayloadOneOf607BeforeClaimsItem": {
+      "UserEventPayloadOneOf608BeforeClaimsItem": {
         "required": [
           "name",
           "values"
@@ -86701,13 +86736,13 @@
           "values": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/UserEventPayloadOneOf607BeforeClaimsItemValuesItem"
+              "$ref": "#/components/schemas/UserEventPayloadOneOf608BeforeClaimsItemValuesItem"
             }
           }
         },
         "description": "Claim matchers an OIDC token must satisfy to use the policy."
       },
-      "UserEventPayloadOneOf607BeforeResources": {
+      "UserEventPayloadOneOf608BeforeResources": {
         "required": [
           "projectIds"
         ],
@@ -86722,39 +86757,6 @@
         },
         "description": "Resource boundary, or \u0060null\u0060 when the policy has none.",
         "nullable": true
-      },
-      "UserEventPayloadOneOf608GeolocationCity": {
-        "required": [
-          "names"
-        ],
-        "type": "object",
-        "properties": {
-          "names": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf608GeolocationCityNames"
-          }
-        }
-      },
-      "UserEventPayloadOneOf608GeolocationCountry": {
-        "required": [
-          "names"
-        ],
-        "type": "object",
-        "properties": {
-          "names": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf608GeolocationCountryNames"
-          }
-        }
-      },
-      "UserEventPayloadOneOf608GeolocationMostSpecificSubdivision": {
-        "required": [
-          "names"
-        ],
-        "type": "object",
-        "properties": {
-          "names": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf608GeolocationMostSpecificSubdivisionNames"
-          }
-        }
       },
       "UserEventPayloadOneOf609GeolocationCity": {
         "required": [
@@ -86819,6 +86821,39 @@
         "properties": {
           "names": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf610GeolocationMostSpecificSubdivisionNames"
+          }
+        }
+      },
+      "UserEventPayloadOneOf611GeolocationCity": {
+        "required": [
+          "names"
+        ],
+        "type": "object",
+        "properties": {
+          "names": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf611GeolocationCityNames"
+          }
+        }
+      },
+      "UserEventPayloadOneOf611GeolocationCountry": {
+        "required": [
+          "names"
+        ],
+        "type": "object",
+        "properties": {
+          "names": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf611GeolocationCountryNames"
+          }
+        }
+      },
+      "UserEventPayloadOneOf611GeolocationMostSpecificSubdivision": {
+        "required": [
+          "names"
+        ],
+        "type": "object",
+        "properties": {
+          "names": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf611GeolocationMostSpecificSubdivisionNames"
           }
         }
       },
@@ -87387,7 +87422,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf605GeolocationCityNames": {
+      "UserEventPayloadOneOf606GeolocationCityNames": {
         "required": [
           "en"
         ],
@@ -87398,7 +87433,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf605GeolocationCountryNames": {
+      "UserEventPayloadOneOf606GeolocationCountryNames": {
         "required": [
           "en"
         ],
@@ -87409,7 +87444,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf605GeolocationMostSpecificSubdivisionNames": {
+      "UserEventPayloadOneOf606GeolocationMostSpecificSubdivisionNames": {
         "required": [
           "en"
         ],
@@ -87420,7 +87455,7 @@
           }
         }
       },
-      "UserEventPayloadOneOf606PolicyClaimsItemValuesItem": {
+      "UserEventPayloadOneOf607PolicyClaimsItemValuesItem": {
         "required": [
           "value",
           "wildcards"
@@ -87431,11 +87466,11 @@
             "type": "string"
           },
           "wildcards": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf606PolicyClaimsItemValuesItemWildcards"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf607PolicyClaimsItemValuesItemWildcards"
           }
         }
       },
-      "UserEventPayloadOneOf607AfterClaimsItemValuesItem": {
+      "UserEventPayloadOneOf608AfterClaimsItemValuesItem": {
         "required": [
           "value",
           "wildcards"
@@ -87446,11 +87481,11 @@
             "type": "string"
           },
           "wildcards": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf607AfterClaimsItemValuesItemWildcards"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf608AfterClaimsItemValuesItemWildcards"
           }
         }
       },
-      "UserEventPayloadOneOf607BeforeClaimsItemValuesItem": {
+      "UserEventPayloadOneOf608BeforeClaimsItemValuesItem": {
         "required": [
           "value",
           "wildcards"
@@ -87461,40 +87496,7 @@
             "type": "string"
           },
           "wildcards": {
-            "$ref": "#/components/schemas/UserEventPayloadOneOf607BeforeClaimsItemValuesItemWildcards"
-          }
-        }
-      },
-      "UserEventPayloadOneOf608GeolocationCityNames": {
-        "required": [
-          "en"
-        ],
-        "type": "object",
-        "properties": {
-          "en": {
-            "type": "string"
-          }
-        }
-      },
-      "UserEventPayloadOneOf608GeolocationCountryNames": {
-        "required": [
-          "en"
-        ],
-        "type": "object",
-        "properties": {
-          "en": {
-            "type": "string"
-          }
-        }
-      },
-      "UserEventPayloadOneOf608GeolocationMostSpecificSubdivisionNames": {
-        "required": [
-          "en"
-        ],
-        "type": "object",
-        "properties": {
-          "en": {
-            "type": "string"
+            "$ref": "#/components/schemas/UserEventPayloadOneOf608BeforeClaimsItemValuesItemWildcards"
           }
         }
       },
@@ -87554,6 +87556,39 @@
         }
       },
       "UserEventPayloadOneOf610GeolocationMostSpecificSubdivisionNames": {
+        "required": [
+          "en"
+        ],
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string"
+          }
+        }
+      },
+      "UserEventPayloadOneOf611GeolocationCityNames": {
+        "required": [
+          "en"
+        ],
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string"
+          }
+        }
+      },
+      "UserEventPayloadOneOf611GeolocationCountryNames": {
+        "required": [
+          "en"
+        ],
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string"
+          }
+        }
+      },
+      "UserEventPayloadOneOf611GeolocationMostSpecificSubdivisionNames": {
         "required": [
           "en"
         ],
@@ -89161,7 +89196,7 @@
           },
           "includeByokInQuota": {
             "type": "boolean",
-            "description": "Whether BYOK usage counts toward this budget."
+            "description": "Whether BYOK usage counts toward this budget. When omitted, an existing budget keeps its setting, and a new budget, or one removed and added again, gets \u0060false\u0060."
           },
           "alertThresholds": {
             "type": "array",
@@ -94731,6 +94766,15 @@
           }
         ]
       },
+      "MintIntegrationResourceTokenRequest": {
+        "type": "object",
+        "properties": {
+          "claims": {
+            "$ref": "#/components/schemas/MintIntegrationResourceTokenRequestClaims"
+          }
+        },
+        "additionalProperties": false
+      },
       "MintIntegrationResourceToken200Response": {
         "required": [
           "expiresAt",
@@ -94981,6 +95025,9 @@
             "type": "string",
             "description": "The ID of the billing plan the resource is subscribed to, if applicable"
           },
+          "callerClaims": {
+            "$ref": "#/components/schemas/GetIntegrationResource200ResponseCallerClaims"
+          },
           "credentialTypes": {
             "type": "array",
             "items": {
@@ -95064,6 +95111,9 @@
           },
           "customClaims": {
             "$ref": "#/components/schemas/ImportResourceRequestCustomClaims"
+          },
+          "callerClaims": {
+            "$ref": "#/components/schemas/ImportResourceRequestCallerClaims"
           }
         },
         "additionalProperties": false
@@ -95108,6 +95158,9 @@
           },
           "customClaims": {
             "$ref": "#/components/schemas/UpdateResourceRequestCustomClaims"
+          },
+          "callerClaims": {
+            "$ref": "#/components/schemas/UpdateResourceRequestCallerClaims"
           },
           "credentialTypes": {
             "maxItems": 2,
@@ -163271,6 +163324,13 @@
         ],
         "type": "object",
         "properties": {
+          "discounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItem"
+            },
+            "description": "Discounts for the initial purchase and recurring billing. Requires subscription_price_write."
+          },
           "fromPlan": {
             "$ref": "#/components/schemas/BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1FromPlan"
           },
@@ -165824,6 +165884,76 @@
             "mapping": {
               "system": "#/components/schemas/PatchTeamRequestDeploymentPolicyAnyOf1DeploymentSourcesAnyOf1ItemEnvironmentsItemAnyOf1",
               "custom": "#/components/schemas/PatchTeamRequestDeploymentPolicyAnyOf1DeploymentSourcesAnyOf1ItemEnvironmentsItemAnyOf2"
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemAppliesTo": {
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "subscription": "#/components/schemas/TaggedSubscriptionVariant4B25D88853EE9B59",
+            "items": "#/components/schemas/TaggedItemsVariant90EA3AFD49AC0A6F"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemAppliesToOneOf1"
+            },
+            {
+              "$ref": "#/components/schemas/BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemAppliesToOneOf2"
+            }
+          ],
+          "discriminator": {
+            "propertyName": "type",
+            "mapping": {
+              "subscription": "#/components/schemas/BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemAppliesToOneOf1",
+              "items": "#/components/schemas/BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemAppliesToOneOf2"
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemDuration": {
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "cycles": "#/components/schemas/TaggedCyclesVariant6939AA17AA1C06EC",
+            "forever": "#/components/schemas/TaggedForeverVariantC50C34B6AFA84543"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemDurationOneOf1"
+            },
+            {
+              "$ref": "#/components/schemas/BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemDurationOneOf2"
+            }
+          ],
+          "discriminator": {
+            "propertyName": "type",
+            "mapping": {
+              "cycles": "#/components/schemas/BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemDurationOneOf1",
+              "forever": "#/components/schemas/BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemDurationOneOf2"
             }
           }
         },
@@ -170368,6 +170498,12 @@
       },
       "PerimeterRoutesItemOneOf1UseDefaultProperty": {
         "type": "object"
+      },
+      "UserEventPayloadOneOf101ClaimsProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
       },
       "UserEventPayloadOneOf136PrevProjectAnalyticsProperty": {
         "type": "object",
@@ -175049,6 +175185,13 @@
         },
         "description": "Shared metadata for a Flags SDK key, safe to return on both LIST and CREATE. Never contains cleartext secrets."
       },
+      "MintIntegrationResourceTokenRequestClaims": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        },
+        "description": "Claims to set on the token, by name. Only when minting with a user token, and only the claims the resource lets callers set. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be set."
+      },
       "GetBillingPlans200ResponsePlansItem": {
         "required": [
           "description",
@@ -175242,6 +175385,18 @@
           }
         }
       },
+      "GetIntegrationResource200ResponseCallerClaims": {
+        "type": "object",
+        "properties": {
+          "claimRules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetIntegrationResource200ResponseCallerClaimsClaimRulesItem"
+            }
+          }
+        },
+        "description": "The rules for the claims a team member may set when minting a resource token for this resource with a user token"
+      },
       "GetIntegrationResource200ResponseCustomClaims": {
         "type": "object",
         "properties": {
@@ -175426,6 +175581,20 @@
         "additionalProperties": false,
         "description": "Custom claims embedded in the resource tokens Vercel mints for this resource."
       },
+      "ImportResourceRequestCallerClaims": {
+        "type": "object",
+        "properties": {
+          "claimRules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportResourceRequestCallerClaimsClaimRulesItem"
+            },
+            "description": "Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no \u0060when\u0060 or has a \u0060when.user_role\u0060 that includes the team member\u0027s role on the installation."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token."
+      },
       "UpdateResourceRequestMetadata": {
         "type": "object"
       },
@@ -175502,6 +175671,20 @@
         },
         "additionalProperties": false,
         "description": "Custom claims embedded in the resource tokens Vercel mints for this resource."
+      },
+      "UpdateResourceRequestCallerClaims": {
+        "type": "object",
+        "properties": {
+          "claimRules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateResourceRequestCallerClaimsClaimRulesItem"
+            },
+            "description": "Rules that decide which claims a team member can set. A team member can set a claim when a rule names it and either has no \u0060when\u0060 or has a \u0060when.user_role\u0060 that includes the team member\u0027s role on the installation."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token."
       },
       "SubmitBillingDataRequestPeriod": {
         "required": [
@@ -227665,6 +227848,26 @@
         },
         "additionalProperties": false
       },
+      "BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItem": {
+        "required": [
+          "appliesTo",
+          "discount",
+          "duration"
+        ],
+        "type": "object",
+        "properties": {
+          "appliesTo": {
+            "$ref": "#/components/schemas/BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemAppliesTo"
+          },
+          "discount": {
+            "$ref": "#/components/schemas/BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemDiscount"
+          },
+          "duration": {
+            "$ref": "#/components/schemas/BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemDuration"
+          }
+        },
+        "description": "Discounts for the initial purchase and recurring billing. Requires subscription_price_write."
+      },
       "BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1FromPlan": {
         "required": [
           "currentCycleEndDate",
@@ -230150,6 +230353,23 @@
         },
         "description": "Any settings provided for the resource to support its product\u0027s protocols"
       },
+      "GetIntegrationResource200ResponseCallerClaimsClaimRulesItem": {
+        "required": [
+          "allowedClaims"
+        ],
+        "type": "object",
+        "properties": {
+          "allowedClaims": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "when": {
+            "$ref": "#/components/schemas/GetIntegrationResource200ResponseCallerClaimsClaimRulesItemWhen"
+          }
+        }
+      },
       "GetIntegrationResource200ResponseCustomClaimsClaimRulesItem": {
         "required": [
           "claims"
@@ -230249,6 +230469,25 @@
         },
         "additionalProperties": false
       },
+      "ImportResourceRequestCallerClaimsClaimRulesItem": {
+        "required": [
+          "allowedClaims"
+        ],
+        "type": "object",
+        "properties": {
+          "when": {
+            "$ref": "#/components/schemas/ImportResourceRequestCallerClaimsClaimRulesItemWhen"
+          },
+          "allowedClaims": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed."
+          }
+        },
+        "additionalProperties": false
+      },
       "UpdateResourceRequestBillingPlanDetailsItem": {
         "required": [
           "label"
@@ -230290,6 +230529,25 @@
           },
           "claims": {
             "$ref": "#/components/schemas/UpdateResourceRequestCustomClaimsClaimRulesItemClaims"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateResourceRequestCallerClaimsClaimRulesItem": {
+        "required": [
+          "allowedClaims"
+        ],
+        "type": "object",
+        "properties": {
+          "when": {
+            "$ref": "#/components/schemas/UpdateResourceRequestCallerClaimsClaimRulesItemWhen"
+          },
+          "allowedClaims": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of the claims a caller may set when the rule applies. [Standard claims](https://vercel.com/docs/integrations/create-integration/oidc-resource-tokens/claims#standard-claims) cannot be allowed."
           }
         },
         "additionalProperties": false
@@ -255546,6 +255804,13 @@
               "type": "string"
             },
             "description": "Applies only when the token is minted for one of these environments: \u0060production\u0060, \u0060preview\u0060, \u0060development\u0060, or a custom environment slug. A custom environment also matches \u0060preview\u0060."
+          },
+          "user_role": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateIntegrationDeploymentActionRequestOutcomesItemOneOf2ClaimRulesItemWhenUserRoleItem"
+            }
           }
         },
         "additionalProperties": false
@@ -260508,6 +260773,22 @@
           "type": "string"
         }
       },
+      "BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemDiscount": {
+        "required": [
+          "percentage",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "percentage": {
+            "type": "string",
+            "description": "The percentage reduction, from 0 to 100"
+          },
+          "type": {
+            "$ref": "#/components/schemas/PercentageType"
+          }
+        }
+      },
       "BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1FromPlanAdditionalSubscriptionsItem": {
         "required": [
           "currentCycleEndDate",
@@ -261957,6 +262238,17 @@
           }
         }
       },
+      "GetIntegrationResource200ResponseCallerClaimsClaimRulesItemWhen": {
+        "type": "object",
+        "properties": {
+          "user_role": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetIntegrationResource200ResponseCallerClaimsClaimRulesItemWhenUserRoleItem"
+            }
+          }
+        }
+      },
       "GetIntegrationResource200ResponseCustomClaimsClaimRulesItemClaims": {
         "type": "object",
         "additionalProperties": {
@@ -261976,6 +262268,12 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "user_role": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetIntegrationResource200ResponseCustomClaimsClaimRulesItemWhenUserRoleItem"
             }
           }
         }
@@ -262016,6 +262314,13 @@
               "type": "string"
             },
             "description": "Applies only when the token is minted for one of these environments: \u0060production\u0060, \u0060preview\u0060, \u0060development\u0060, or a custom environment slug. A custom environment also matches \u0060preview\u0060."
+          },
+          "user_role": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportResourceRequestCustomClaimsClaimRulesItemWhenUserRoleItem"
+            }
           }
         },
         "additionalProperties": false
@@ -262026,6 +262331,19 @@
           "$ref": "#/components/schemas/ImportResourceRequestCustomClaimsClaimRulesItemClaimsAdditionalProperties"
         },
         "description": "Claims to set (string, number, boolean, or array of strings), shallow-merged over earlier rules and over the default claims. \u0060null\u0060 removes a claim. Reserved claims cannot be set; \u0060aud\u0060 and \u0060sub\u0060 can be overridden with a string but not removed."
+      },
+      "ImportResourceRequestCallerClaimsClaimRulesItemWhen": {
+        "type": "object",
+        "properties": {
+          "user_role": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportResourceRequestCallerClaimsClaimRulesItemWhenUserRoleItem"
+            }
+          }
+        },
+        "additionalProperties": false
       },
       "UpdateResourceRequestCustomClaimsClaimRulesItemWhen": {
         "type": "object",
@@ -262048,6 +262366,13 @@
               "type": "string"
             },
             "description": "Applies only when the token is minted for one of these environments: \u0060production\u0060, \u0060preview\u0060, \u0060development\u0060, or a custom environment slug. A custom environment also matches \u0060preview\u0060."
+          },
+          "user_role": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateResourceRequestCustomClaimsClaimRulesItemWhenUserRoleItem"
+            }
           }
         },
         "additionalProperties": false
@@ -262058,6 +262383,19 @@
           "$ref": "#/components/schemas/UpdateResourceRequestCustomClaimsClaimRulesItemClaimsAdditionalProperties"
         },
         "description": "Claims to set (string, number, boolean, or array of strings), shallow-merged over earlier rules and over the default claims. \u0060null\u0060 removes a claim. Reserved claims cannot be set; \u0060aud\u0060 and \u0060sub\u0060 can be overridden with a string but not removed."
+      },
+      "UpdateResourceRequestCallerClaimsClaimRulesItemWhen": {
+        "type": "object",
+        "properties": {
+          "user_role": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateResourceRequestCallerClaimsClaimRulesItemWhenUserRoleItem"
+            }
+          }
+        },
+        "additionalProperties": false
       },
       "GetConfigurationProducts200ResponseProductsItemMetadataSchemaProperties": {
         "type": "object",
@@ -285595,6 +285933,7 @@
           "authorization-session-revoked",
           "authorize-git-deployment",
           "auto-expose-system-envs",
+          "automation-approval-changed",
           "avatar",
           "billing-settings-updated",
           "bulk-redirects-settings-updated",
@@ -286956,6 +287295,10 @@
             {
               "value": "auto-expose-system-envs",
               "name": "AutoExposeSystemEnvs"
+            },
+            {
+              "value": "automation-approval-changed",
+              "name": "AutomationApprovalChanged"
             },
             {
               "value": "avatar",
@@ -290309,6 +290652,7 @@
           "authorization-session-revoked",
           "authorize-git-deployment",
           "auto-expose-system-envs",
+          "automation-approval-changed",
           "avatar",
           "billing-settings-updated",
           "bulk-redirects-settings-updated",
@@ -291670,6 +292014,10 @@
             {
               "value": "auto-expose-system-envs",
               "name": "AutoExposeSystemEnvs"
+            },
+            {
+              "value": "automation-approval-changed",
+              "name": "AutomationApprovalChanged"
             },
             {
               "value": "avatar",
@@ -294887,6 +295235,7 @@
           "authorization-session-revoked",
           "authorize-git-deployment",
           "auto-expose-system-envs",
+          "automation-approval-changed",
           "avatar",
           "billing-settings-updated",
           "bulk-redirects-settings-updated",
@@ -296247,6 +296596,10 @@
             {
               "value": "auto-expose-system-envs",
               "name": "AutoExposeSystemEnvs"
+            },
+            {
+              "value": "automation-approval-changed",
+              "name": "AutomationApprovalChanged"
             },
             {
               "value": "avatar",
@@ -309216,7 +309569,33 @@
           ]
         }
       },
-      "UserEventPayloadOneOf597Outcome": {
+      "UserEventPayloadOneOf595Outcome": {
+        "enum": [
+          "approved",
+          "partial",
+          "revoked"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UserEventPayloadOneOf595Outcome",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "approved",
+              "name": "Approved"
+            },
+            {
+              "value": "partial",
+              "name": "Partial"
+            },
+            {
+              "value": "revoked",
+              "name": "Revoked"
+            }
+          ]
+        }
+      },
+      "UserEventPayloadOneOf598Outcome": {
         "enum": [
           "cancelled",
           "completed",
@@ -309224,7 +309603,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf597Outcome",
+          "name": "UserEventPayloadOneOf598Outcome",
           "modelAsString": false,
           "values": [
             {
@@ -309238,28 +309617,6 @@
             {
               "value": "failed",
               "name": "Failed"
-            }
-          ]
-        }
-      },
-      "UserEventPayloadOneOf598TargetKind": {
-        "enum": [
-          "project",
-          "repository"
-        ],
-        "type": "string",
-        "description": "A repository\u0027s findings are in code no project runs.",
-        "x-ms-enum": {
-          "name": "UserEventPayloadOneOf598TargetKind",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "project",
-              "name": "Project"
-            },
-            {
-              "value": "repository",
-              "name": "Repository"
             }
           ]
         }
@@ -309286,32 +309643,6 @@
           ]
         }
       },
-      "UserEventPayloadOneOf599CloseReason": {
-        "enum": [
-          "accepted-risk",
-          "false-positive",
-          "resolved"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "UserEventPayloadOneOf599CloseReason",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "accepted-risk",
-              "name": "AcceptedRisk"
-            },
-            {
-              "value": "false-positive",
-              "name": "FalsePositive"
-            },
-            {
-              "value": "resolved",
-              "name": "Resolved"
-            }
-          ]
-        }
-      },
       "UserEventPayloadOneOf600TargetKind": {
         "enum": [
           "project",
@@ -309334,14 +309665,15 @@
           ]
         }
       },
-      "UserEventPayloadOneOf600DismissalReason": {
+      "UserEventPayloadOneOf600CloseReason": {
         "enum": [
           "accepted-risk",
-          "false-positive"
+          "false-positive",
+          "resolved"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf600DismissalReason",
+          "name": "UserEventPayloadOneOf600CloseReason",
           "modelAsString": false,
           "values": [
             {
@@ -309351,6 +309683,10 @@
             {
               "value": "false-positive",
               "name": "FalsePositive"
+            },
+            {
+              "value": "resolved",
+              "name": "Resolved"
             }
           ]
         }
@@ -309377,14 +309713,57 @@
           ]
         }
       },
-      "UserEventPayloadOneOf601Outcome": {
+      "UserEventPayloadOneOf601DismissalReason": {
+        "enum": [
+          "accepted-risk",
+          "false-positive"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UserEventPayloadOneOf601DismissalReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "accepted-risk",
+              "name": "AcceptedRisk"
+            },
+            {
+              "value": "false-positive",
+              "name": "FalsePositive"
+            }
+          ]
+        }
+      },
+      "UserEventPayloadOneOf602TargetKind": {
+        "enum": [
+          "project",
+          "repository"
+        ],
+        "type": "string",
+        "description": "A repository\u0027s findings are in code no project runs.",
+        "x-ms-enum": {
+          "name": "UserEventPayloadOneOf602TargetKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "project",
+              "name": "Project"
+            },
+            {
+              "value": "repository",
+              "name": "Repository"
+            }
+          ]
+        }
+      },
+      "UserEventPayloadOneOf602Outcome": {
         "enum": [
           "committed",
           "pull_request_opened"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf601Outcome",
+          "name": "UserEventPayloadOneOf602Outcome",
           "modelAsString": false,
           "values": [
             {
@@ -309398,7 +309777,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf605AuthMethod": {
+      "UserEventPayloadOneOf606AuthMethod": {
         "enum": [
           "app",
           "apple",
@@ -309421,7 +309800,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf605AuthMethod",
+          "name": "UserEventPayloadOneOf606AuthMethod",
           "modelAsString": false,
           "values": [
             {
@@ -309499,7 +309878,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf605GrantType": {
+      "UserEventPayloadOneOf606GrantType": {
         "enum": [
           "authorization_code",
           "urn:ietf:params:oauth:grant-type:device_code",
@@ -309507,7 +309886,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf605GrantType",
+          "name": "UserEventPayloadOneOf606GrantType",
           "modelAsString": false,
           "values": [
             {
@@ -309525,7 +309904,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf605IncludesRefreshToken": {
+      "UserEventPayloadOneOf606IncludesRefreshToken": {
         "enum": [
           false,
           true
@@ -309567,7 +309946,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf608HasAuthorizationDetails": {
+      "UserEventPayloadOneOf609HasAuthorizationDetails": {
         "enum": [
           false,
           true
@@ -309575,7 +309954,7 @@
         "type": "boolean",
         "description": "Whether the token was issued with RFC 9396 authorization details."
       },
-      "UserEventPayloadOneOf608OrganizationScope": {
+      "UserEventPayloadOneOf609OrganizationScope": {
         "enum": [
           false,
           true
@@ -309583,7 +309962,7 @@
         "type": "boolean",
         "description": "Present when the token is also scoped to the Organization backing team, granting OrgAdmin access to child teams after the Organization enforces SSO."
       },
-      "UserEventPayloadOneOf608Origin": {
+      "UserEventPayloadOneOf609Origin": {
         "enum": [
           "app",
           "apple",
@@ -309607,7 +309986,7 @@
         "type": "string",
         "description": "How the token was issued. Always \u0060\u0027manual\u0027\u0060 for explicit PAT creation.",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf608Origin",
+          "name": "UserEventPayloadOneOf609Origin",
           "modelAsString": false,
           "values": [
             {
@@ -309685,7 +310064,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf608ProjectScope": {
+      "UserEventPayloadOneOf609ProjectScope": {
         "enum": [
           "account",
           "project-only"
@@ -309693,7 +310072,7 @@
         "type": "string",
         "description": "Present when \u0060scope\u0060 is \u0060\u0027project\u0027\u0060.",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf608ProjectScope",
+          "name": "UserEventPayloadOneOf609ProjectScope",
           "modelAsString": false,
           "values": [
             {
@@ -309707,7 +310086,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf608Scope": {
+      "UserEventPayloadOneOf609Scope": {
         "enum": [
           "project",
           "team",
@@ -309716,7 +310095,7 @@
         "type": "string",
         "description": "Scope of the token: - \u0060\u0027user\u0027\u0060: full-account token (not tied to any team). - \u0060\u0027team\u0027\u0060: scoped to a single team. - \u0060\u0027project\u0027\u0060: scoped to a single project within a team.",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf608Scope",
+          "name": "UserEventPayloadOneOf609Scope",
           "modelAsString": false,
           "values": [
             {
@@ -309767,28 +310146,28 @@
           ]
         }
       },
-      "UserEventPayloadOneOf609Expired": {
+      "UserEventPayloadOneOf610Expired": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf609Leaked": {
+      "UserEventPayloadOneOf610Leaked": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf609LogoutSource": {
+      "UserEventPayloadOneOf610LogoutSource": {
         "enum": [
           "v0",
           "vercel"
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf609LogoutSource",
+          "name": "UserEventPayloadOneOf610LogoutSource",
           "modelAsString": false,
           "values": [
             {
@@ -309802,7 +310181,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf609Origin": {
+      "UserEventPayloadOneOf610Origin": {
         "enum": [
           "app",
           "apple",
@@ -309825,7 +310204,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf609Origin",
+          "name": "UserEventPayloadOneOf610Origin",
           "modelAsString": false,
           "values": [
             {
@@ -309919,14 +310298,14 @@
           ]
         }
       },
-      "UserEventPayloadOneOf609Revoked": {
+      "UserEventPayloadOneOf610Revoked": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf609Scope": {
+      "UserEventPayloadOneOf610Scope": {
         "enum": [
           "project",
           "team",
@@ -309934,7 +310313,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf609Scope",
+          "name": "UserEventPayloadOneOf610Scope",
           "modelAsString": false,
           "values": [
             {
@@ -320876,7 +321255,7 @@
           ]
         }
       },
-      "UserEventPayloadOneOf605AppClientAuthenticationUsedMethod": {
+      "UserEventPayloadOneOf606AppClientAuthenticationUsedMethod": {
         "enum": [
           "client_secret_basic",
           "client_secret_jwt",
@@ -320887,7 +321266,7 @@
         ],
         "type": "string",
         "x-ms-enum": {
-          "name": "UserEventPayloadOneOf605AppClientAuthenticationUsedMethod",
+          "name": "UserEventPayloadOneOf606AppClientAuthenticationUsedMethod",
           "modelAsString": false,
           "values": [
             {
@@ -321570,21 +321949,21 @@
           ]
         }
       },
-      "UserEventPayloadOneOf606PolicyClaimsItemValuesItemWildcards": {
+      "UserEventPayloadOneOf607PolicyClaimsItemValuesItemWildcards": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf607AfterClaimsItemValuesItemWildcards": {
+      "UserEventPayloadOneOf608AfterClaimsItemValuesItemWildcards": {
         "enum": [
           false,
           true
         ],
         "type": "boolean"
       },
-      "UserEventPayloadOneOf607BeforeClaimsItemValuesItemWildcards": {
+      "UserEventPayloadOneOf608BeforeClaimsItemValuesItemWildcards": {
         "enum": [
           false,
           true
@@ -332238,6 +332617,7 @@
           "arm64"
         ],
         "type": "string",
+        "description": "The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to \u0060amd64\u0060. \u0060arm64\u0060 is in beta.",
         "example": "arm64",
         "x-ms-enum": {
           "name": "CreateSandboxesV2RequestArchitecture",
@@ -333050,6 +333430,7 @@
           "arm64"
         ],
         "type": "string",
+        "description": "The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to \u0060amd64\u0060. \u0060arm64\u0060 is in beta.",
         "example": "arm64",
         "x-ms-enum": {
           "name": "CreateSandboxesV3RequestArchitecture",
@@ -333500,6 +333881,7 @@
           "arm64"
         ],
         "type": "string",
+        "description": "The CPU architecture of the sandbox. When omitted, the sandbox uses the architecture of its snapshot or image. An image built for both architectures defaults to \u0060amd64\u0060. \u0060arm64\u0060 is in beta.",
         "example": "arm64",
         "x-ms-enum": {
           "name": "CreateSandboxesV4RequestArchitecture",
@@ -364923,6 +365305,54 @@
             {
               "value": "preview",
               "name": "Preview"
+            }
+          ]
+        }
+      },
+      "ItemsType": {
+        "enum": [
+          "items"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ItemsType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "items",
+              "name": "Items"
+            }
+          ]
+        }
+      },
+      "CyclesType": {
+        "enum": [
+          "cycles"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "CyclesType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "cycles",
+              "name": "Cycles"
+            }
+          ]
+        }
+      },
+      "ForeverType": {
+        "enum": [
+          "forever"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ForeverType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "forever",
+              "name": "Forever"
             }
           ]
         }
@@ -419012,6 +419442,27 @@
           ]
         }
       },
+      "UpdateIntegrationDeploymentActionRequestOutcomesItemOneOf2ClaimRulesItemWhenUserRoleItem": {
+        "enum": [
+          "ADMIN",
+          "USER"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UpdateIntegrationDeploymentActionRequestOutcomesItemOneOf2ClaimRulesItemWhenUserRoleItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ADMIN",
+              "name": "Admin"
+            },
+            {
+              "value": "USER",
+              "name": "User"
+            }
+          ]
+        }
+      },
       "CancelDeployment200ResponseServicesItemOneOf1BuilderConfigBundle": {
         "enum": [
           false,
@@ -429749,6 +430200,22 @@
           ]
         }
       },
+      "PercentageType": {
+        "enum": [
+          "percentage"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PercentageType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "percentage",
+              "name": "Percentage"
+            }
+          ]
+        }
+      },
       "UnitModel": {
         "enum": [
           "unit"
@@ -430365,6 +430832,48 @@
         ],
         "type": "boolean"
       },
+      "GetIntegrationResource200ResponseCallerClaimsClaimRulesItemWhenUserRoleItem": {
+        "enum": [
+          "ADMIN",
+          "USER"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetIntegrationResource200ResponseCallerClaimsClaimRulesItemWhenUserRoleItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ADMIN",
+              "name": "Admin"
+            },
+            {
+              "value": "USER",
+              "name": "User"
+            }
+          ]
+        }
+      },
+      "GetIntegrationResource200ResponseCustomClaimsClaimRulesItemWhenUserRoleItem": {
+        "enum": [
+          "ADMIN",
+          "USER"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetIntegrationResource200ResponseCustomClaimsClaimRulesItemWhenUserRoleItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ADMIN",
+              "name": "Admin"
+            },
+            {
+              "value": "USER",
+              "name": "User"
+            }
+          ]
+        }
+      },
       "GetIntegrationResource200ResponseProtocolSettingsAuthenticationAppUrlsItemTarget": {
         "enum": [
           "development",
@@ -430387,6 +430896,90 @@
             {
               "value": "production",
               "name": "Production"
+            }
+          ]
+        }
+      },
+      "ImportResourceRequestCustomClaimsClaimRulesItemWhenUserRoleItem": {
+        "enum": [
+          "ADMIN",
+          "USER"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ImportResourceRequestCustomClaimsClaimRulesItemWhenUserRoleItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ADMIN",
+              "name": "Admin"
+            },
+            {
+              "value": "USER",
+              "name": "User"
+            }
+          ]
+        }
+      },
+      "ImportResourceRequestCallerClaimsClaimRulesItemWhenUserRoleItem": {
+        "enum": [
+          "ADMIN",
+          "USER"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ImportResourceRequestCallerClaimsClaimRulesItemWhenUserRoleItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ADMIN",
+              "name": "Admin"
+            },
+            {
+              "value": "USER",
+              "name": "User"
+            }
+          ]
+        }
+      },
+      "UpdateResourceRequestCustomClaimsClaimRulesItemWhenUserRoleItem": {
+        "enum": [
+          "ADMIN",
+          "USER"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UpdateResourceRequestCustomClaimsClaimRulesItemWhenUserRoleItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ADMIN",
+              "name": "Admin"
+            },
+            {
+              "value": "USER",
+              "name": "User"
+            }
+          ]
+        }
+      },
+      "UpdateResourceRequestCallerClaimsClaimRulesItemWhenUserRoleItem": {
+        "enum": [
+          "ADMIN",
+          "USER"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "UpdateResourceRequestCallerClaimsClaimRulesItemWhenUserRoleItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ADMIN",
+              "name": "Admin"
+            },
+            {
+              "value": "USER",
+              "name": "User"
             }
           ]
         }
@@ -502027,6 +502620,93 @@
           }
         ]
       },
+      "TaggedSubscriptionVariant4B25D88853EE9B59": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemAppliesTo"
+          },
+          {
+            "required": [
+              "type"
+            ],
+            "type": "object",
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/SubscriptionType"
+              }
+            }
+          }
+        ]
+      },
+      "TaggedItemsVariant90EA3AFD49AC0A6F": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemAppliesTo"
+          },
+          {
+            "required": [
+              "productAliases",
+              "type"
+            ],
+            "type": "object",
+            "properties": {
+              "productAliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Product aliases identifying items on the selected Plan"
+              },
+              "type": {
+                "$ref": "#/components/schemas/ItemsType"
+              }
+            }
+          }
+        ]
+      },
+      "TaggedCyclesVariant6939AA17AA1C06EC": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemDuration"
+          },
+          {
+            "required": [
+              "count",
+              "type"
+            ],
+            "type": "object",
+            "properties": {
+              "count": {
+                "type": "number",
+                "description": "The number of billing cycles, including the initial cycle"
+              },
+              "type": {
+                "$ref": "#/components/schemas/CyclesType"
+              }
+            },
+            "description": "Starts at subscription activation. Finite targets must share a supported billing cadence."
+          }
+        ]
+      },
+      "TaggedForeverVariantC50C34B6AFA84543": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemDuration"
+          },
+          {
+            "required": [
+              "type"
+            ],
+            "type": "object",
+            "properties": {
+              "type": {
+                "$ref": "#/components/schemas/ForeverType"
+              }
+            },
+            "description": "Starts at subscription activation. Finite targets must share a supported billing cadence."
+          }
+        ]
+      },
       "GetDeployment200ResponseOneOf2ServicesItemOneOf2RoutesItemOneOf1HasItemOneOf1Variant": {
         "allOf": [
           {
@@ -508769,6 +509449,12 @@
     },
     "PerimeterRoutesItemOneOf1UseDefault": {
       "type": "object"
+    },
+    "UserEventPayloadOneOf101Claims": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
     },
     "UserEventPayloadOneOf136PrevProjectAnalytics": {
       "type": "object",
@@ -537133,6 +537819,65 @@
         }
       },
       "additionalProperties": false
+    },
+    "BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemAppliesToOneOf1": {
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/SubscriptionType"
+        }
+      }
+    },
+    "BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemAppliesToOneOf2": {
+      "required": [
+        "productAliases",
+        "type"
+      ],
+      "type": "object",
+      "properties": {
+        "productAliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Product aliases identifying items on the selected Plan"
+        },
+        "type": {
+          "$ref": "#/components/schemas/ItemsType"
+        }
+      }
+    },
+    "BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemDurationOneOf1": {
+      "required": [
+        "count",
+        "type"
+      ],
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "number",
+          "description": "The number of billing cycles, including the initial cycle"
+        },
+        "type": {
+          "$ref": "#/components/schemas/CyclesType"
+        }
+      },
+      "description": "Starts at subscription activation. Finite targets must share a supported billing cadence."
+    },
+    "BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemDurationOneOf2": {
+      "required": [
+        "type"
+      ],
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/components/schemas/ForeverType"
+        }
+      },
+      "description": "Starts at subscription activation. Finite targets must share a supported billing cadence."
     },
     "GetDeployment200ResponseOneOf2ServicesItemOneOf2RoutesItemOneOf1HasItemOneOf1": {
       "required": [

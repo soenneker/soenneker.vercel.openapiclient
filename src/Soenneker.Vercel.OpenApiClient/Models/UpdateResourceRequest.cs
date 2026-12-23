@@ -19,6 +19,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("billingPlan") is null) { _explicitNullValueBillingPlan = default!; _explicitNullProperties?.Remove("billingPlan"); }
             else if (parseNode.GetChildNode("billingPlan") is { } nullNodeBillingPlan && nullNodeBillingPlan.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BillingPlan = null;
+            if (parseNode.GetChildNode("callerClaims") is null) { _explicitNullValueCallerClaims = default!; _explicitNullProperties?.Remove("callerClaims"); }
+            else if (parseNode.GetChildNode("callerClaims") is { } nullNodeCallerClaims && nullNodeCallerClaims.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CallerClaims = null;
             if (parseNode.GetChildNode("credentialTypes") is null) { _explicitNullValueCredentialTypes = default!; _explicitNullProperties?.Remove("credentialTypes"); }
             else if (parseNode.GetChildNode("credentialTypes") is { } nullNodeCredentialTypes && nullNodeCredentialTypes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CredentialTypes = null;
             if (parseNode.GetChildNode("customClaims") is null) { _explicitNullValueCustomClaims = default!; _explicitNullProperties?.Remove("customClaims"); }
@@ -48,6 +50,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 #else
         public global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestBillingPlan BillingPlan { get => _explicitNullValueBillingPlan; set { _explicitNullValueBillingPlan = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("billingPlan"); else _explicitNullProperties?.Remove("billingPlan"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestBillingPlan _explicitNullValueBillingPlan = default!;
+#endif
+        /// <summary>Claims that can be set when minting a resource token with a user token. A claim set by the caller replaces the value given by custom claims. Never applies to tokens minted with a deployment or project OIDC token.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestCallerClaims? CallerClaims { get => _explicitNullValueCallerClaims; set { _explicitNullValueCallerClaims = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("callerClaims"); else _explicitNullProperties?.Remove("callerClaims"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestCallerClaims? _explicitNullValueCallerClaims = default!;
+#nullable restore
+#else
+        public global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestCallerClaims CallerClaims { get => _explicitNullValueCallerClaims; set { _explicitNullValueCallerClaims = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("callerClaims"); else _explicitNullProperties?.Remove("callerClaims"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestCallerClaims _explicitNullValueCallerClaims = default!;
 #endif
         /// <summary>The credential types the resource accepts: `static` for long-lived secrets, `oidc` for Vercel resource OIDC tokens. Can be set freely while the resource has none. After that, only to confirm a change Vercel requested with a secrets rotation, once it is complete. Without `static`, all long-lived secrets must be expired and removed, and no new ones minted or injected.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -141,9 +153,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "billingPlan", n => { BillingPlan = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestBillingPlan>(global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestBillingPlan.CreateFromDiscriminatorValue); } },
+                { "callerClaims", n => { CallerClaims = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestCallerClaims>(global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestCallerClaims.CreateFromDiscriminatorValue); } },
                 { "credentialTypes", n => { CredentialTypes = n.GetCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestCredentialTypesItem>()?.AsList(); } },
                 { "customClaims", n => { CustomClaims = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestCustomClaims>(global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestCustomClaims.CreateFromDiscriminatorValue); } },
                 { "extras", n => { Extras = n.GetObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestExtras>(global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestExtras.CreateFromDiscriminatorValue); } },
@@ -163,6 +176,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestBillingPlan>("billingPlan", BillingPlan);
+            writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestCallerClaims>("callerClaims", CallerClaims);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestCredentialTypesItem>("credentialTypes", CredentialTypes);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestCustomClaims>("customClaims", CustomClaims);
             writer.WriteObjectValue<global::Soenneker.Vercel.OpenApiClient.Models.UpdateResourceRequestExtras>("extras", Extras);
