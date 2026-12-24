@@ -24,6 +24,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("billingPlan") is { } nullNodeBillingPlan && nullNodeBillingPlan.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BillingPlan = null;
             if (parseNode.GetChildNode("createdAt") is null) { _explicitNullValueCreatedAt = default!; _explicitNullProperties?.Remove("createdAt"); }
             else if (parseNode.GetChildNode("createdAt") is { } nullNodeCreatedAt && nullNodeCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreatedAt = null;
+            if (parseNode.GetChildNode("dsyncExitStartedAt") is null) { _explicitNullValueDsyncExitStartedAt = default!; _explicitNullProperties?.Remove("dsyncExitStartedAt"); }
+            else if (parseNode.GetChildNode("dsyncExitStartedAt") is { } nullNodeDsyncExitStartedAt && nullNodeDsyncExitStartedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DsyncExitStartedAt = null;
             if (parseNode.GetChildNode("dsyncMode") is null) { _explicitNullValueDsyncMode = default!; _explicitNullProperties?.Remove("dsyncMode"); }
             else if (parseNode.GetChildNode("dsyncMode") is { } nullNodeDsyncMode && nullNodeDsyncMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DsyncMode = null;
             if (parseNode.GetChildNode("memberCount") is null) { _explicitNullValueMemberCount = default!; _explicitNullProperties?.Remove("memberCount"); }
@@ -70,6 +72,16 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 #else
         public string CreatedAt { get => _explicitNullValueCreatedAt; set { _explicitNullValueCreatedAt = value; AdditionalData?.Remove("createdAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("createdAt"); else _explicitNullProperties?.Remove("createdAt"); } }
         private string _explicitNullValueCreatedAt = default!;
+#endif
+        /// <summary>When the team started leaving the organization&apos;s Directory Sync. Present only while the memberships the directory grants are being written as stored rows; `dsyncMode` stays `organization` until that finishes.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DsyncExitStartedAt { get => _explicitNullValueDsyncExitStartedAt; set { _explicitNullValueDsyncExitStartedAt = value; AdditionalData?.Remove("dsyncExitStartedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dsyncExitStartedAt"); else _explicitNullProperties?.Remove("dsyncExitStartedAt"); } }
+        private string? _explicitNullValueDsyncExitStartedAt = default!;
+#nullable restore
+#else
+        public string DsyncExitStartedAt { get => _explicitNullValueDsyncExitStartedAt; set { _explicitNullValueDsyncExitStartedAt = value; AdditionalData?.Remove("dsyncExitStartedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dsyncExitStartedAt"); else _explicitNullProperties?.Remove("dsyncExitStartedAt"); } }
+        private string _explicitNullValueDsyncExitStartedAt = default!;
 #endif
         /// <summary>Whether the organization&apos;s Directory Sync manages the team&apos;s memberships.</summary>
         public global::Soenneker.Vercel.OpenApiClient.Models.OrganizationTeamListItemDsyncMode? DsyncMode { get => _explicitNullValueDsyncMode; set { _explicitNullValueDsyncMode = value; AdditionalData?.Remove("dsyncMode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dsyncMode"); else _explicitNullProperties?.Remove("dsyncMode"); } }
@@ -166,11 +178,12 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "avatar", n => { Avatar = n.GetStringValue(); } },
                 { "billingPlan", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.OrganizationTeamListItemBillingPlan>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueBillingPlan = default; _explicitNullProperties?.Remove("billingPlan"); AdditionalData["billingPlan"] = unknown; } else { BillingPlan = parsed; AdditionalData.Remove("billingPlan"); } } },
                 { "createdAt", n => { CreatedAt = n.GetStringValue(); } },
+                { "dsyncExitStartedAt", n => { DsyncExitStartedAt = n.GetStringValue(); } },
                 { "dsyncMode", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.OrganizationTeamListItemDsyncMode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDsyncMode = default; _explicitNullProperties?.Remove("dsyncMode"); AdditionalData["dsyncMode"] = unknown; } else { DsyncMode = parsed; AdditionalData.Remove("dsyncMode"); } } },
                 { "memberCount", n => { MemberCount = n.GetDoubleValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -193,6 +206,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteStringValue("avatar", Avatar);
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.OrganizationTeamListItemBillingPlan>("billingPlan", BillingPlan);
             writer.WriteStringValue("createdAt", CreatedAt);
+            writer.WriteStringValue("dsyncExitStartedAt", DsyncExitStartedAt);
             writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.OrganizationTeamListItemDsyncMode>("dsyncMode", DsyncMode);
             writer.WriteDoubleValue("memberCount", MemberCount);
             writer.WriteStringValue("name", Name);

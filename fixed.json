@@ -894,7 +894,7 @@
             }
           },
           "400": {
-            "description": "The request is invalid. When present, \u0060error.issues\u0060 identifies invalid fields by their dot-separated paths.",
+            "description": "The request is invalid. When present, \u0060error.issues\u0060 identifies invalid fields by their dot-separated paths, and \u0060error.message\u0060 summarizes the first one.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1033,7 +1033,7 @@
           "observability"
         ],
         "summary": "Query metrics",
-        "description": "Calculates one or more system or custom metrics over a time range for a team or selected projects.\n\nQueries can filter events using KQL, group results by dimensions and combine metrics using arithmetic formulas. For example, a query can calculate the percentage of function invocations that returned a server error, grouped by route.\n\nThe response includes a summary for the full time range. Setting \u0060bucketSeconds\u0060 or \u0060calendarBucket\u0060 also returns a time series. Groups can be ranked by their values over the full range.\n\nWhen all metrics are custom, \u0060groupBy\u0060 and KQL filters accept \u0060plan\u0060, \u0060attributes.plan\u0060 and \u0060attributes/\u0027plan\u0027\u0060 for the same key. Built-in and reserved names take precedence: \u0060deploymentId\u0060 is a built-in dimension, while \u0060attributes/\u0027deploymentId\u0027\u0060 is a custom attribute.\n\nSee \u0060GET /v1/observability/metrics/schema\u0060 for available metrics, aggregations and dimensions.",
+        "description": "Calculates one or more system or custom metrics over a time range for a team or selected projects.\n\nQueries can filter events using KQL, group results by dimensions and combine metrics using arithmetic formulas. For example, a query can calculate the percentage of function invocations that returned a server error, grouped by route.\n\nThe response includes a summary for the full time range. Setting \u0060bucketSeconds\u0060 or \u0060calendarBucket\u0060 also returns a time series. Groups can be ranked by their values over the full range.\n\nWhen all metrics are custom, \u0060groupBy\u0060 and KQL filters accept \u0060plan\u0060, \u0060attributes.plan\u0060 and \u0060attributes/\u0027plan\u0027\u0060 for the same key. Built-in and reserved names take precedence: \u0060deploymentId\u0060 is a built-in dimension, while \u0060attributes/\u0027deploymentId\u0027\u0060 is a custom attribute.\n\nSee \u0060GET /v1/observability/metrics/schema\u0060 for available metrics, aggregations and dimensions. Built-in dimension names are camelCase, such as \u0060requestPath\u0060 and \u0060httpStatus\u0060.",
         "operationId": "QueryObservabilityMetrics",
         "parameters": [
           {
@@ -1203,7 +1203,7 @@
             }
           },
           "400": {
-            "description": "The request is invalid. When present, \u0060error.issues\u0060 identifies invalid fields by their dot-separated paths.",
+            "description": "The request is invalid. When present, \u0060error.issues\u0060 identifies invalid fields by their dot-separated paths, and \u0060error.message\u0060 summarizes the first one.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1458,7 +1458,7 @@
             }
           },
           "400": {
-            "description": "The request is invalid. When present, \u0060error.issues\u0060 identifies invalid fields by their dot-separated paths.",
+            "description": "The request is invalid. When present, \u0060error.issues\u0060 identifies invalid fields by their dot-separated paths, and \u0060error.message\u0060 summarizes the first one.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1636,7 +1636,7 @@
             }
           },
           "400": {
-            "description": "The request is invalid. When present, \u0060error.issues\u0060 identifies invalid fields by their dot-separated paths.",
+            "description": "The request is invalid. When present, \u0060error.issues\u0060 identifies invalid fields by their dot-separated paths, and \u0060error.message\u0060 summarizes the first one.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1792,7 +1792,7 @@
             }
           },
           "400": {
-            "description": "The request is invalid. When present, \u0060error.issues\u0060 identifies invalid fields by their dot-separated paths.",
+            "description": "The request is invalid. When present, \u0060error.issues\u0060 identifies invalid fields by their dot-separated paths, and \u0060error.message\u0060 summarizes the first one.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1948,7 +1948,7 @@
             }
           },
           "400": {
-            "description": "The request is invalid. When present, \u0060error.issues\u0060 identifies invalid fields by their dot-separated paths.",
+            "description": "The request is invalid. When present, \u0060error.issues\u0060 identifies invalid fields by their dot-separated paths, and \u0060error.message\u0060 summarizes the first one.",
             "content": {
               "application/json": {
                 "schema": {
@@ -29182,7 +29182,7 @@
           "organizations"
         ],
         "summary": "Update Organization Team Directory Sync Mode",
-        "description": "Select whether one Organization team\u0027s memberships are governed by the Organization\u0027s Directory Sync or by the team\u0027s own directory. The team\u0027s own directory connection is kept either way. Before the Organization\u0027s Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with \u0060organization_lockout\u0060 unless \u0060overrideLockout\u0060 is set.",
+        "description": "Select whether one Organization team\u0027s memberships are governed by the Organization\u0027s Directory Sync or by the team\u0027s own directory. When \u0060organizations-dsync-exclusive\u0060 is on, a team that has its own directory connection can be moved to the Organization\u0027s Directory Sync only with \u0060replaceLocalDirectory\u0060. That removes the connection and keeps its members as manually managed members. Without it, the request fails with \u0060local_directory_exists\u0060. Before the Organization\u0027s Directory Sync starts syncing, organization mode takes effect once it does. While it is syncing, a change of the root team that would leave it without an owner or an Organization Admin is refused with \u0060organization_lockout\u0060 unless \u0060overrideLockout\u0060 is set. Moving a team back to \u0060team\u0060 while the Organization\u0027s directory is syncing keeps the members that directory grants, as direct members. The response then still has \u0060dsyncMode: organization\u0060 and adds \u0060dsyncExitStartedAt\u0060. The mode changes once those memberships are written. Until then, other mode changes are refused with \u0060dsync_exit_in_progress\u0060, and repeating the move to \u0060team\u0060 resumes the work.",
         "operationId": "PutOrganizationTeamDsync",
         "parameters": [
           {
@@ -55439,6 +55439,10 @@
             "type": "string",
             "description": "ISO timestamp of when the team was linked to the organization."
           },
+          "dsyncExitStartedAt": {
+            "type": "string",
+            "description": "When the team started leaving the organization\u0027s Directory Sync. Present only while the memberships the directory grants are being written as stored rows; \u0060dsyncMode\u0060 stays \u0060organization\u0060 until that finishes."
+          },
           "dsyncMode": {
             "$ref": "#/components/schemas/OrganizationTeamListItemDsyncMode"
           },
@@ -55495,6 +55499,10 @@
           },
           "createdAt": {
             "type": "string"
+          },
+          "dsyncExitStartedAt": {
+            "type": "string",
+            "description": "When the team started leaving the organization\u0027s Directory Sync. Present only while the memberships the directory grants are being written as stored rows; \u0060dsyncMode\u0060 stays \u0060organization\u0060 until that finishes."
           },
           "dsyncMode": {
             "$ref": "#/components/schemas/OrganizationTeamDsyncMode"
@@ -70459,6 +70467,9 @@
           },
           "previous": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf448Previous"
+          },
+          "startedExit": {
+            "$ref": "#/components/schemas/UserEventPayloadOneOf448StartedExit"
           },
           "teamId": {
             "type": "string"
@@ -97107,18 +97118,26 @@
           "overrideLockout": {
             "type": "boolean",
             "description": "Change the root team\u0027s mode even if it would leave it without an owner or an Organization Admin."
+          },
+          "replaceLocalDirectory": {
+            "type": "boolean",
+            "description": "Remove the team\u0027s own Directory Sync connection when moving it to the Organization\u0027s Directory Sync. Its members stay as manually managed members."
           }
         },
         "additionalProperties": false
       },
       "PutOrganizationTeamDsync200Response": {
         "required": [
+          "dsyncExitStartedAt",
           "dsyncMode",
           "organizationId",
           "teamId"
         ],
         "type": "object",
         "properties": {
+          "dsyncExitStartedAt": {
+            "type": "string"
+          },
           "dsyncMode": {
             "$ref": "#/components/schemas/PutOrganizationTeamDsync200ResponseDsyncMode"
           },
@@ -171015,7 +171034,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits."
+        "description": "Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits. Without Observability Plus, function and middleware queries must start within the last 30 minutes."
       },
       "QueryObservabilityMetrics200ResponseSeriesItem": {
         "required": [
@@ -308022,6 +308041,14 @@
           ]
         }
       },
+      "UserEventPayloadOneOf448StartedExit": {
+        "enum": [
+          false,
+          true
+        ],
+        "type": "boolean",
+        "description": "True when this records the start of a move off organization Directory Sync. The team switches to \u0060next.dsyncMode\u0060 after a job writes the directory\u0027s members as stored memberships."
+      },
       "UserEventPayloadOneOf449Enforced": {
         "enum": [
           false,
@@ -345453,7 +345480,7 @@
           "stddev"
         ],
         "type": "string",
-        "description": "Calculation applied to the matching observations. Supported aggregations depend on the metric. \u0060count\u0060 counts rows rather than summing values.",
+        "description": "Calculation applied to the matching observations. Supported aggregations depend on the metric. For built-in \u0060vercel.*.count\u0060 metrics, use \u0060count\u0060, not \u0060sum\u0060 (\u0060count\u0060 returns the total). For \u0060*_count\u0060 and numeric measure metrics, \u0060count\u0060 counts rows and \u0060sum\u0060 sums values.",
         "x-ms-enum": {
           "name": "QueryObservabilityMetricsRequestMetricsAdditionalPropertiesOneOf1Aggregation",
           "modelAsString": false,

@@ -163,7 +163,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public global::Soenneker.Vercel.OpenApiClient.Models.QueryObservabilityMetricsRequestSeriesSelection SeriesSelection { get => _explicitNullValueSeriesSelection; set { _explicitNullValueSeriesSelection = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("seriesSelection"); else _explicitNullProperties?.Remove("seriesSelection"); } }
         private global::Soenneker.Vercel.OpenApiClient.Models.QueryObservabilityMetricsRequestSeriesSelection _explicitNullValueSeriesSelection = default!;
 #endif
-        /// <summary>Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits.</summary>
+        /// <summary>Time window for all metrics. Bucket alignment expands the window to whole buckets, including for the summary. Duration and lookback normally allow up to 92 days (90 for custom metrics only), subject to product and plan limits. Without Observability Plus, function and middleware queries must start within the last 30 minutes.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Vercel.OpenApiClient.Models.QueryObservabilityMetricsRequestTimeRange? TimeRange { get => _explicitNullValueTimeRange; set { _explicitNullValueTimeRange = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("timeRange"); else _explicitNullProperties?.Remove("timeRange"); } }
