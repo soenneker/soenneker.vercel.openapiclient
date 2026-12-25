@@ -10889,6 +10889,10 @@
                                                         "description": "Starts at subscription activation. Finite targets must share a supported billing cadence."
                                                       }
                                                     ]
+                                                  },
+                                                  "name": {
+                                                    "type": "string",
+                                                    "description": "Optional name for the discount recorded in Orb subscription discount metadata and payment-time credit grant attribution"
                                                   }
                                                 },
                                                 "required": [
@@ -320875,6 +320879,10 @@
                     "nullable": true,
                     "type": "string"
                   },
+                  "organizationId": {
+                    "type": "string",
+                    "description": "Present when the token is an Organization token."
+                  },
                   "organizationScope": {
                     "type": "boolean",
                     "enum": [
@@ -320882,6 +320890,10 @@
                       true
                     ],
                     "description": "Present when the token is also scoped to the Organization backing team, granting OrgAdmin access to child teams after the Organization enforces SSO."
+                  },
+                  "organizationSlug": {
+                    "type": "string",
+                    "description": "Present when the token is an Organization token."
                   },
                   "origin": {
                     "type": "string",
@@ -321086,6 +321098,14 @@
                       "v0",
                       "vercel"
                     ]
+                  },
+                  "organizationId": {
+                    "type": "string",
+                    "description": "Present when the token is an Organization token."
+                  },
+                  "organizationSlug": {
+                    "type": "string",
+                    "description": "Present when the token is an Organization token."
                   },
                   "origin": {
                     "type": "string",
@@ -329086,6 +329106,11 @@
           "name": {
             "type": "string",
             "description": "The human-readable name of the token."
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "The identifier of the Organization that the token belongs to. Only present on Organization tokens.",
+            "example": "org_1a2b3c4d5e6f7g8h9i0j"
           },
           "origin": {
             "type": "string",

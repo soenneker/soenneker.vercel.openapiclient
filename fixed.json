@@ -56572,6 +56572,11 @@
             "type": "string",
             "description": "The human-readable name of the token."
           },
+          "organizationId": {
+            "type": "string",
+            "description": "The identifier of the Organization that the token belongs to. Only present on Organization tokens.",
+            "example": "org_1a2b3c4d5e6f7g8h9i0j"
+          },
           "origin": {
             "type": "string",
             "description": "The origin of how the token was created.",
@@ -74816,8 +74821,16 @@
             "type": "string",
             "nullable": true
           },
+          "organizationId": {
+            "type": "string",
+            "description": "Present when the token is an Organization token."
+          },
           "organizationScope": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf609OrganizationScope"
+          },
+          "organizationSlug": {
+            "type": "string",
+            "description": "Present when the token is an Organization token."
           },
           "origin": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf609Origin"
@@ -74905,6 +74918,14 @@
           },
           "logoutSource": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf610LogoutSource"
+          },
+          "organizationId": {
+            "type": "string",
+            "description": "Present when the token is an Organization token."
+          },
+          "organizationSlug": {
+            "type": "string",
+            "description": "Present when the token is an Organization token."
           },
           "origin": {
             "$ref": "#/components/schemas/UserEventPayloadOneOf610Origin"
@@ -227883,6 +227904,10 @@
           },
           "duration": {
             "$ref": "#/components/schemas/BuyCredits200ResponseOneOf2PurchaseIntentConfigurationOneOf7OptionsOneOf1DiscountsItemDuration"
+          },
+          "name": {
+            "type": "string",
+            "description": "Optional name for the discount recorded in Orb subscription discount metadata and payment-time credit grant attribution"
           }
         },
         "description": "Discounts for the initial purchase and recurring billing. Requires subscription_price_write."
