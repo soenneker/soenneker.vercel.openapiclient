@@ -18,10 +18,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("nextArchitecture") is null) { _explicitNullValueNextArchitecture = default!; _explicitNullProperties?.Remove("nextArchitecture"); }
-            else if (parseNode.GetChildNode("nextArchitecture") is { } nullNodeNextArchitecture && nullNodeNextArchitecture.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NextArchitecture = null;
-            if (parseNode.GetChildNode("previousArchitecture") is null) { _explicitNullValuePreviousArchitecture = default!; _explicitNullProperties?.Remove("previousArchitecture"); }
-            else if (parseNode.GetChildNode("previousArchitecture") is { } nullNodePreviousArchitecture && nullNodePreviousArchitecture.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreviousArchitecture = null;
+            if (parseNode.GetChildNode("productionDeploymentsFastLane") is null) { _explicitNullValueProductionDeploymentsFastLane = default!; _explicitNullProperties?.Remove("productionDeploymentsFastLane"); }
+            else if (parseNode.GetChildNode("productionDeploymentsFastLane") is { } nullNodeProductionDeploymentsFastLane && nullNodeProductionDeploymentsFastLane.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProductionDeploymentsFastLane = null;
             if (parseNode.GetChildNode("projectId") is null) { _explicitNullValueProjectId = default!; _explicitNullProperties?.Remove("projectId"); }
             else if (parseNode.GetChildNode("projectId") is { } nullNodeProjectId && nullNodeProjectId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectId = null;
             if (parseNode.GetChildNode("projectName") is null) { _explicitNullValueProjectName = default!; _explicitNullProperties?.Remove("projectName"); }
@@ -30,12 +28,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The nextArchitecture property</summary>
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf145NextArchitecture? NextArchitecture { get => _explicitNullValueNextArchitecture; set { _explicitNullValueNextArchitecture = value; AdditionalData?.Remove("nextArchitecture"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("nextArchitecture"); else _explicitNullProperties?.Remove("nextArchitecture"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf145NextArchitecture? _explicitNullValueNextArchitecture = default!;
-        /// <summary>The previousArchitecture property</summary>
-        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf145PreviousArchitecture? PreviousArchitecture { get => _explicitNullValuePreviousArchitecture; set { _explicitNullValuePreviousArchitecture = value; AdditionalData?.Remove("previousArchitecture"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("previousArchitecture"); else _explicitNullProperties?.Remove("previousArchitecture"); } }
-        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf145PreviousArchitecture? _explicitNullValuePreviousArchitecture = default!;
+        /// <summary>The productionDeploymentsFastLane property</summary>
+        public bool? ProductionDeploymentsFastLane { get => _explicitNullValueProductionDeploymentsFastLane; set { _explicitNullValueProductionDeploymentsFastLane = value; AdditionalData?.Remove("productionDeploymentsFastLane"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("productionDeploymentsFastLane"); else _explicitNullProperties?.Remove("productionDeploymentsFastLane"); } }
+        private bool? _explicitNullValueProductionDeploymentsFastLane = default!;
         /// <summary>The projectId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -79,10 +74,9 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>
             {
-                { "nextArchitecture", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf145NextArchitecture>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueNextArchitecture = default; _explicitNullProperties?.Remove("nextArchitecture"); AdditionalData["nextArchitecture"] = unknown; } else { NextArchitecture = parsed; AdditionalData.Remove("nextArchitecture"); } } },
-                { "previousArchitecture", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf145PreviousArchitecture>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePreviousArchitecture = default; _explicitNullProperties?.Remove("previousArchitecture"); AdditionalData["previousArchitecture"] = unknown; } else { PreviousArchitecture = parsed; AdditionalData.Remove("previousArchitecture"); } } },
+                { "productionDeploymentsFastLane", n => { ProductionDeploymentsFastLane = n.GetBoolValue(); } },
                 { "projectId", n => { ProjectId = n.GetStringValue(); } },
                 { "projectName", n => { ProjectName = n.GetStringValue(); } },
             };
@@ -94,8 +88,7 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf145NextArchitecture>("nextArchitecture", NextArchitecture);
-            writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf145PreviousArchitecture>("previousArchitecture", PreviousArchitecture);
+            writer.WriteBoolValue("productionDeploymentsFastLane", ProductionDeploymentsFastLane);
             writer.WriteStringValue("projectId", ProjectId);
             writer.WriteStringValue("projectName", ProjectName);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
