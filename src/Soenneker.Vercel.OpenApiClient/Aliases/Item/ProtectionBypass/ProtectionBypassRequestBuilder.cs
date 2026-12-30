@@ -34,6 +34,24 @@ namespace Soenneker.Vercel.OpenApiClient.Aliases.Item.ProtectionBypass
         {
         }
         /// <summary>
+        /// Get the shareable links of the alias or deployment URL. The caller needs the same permissions as to create a shareable link.
+        /// </summary>
+        /// <returns>A <see cref="global::Soenneker.Vercel.OpenApiClient.Models.GetUrlProtectionBypass200Response"/></returns>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::Soenneker.Vercel.OpenApiClient.Models.GetUrlProtectionBypass200Response?> GetAsync(Action<RequestConfiguration<global::Soenneker.Vercel.OpenApiClient.Aliases.Item.ProtectionBypass.ProtectionBypassRequestBuilder.ProtectionBypassRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::Soenneker.Vercel.OpenApiClient.Models.GetUrlProtectionBypass200Response> GetAsync(Action<RequestConfiguration<global::Soenneker.Vercel.OpenApiClient.Aliases.Item.ProtectionBypass.ProtectionBypassRequestBuilder.ProtectionBypassRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToGetRequestInformation(requestConfiguration);
+            return await RequestAdapter.SendAsync<global::Soenneker.Vercel.OpenApiClient.Models.GetUrlProtectionBypass200Response>(requestInfo, global::Soenneker.Vercel.OpenApiClient.Models.GetUrlProtectionBypass200Response.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
         /// Update the protection bypass for the alias or deployment URL (used for user access &amp; comment access for deployments). Used as shareable links and user scoped access for Vercel Authentication and also to allow external (logged in) people to comment on previews for Preview Comments (next-live-mode).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Vercel.OpenApiClient.Models.PatchUrlProtectionBypass200ResponseSchema"/></returns>
@@ -52,6 +70,25 @@ namespace Soenneker.Vercel.OpenApiClient.Aliases.Item.ProtectionBypass
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = ToPatchRequestInformation(body, requestConfiguration);
             return await RequestAdapter.SendAsync<global::Soenneker.Vercel.OpenApiClient.Models.PatchUrlProtectionBypass200ResponseSchema>(requestInfo, global::Soenneker.Vercel.OpenApiClient.Models.PatchUrlProtectionBypass200ResponseSchema.CreateFromDiscriminatorValue, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// Get the shareable links of the alias or deployment URL. The caller needs the same permissions as to create a shareable link.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.Vercel.OpenApiClient.Aliases.Item.ProtectionBypass.ProtectionBypassRequestBuilder.ProtectionBypassRequestBuilderGetQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.Vercel.OpenApiClient.Aliases.Item.ProtectionBypass.ProtectionBypassRequestBuilder.ProtectionBypassRequestBuilderGetQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
         }
         /// <summary>
         /// Update the protection bypass for the alias or deployment URL (used for user access &amp; comment access for deployments). Used as shareable links and user scoped access for Vercel Authentication and also to allow external (logged in) people to comment on previews for Preview Comments (next-live-mode).
@@ -83,6 +120,33 @@ namespace Soenneker.Vercel.OpenApiClient.Aliases.Item.ProtectionBypass
         public global::Soenneker.Vercel.OpenApiClient.Aliases.Item.ProtectionBypass.ProtectionBypassRequestBuilder WithUrl(string rawUrl)
         {
             return new global::Soenneker.Vercel.OpenApiClient.Aliases.Item.ProtectionBypass.ProtectionBypassRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Get the shareable links of the alias or deployment URL. The caller needs the same permissions as to create a shareable link.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class ProtectionBypassRequestBuilderGetQueryParameters 
+        {
+            /// <summary>The Team slug to perform the request on behalf of.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("slug")]
+            public string? Slug { get; set; }
+#nullable restore
+#else
+            [QueryParameter("slug")]
+            public string Slug { get; set; }
+#endif
+            /// <summary>The Team identifier to perform the request on behalf of.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("teamId")]
+            public string? TeamId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("teamId")]
+            public string TeamId { get; set; }
+#endif
         }
         /// <summary>
         /// Update the protection bypass for the alias or deployment URL (used for user access &amp; comment access for deployments). Used as shareable links and user scoped access for Vercel Authentication and also to allow external (logged in) people to comment on previews for Preview Comments (next-live-mode).

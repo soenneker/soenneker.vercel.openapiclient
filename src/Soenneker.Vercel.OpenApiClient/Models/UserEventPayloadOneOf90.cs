@@ -26,6 +26,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("integrationName") is null) { _explicitNullValueIntegrationName = default!; _explicitNullProperties?.Remove("integrationName"); }
             else if (parseNode.GetChildNode("integrationName") is { } nullNodeIntegrationName && nullNodeIntegrationName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IntegrationName = null;
+            if (parseNode.GetChildNode("oidcAuthMode") is null) { _explicitNullValueOidcAuthMode = default!; _explicitNullProperties?.Remove("oidcAuthMode"); }
+            else if (parseNode.GetChildNode("oidcAuthMode") is { } nullNodeOidcAuthMode && nullNodeOidcAuthMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OidcAuthMode = null;
+            if (parseNode.GetChildNode("staticIp") is null) { _explicitNullValueStaticIp = default!; _explicitNullProperties?.Remove("staticIp"); }
+            else if (parseNode.GetChildNode("staticIp") is { } nullNodeStaticIp && nullNodeStaticIp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StaticIp = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -70,6 +74,12 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         public string IntegrationName { get => _explicitNullValueIntegrationName; set { _explicitNullValueIntegrationName = value; AdditionalData?.Remove("integrationName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("integrationName"); else _explicitNullProperties?.Remove("integrationName"); } }
         private string _explicitNullValueIntegrationName = default!;
 #endif
+        /// <summary>Present when the drain&apos;s deliveries authenticate with OIDC.</summary>
+        public global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf90OidcAuthMode? OidcAuthMode { get => _explicitNullValueOidcAuthMode; set { _explicitNullValueOidcAuthMode = value; AdditionalData?.Remove("oidcAuthMode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("oidcAuthMode"); else _explicitNullProperties?.Remove("oidcAuthMode"); } }
+        private global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf90OidcAuthMode? _explicitNullValueOidcAuthMode = default!;
+        /// <summary>Present when the drain&apos;s deliveries egress from Vercel&apos;s static IPs.</summary>
+        public bool? StaticIp { get => _explicitNullValueStaticIp; set { _explicitNullValueStaticIp = value; AdditionalData?.Remove("staticIp"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("staticIp"); else _explicitNullProperties?.Remove("staticIp"); } }
+        private bool? _explicitNullValueStaticIp = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf90"/> and sets the default values.
         /// </summary>
@@ -93,12 +103,14 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "drainName", n => { DrainName = n.GetStringValue(); } },
                 { "drainUrl", n => { DrainUrl = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "integrationName", n => { IntegrationName = n.GetStringValue(); } },
+                { "oidcAuthMode", n => { var parsed = n.GetEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf90OidcAuthMode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueOidcAuthMode = default; _explicitNullProperties?.Remove("oidcAuthMode"); AdditionalData["oidcAuthMode"] = unknown; } else { OidcAuthMode = parsed; AdditionalData.Remove("oidcAuthMode"); } } },
+                { "staticIp", n => { StaticIp = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -112,6 +124,8 @@ namespace Soenneker.Vercel.OpenApiClient.Models
             writer.WriteStringValue("drainUrl", DrainUrl);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("integrationName", IntegrationName);
+            writer.WriteEnumValue<global::Soenneker.Vercel.OpenApiClient.Models.UserEventPayloadOneOf90OidcAuthMode>("oidcAuthMode", OidcAuthMode);
+            writer.WriteBoolValue("staticIp", StaticIp);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

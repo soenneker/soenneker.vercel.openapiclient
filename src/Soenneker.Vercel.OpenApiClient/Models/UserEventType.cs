@@ -527,6 +527,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         AliasProtectionBypassException,
         #pragma warning restore CS1591
+        [EnumMember(Value = "alias-protection-bypass-read")]
+        #pragma warning disable CS1591
+        AliasProtectionBypassRead,
+        #pragma warning restore CS1591
         [EnumMember(Value = "alias-protection-bypass-regenerated")]
         #pragma warning disable CS1591
         AliasProtectionBypassRegenerated,
