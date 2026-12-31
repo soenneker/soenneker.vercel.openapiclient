@@ -16,6 +16,10 @@ namespace Soenneker.Vercel.OpenApiClient.Models
         #pragma warning disable CS1591
         None,
         #pragma warning restore CS1591
+        [EnumMember(Value = "project-linked")]
+        #pragma warning disable CS1591
+        ProjectLinked,
+        #pragma warning restore CS1591
         [EnumMember(Value = "selected")]
         #pragma warning disable CS1591
         Selected,
